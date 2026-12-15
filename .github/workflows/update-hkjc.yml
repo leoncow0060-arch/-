@@ -1,0 +1,42 @@
+name: HKJC Auto Update Race Days
+
+on:
+  schedule:
+    # 每天 24 小時、每 1 小時自動更新一次（排位 + 晨操 + 速勢能量 + 賽果）
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: hkjc-auto-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-hkjc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Playwright & BeautifulSoup
+        run: |
+          pip install playwright beautifulsoup4
+          playwright install chromium --with-deps
+
+      - name: Fetch latest HKJC racecard & 21-day trackwork
+        run: python3 hkjc_auto_updater.py --auto --out data/race_days.json
+
+      - name: Commit & Push updated data/race_days.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/race_days.json
+          git diff --staged --quiet || git commit -m "Auto-update HKJC race days"
+          git push
