@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T09:44:11.075547+08:00",
+  "updatedAt": "2026-12-17T10:34:26.113067+08:00",
   "raceDays": [
     {
       "id": "2026-12-20-ST",
@@ -11,7 +11,7 @@
       "label": "2026-12-20 (沙田) — 官方排位與21日晨操 (全11場 · 自動更新)",
       "venue": "沙田",
       "going": "好地",
-      "syncedAt": "2026-12-17T09:44:11.064839+08:00",
+      "syncedAt": "2026-12-17T10:34:26.090530+08:00",
       "races": [
         {
           "raceNo": 1,
@@ -2240,11 +2240,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳5課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-20 官方排位：8檔 ｜ 負132磅 ｜ 評分37分 ｜ 騎師：巫顯東 (-2) ｜ 練馬師：徐雨石"
               ],
               "gallops14d": [
+                {
+                  "date": "17/12",
+                  "rawDate": "17/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "從化 全天候",
+                  "venue": "從化 全天候",
+                  "partner": "",
+                  "splits": [
+                    31.4,
+                    27.4
+                  ],
+                  "splitsDisplay": "58.8s (31.4s / 27.4s)",
+                  "sec1": 31.4,
+                  "sec2": 27.4,
+                  "fastestSingle": 27.4,
+                  "total2Sec": 58.8,
+                  "totalRaw": "58.8",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "14/12",
                   "rawDate": "14/12",
@@ -2933,11 +2956,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳2課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-20 官方排位：12檔 ｜ 負127磅 ｜ 評分32分 ｜ 騎師：艾兆禮 ｜ 練馬師：告東尼"
               ],
               "gallops14d": [
+                {
+                  "date": "17/12",
+                  "rawDate": "17/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "從化 全天候",
+                  "venue": "從化 全天候",
+                  "partner": "",
+                  "splits": [
+                    29.9,
+                    25.9
+                  ],
+                  "splitsDisplay": "55.8s (29.9s / 25.9s)",
+                  "sec1": 29.9,
+                  "sec2": 25.9,
+                  "fastestSingle": 25.9,
+                  "total2Sec": 55.8,
+                  "totalRaw": "55.8",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "13/12",
                   "rawDate": "13/12",
@@ -8074,11 +8120,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳5課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-20 官方排位：3檔 ｜ 負133磅 ｜ 評分57分 ｜ 騎師：艾兆禮 ｜ 練馬師：蔡約翰"
               ],
               "gallops14d": [
+                {
+                  "date": "17/12",
+                  "rawDate": "17/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "從化 全天候",
+                  "venue": "從化 全天候",
+                  "partner": "",
+                  "splits": [
+                    31.8,
+                    25.7
+                  ],
+                  "splitsDisplay": "57.5s (31.8s / 25.7s)",
+                  "sec1": 31.8,
+                  "sec2": 25.7,
+                  "fastestSingle": 25.7,
+                  "total2Sec": 57.5,
+                  "totalRaw": "57.5",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "14/12",
                   "rawDate": "14/12",
@@ -11424,11 +11493,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-20 官方排位：9檔 ｜ 負128磅 ｜ 評分69分 ｜ 騎師：潘頓 ｜ 練馬師：蔡約翰"
               ],
               "gallops14d": [
+                {
+                  "date": "17/12",
+                  "rawDate": "17/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "從化 全天候",
+                  "venue": "從化 全天候",
+                  "partner": "",
+                  "splits": [
+                    33.0,
+                    26.4
+                  ],
+                  "splitsDisplay": "59.4s (33.0s / 26.4s)",
+                  "sec1": 33.0,
+                  "sec2": 26.4,
+                  "fastestSingle": 26.4,
+                  "total2Sec": 59.4,
+                  "totalRaw": "59.4",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "14/12",
                   "rawDate": "14/12",
@@ -14090,11 +14182,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳5課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-20 官方排位：1檔 ｜ 負123磅 ｜ 評分64分 ｜ 騎師：楊明綸 ｜ 練馬師：徐雨石"
               ],
               "gallops14d": [
+                {
+                  "date": "17/12",
+                  "rawDate": "17/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "從化 全天候",
+                  "venue": "從化 全天候",
+                  "partner": "",
+                  "splits": [
+                    30.1,
+                    26.6
+                  ],
+                  "splitsDisplay": "56.7s (30.1s / 26.6s)",
+                  "sec1": 30.1,
+                  "sec2": 26.6,
+                  "fastestSingle": 26.6,
+                  "total2Sec": 56.7,
+                  "totalRaw": "56.7",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "15/12",
                   "rawDate": "15/12",
@@ -16884,11 +16999,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳2課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-20 官方排位：14檔 ｜ 負131磅 ｜ 評分78分 ｜ 騎師：麥文堅 ｜ 練馬師：蔡約翰"
               ],
               "gallops14d": [
+                {
+                  "date": "17/12",
+                  "rawDate": "17/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "從化 全天候",
+                  "venue": "從化 全天候",
+                  "partner": "",
+                  "splits": [
+                    33.5,
+                    27.3
+                  ],
+                  "splitsDisplay": "1.00.8s (33.5s / 27.3s)",
+                  "sec1": 33.5,
+                  "sec2": 27.3,
+                  "fastestSingle": 27.3,
+                  "total2Sec": 60.8,
+                  "totalRaw": "1.00.8",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "14/12",
                   "rawDate": "14/12",
