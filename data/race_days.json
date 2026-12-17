@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T19:26:12.731484+08:00",
+  "updatedAt": "2026-12-17T20:29:47.949985+08:00",
   "raceDays": [
     {
       "id": "2026-12-20-ST",
@@ -11,7 +11,7 @@
       "label": "2026-12-20 (沙田) — 官方排位與21日晨操 (全11場 · 自動更新)",
       "venue": "沙田",
       "going": "好地",
-      "syncedAt": "2026-12-17T19:26:12.707790+08:00",
+      "syncedAt": "2026-12-17T20:29:47.921988+08:00",
       "races": [
         {
           "raceNo": 1,
@@ -35667,7 +35667,7 @@
     },
     "2026-12-20-ST_R1": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 12:23 PM",
+      "fetchedAt": "2026-12-17 06:47 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -35856,7 +35856,7 @@
     },
     "2026-12-20-ST_R2": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 12:23 PM",
+      "fetchedAt": "2026-12-17 06:47 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -36045,7 +36045,7 @@
     },
     "2026-12-20-ST_R3": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 12:23 PM",
+      "fetchedAt": "2026-12-17 06:47 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -36234,7 +36234,7 @@
     },
     "2026-12-20-ST_R4": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 12:23 PM",
+      "fetchedAt": "2026-12-17 06:47 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -36397,7 +36397,7 @@
     },
     "2026-12-20-ST_R5": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 12:23 PM",
+      "fetchedAt": "2026-12-17 06:47 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -36560,7 +36560,7 @@
     },
     "2026-12-20-ST_R6": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 12:23 PM",
+      "fetchedAt": "2026-12-17 06:47 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -36749,7 +36749,7 @@
     },
     "2026-12-20-ST_R7": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 12:23 PM",
+      "fetchedAt": "2026-12-17 06:47 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -36938,7 +36938,7 @@
     },
     "2026-12-20-ST_R8": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 12:23 PM",
+      "fetchedAt": "2026-12-17 06:47 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -37127,7 +37127,7 @@
     },
     "2026-12-20-ST_R9": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 12:23 PM",
+      "fetchedAt": "2026-12-17 06:47 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -37316,7 +37316,7 @@
     },
     "2026-12-20-ST_R10": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 12:23 PM",
+      "fetchedAt": "2026-12-17 06:47 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -37479,7 +37479,7 @@
     },
     "2026-12-20-ST_R11": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 12:23 PM",
+      "fetchedAt": "2026-12-17 06:47 PM",
       "expectedPace": "中等",
       "runners": [
         {
