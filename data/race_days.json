@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T16:38:39.977045+08:00",
+  "updatedAt": "2026-12-18T17:34:41.090480+08:00",
   "raceDays": [
     {
       "id": "2026-12-20-ST",
@@ -11,7 +11,7 @@
       "label": "2026-12-20 (沙田) — 官方排位與21日晨操 (全11場 · 自動更新)",
       "venue": "沙田",
       "going": "好地",
-      "syncedAt": "2026-12-18T16:38:39.908546+08:00",
+      "syncedAt": "2026-12-18T17:34:41.023477+08:00",
       "races": [
         {
           "raceNo": 1,
@@ -16441,58 +16441,58 @@
           "horses": [
             {
               "no": 1,
-              "name": "幸運有您 (E356)",
-              "weight": 135,
+              "name": "維港智能 (G404)",
+              "weight": 134,
               "overweight": "",
               "draw": 11,
-              "rating": 98,
+              "rating": 97,
               "ratingDiff": "",
-              "bodyWeight": 1217,
+              "bodyWeight": 1104,
               "bodyWeightDiff": "",
-              "bestTime": "1:07.88",
-              "age": 9,
-              "gear": "-",
+              "bestTime": "1:08.00",
+              "age": 8,
+              "gear": "TT",
               "priorityNote": "正選",
               "runningStyle": "留後",
-              "styleNote": "馬會 2026-12-20 自動同步 (羅富全廄)",
-              "recentForm": "7-9-5-2-3-8",
-              "daysSinceLastRun": 49,
+              "styleNote": "馬會 2026-12-20 自動同步 (伍鵬志廄)",
+              "recentForm": "3-3-1-6-4-1",
+              "daysSinceLastRun": 14,
               "lastRaceDate": "",
-              "isQuickUnder8d": false,
-              "isQuickBackup14d": false,
+              "isQuickUnder8d": true,
+              "isQuickBackup14d": true,
               "sameDistRuns": [
                 {
                   "date": "同程最佳 (1200米)",
-                  "weight": 135,
-                  "time": "1:07.88"
+                  "weight": 134,
+                  "time": "1:08.00"
                 }
               ],
               "jockey": {
-                "name": "霍宏聲",
+                "name": "黃寶妮 (-7)",
                 "pairCount14d": 0,
-                "fastCount14d": 1,
-                "count14d": 1
+                "fastCount14d": 0,
+                "count14d": 0
               },
               "trainer": {
-                "name": "羅富全",
+                "name": "伍鵬志",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "羅富全副練",
+                "name": "伍鵬志副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳4課（騎師1次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
-                "馬會 2026-12-20 官方排位：11檔 ｜ 負135磅 ｜ 評分98分 ｜ 騎師：霍宏聲 ｜ 練馬師：羅富全"
+                "馬會 2026-12-20 官方排位：11檔 ｜ 負134磅 ｜ 評分97分 ｜ 騎師：黃寶妮 (-7) ｜ 練馬師：伍鵬志"
               ],
               "gallops14d": [
                 {
-                  "date": "17/12",
-                  "rawDate": "17/12",
+                  "date": "18/12",
+                  "rawDate": "18/12",
                   "in14d": true,
                   "type": "單跳",
                   "isPair": false,
@@ -16500,40 +16500,39 @@
                   "venue": "沙田 全天候",
                   "partner": "",
                   "splits": [
-                    32.5,
-                    27.0
+                    29.2
                   ],
-                  "splitsDisplay": "59.5s (32.5s / 27.0s)",
-                  "sec1": 32.5,
-                  "sec2": 27.0,
-                  "fastestSingle": 27.0,
-                  "total2Sec": 59.5,
-                  "totalRaw": "59.5",
-                  "rider": "霍宏聲",
+                  "splitsDisplay": "29.2s (29.2s)",
+                  "sec1": 29.2,
+                  "sec2": 29.2,
+                  "fastestSingle": 29.2,
+                  "total2Sec": 29.2,
+                  "totalRaw": "29.2",
+                  "rider": "助手",
                   "note": "官方單跳紀錄",
-                  "riderRole": "jockey"
+                  "riderRole": "assistant"
                 },
                 {
                   "date": "14/12",
                   "rawDate": "14/12",
                   "in14d": true,
-                  "type": "拍跳",
-                  "isPair": true,
+                  "type": "單跳",
+                  "isPair": false,
                   "track": "從化 全天候",
                   "venue": "從化 全天候",
-                  "partner": "時尚風靡",
+                  "partner": "",
                   "splits": [
-                    31.3,
-                    26.3
+                    29.6,
+                    26.1
                   ],
-                  "splitsDisplay": "57.6s (31.3s / 26.3s)",
-                  "sec1": 31.3,
-                  "sec2": 26.3,
-                  "fastestSingle": 26.3,
-                  "total2Sec": 57.6,
-                  "totalRaw": "57.6",
+                  "splitsDisplay": "55.7s (29.6s / 26.1s)",
+                  "sec1": 29.6,
+                  "sec2": 26.1,
+                  "fastestSingle": 26.1,
+                  "total2Sec": 55.7,
+                  "totalRaw": "55.7",
                   "rider": "助手",
-                  "note": "官方拍跳紀錄",
+                  "note": "官方單跳紀錄",
                   "riderRole": "assistant"
                 },
                 {
@@ -16542,42 +16541,19 @@
                   "in14d": true,
                   "type": "單跳",
                   "isPair": false,
-                  "track": "從化 全天候",
-                  "venue": "從化 全天候",
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
                   "partner": "",
                   "splits": [
-                    31.0,
-                    24.9
+                    32.4,
+                    26.4
                   ],
-                  "splitsDisplay": "55.9s (31.0s / 24.9s)",
-                  "sec1": 31.0,
-                  "sec2": 24.9,
-                  "fastestSingle": 24.9,
-                  "total2Sec": 55.9,
-                  "totalRaw": "55.9",
-                  "rider": "助手",
-                  "note": "官方單跳紀錄",
-                  "riderRole": "assistant"
-                },
-                {
-                  "date": "29/11",
-                  "rawDate": "29/11",
-                  "in14d": true,
-                  "type": "單跳",
-                  "isPair": false,
-                  "track": "從化 全天候",
-                  "venue": "從化 全天候",
-                  "partner": "",
-                  "splits": [
-                    30.1,
-                    27.0
-                  ],
-                  "splitsDisplay": "57.1s (30.1s / 27.0s)",
-                  "sec1": 30.1,
-                  "sec2": 27.0,
-                  "fastestSingle": 27.0,
-                  "total2Sec": 57.1,
-                  "totalRaw": "57.1",
+                  "splitsDisplay": "58.8s (32.4s / 26.4s)",
+                  "sec1": 32.4,
+                  "sec2": 26.4,
+                  "fastestSingle": 26.4,
+                  "total2Sec": 58.8,
+                  "totalRaw": "58.8",
                   "rider": "助手",
                   "note": "官方單跳紀錄",
                   "riderRole": "assistant"
@@ -37685,7 +37661,7 @@
           "no": 1,
           "name": "幸運有您",
           "draw": 11,
-          "jockey": "霍宏聲",
+          "jockey": "黃寶妮 (-7)",
           "zone": "留後",
           "best12m": "115",
           "bestDist12m": "115",
