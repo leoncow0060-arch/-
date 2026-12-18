@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T20:29:59.022586+08:00",
+  "updatedAt": "2026-12-18T21:42:54.104973+08:00",
   "raceDays": [
     {
       "id": "2026-12-20-ST",
@@ -11,7 +11,7 @@
       "label": "2026-12-20 (沙田) — 官方排位與21日晨操 (全11場 · 自動更新)",
       "venue": "沙田",
       "going": "好地",
-      "syncedAt": "2026-12-18T20:29:58.913378+08:00",
+      "syncedAt": "2026-12-18T21:42:54.044990+08:00",
       "races": [
         {
           "raceNo": 1,
@@ -36005,7 +36005,7 @@
     },
     "2026-12-20-ST_R1": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 06:47 PM",
+      "fetchedAt": "2026-12-18 08:38 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -36194,7 +36194,7 @@
     },
     "2026-12-20-ST_R2": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 06:47 PM",
+      "fetchedAt": "2026-12-18 08:38 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -36383,7 +36383,7 @@
     },
     "2026-12-20-ST_R3": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 06:47 PM",
+      "fetchedAt": "2026-12-18 08:38 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -36572,7 +36572,7 @@
     },
     "2026-12-20-ST_R4": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 06:47 PM",
+      "fetchedAt": "2026-12-18 08:38 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -36735,7 +36735,7 @@
     },
     "2026-12-20-ST_R5": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 06:47 PM",
+      "fetchedAt": "2026-12-18 08:38 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -36898,7 +36898,7 @@
     },
     "2026-12-20-ST_R6": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 06:47 PM",
+      "fetchedAt": "2026-12-18 08:38 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -37087,7 +37087,7 @@
     },
     "2026-12-20-ST_R7": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 06:47 PM",
+      "fetchedAt": "2026-12-18 08:38 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -37276,7 +37276,7 @@
     },
     "2026-12-20-ST_R8": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 06:47 PM",
+      "fetchedAt": "2026-12-18 08:38 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -37465,7 +37465,7 @@
     },
     "2026-12-20-ST_R9": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 06:47 PM",
+      "fetchedAt": "2026-12-18 08:38 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -37654,21 +37654,21 @@
     },
     "2026-12-20-ST_R10": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 06:47 PM",
+      "fetchedAt": "2026-12-18 08:38 PM",
       "expectedPace": "中等",
       "runners": [
         {
           "no": 1,
-          "name": "幸運有您",
+          "name": "維港智能",
           "draw": 11,
           "jockey": "黃寶妮 (-7)",
           "zone": "留後",
-          "best12m": "115",
-          "bestDist12m": "115",
+          "best12m": "109",
+          "bestDist12m": "109",
           "fitness": "-",
           "energyEval": "-",
           "energyDiff": "-",
-          "recentEnergies": "104(跑馬地1200) · 105(沙田1400) · 111(沙田1200) · 111(跑馬地1200) · 114(沙田1400)"
+          "recentEnergies": "103(沙田1200) · 104(跑馬地1200) · 109(沙田1200) · 103(跑馬地1200) · 104(沙田1200)"
         },
         {
           "no": 2,
@@ -37817,7 +37817,7 @@
     },
     "2026-12-20-ST_R11": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-17 06:47 PM",
+      "fetchedAt": "2026-12-18 08:38 PM",
       "expectedPace": "中等",
       "runners": [
         {
