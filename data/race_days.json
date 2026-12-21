@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T18:41:52.733207+08:00",
+  "updatedAt": "2026-12-21T19:37:39.352632+08:00",
   "raceDays": [
     {
       "id": "2026-12-23-HV",
@@ -11,7 +11,7 @@
       "label": "2026-12-23 (跑馬地) — 官方排位與21日晨操 (全9場 · 自動更新)",
       "venue": "跑馬地",
       "going": "好地",
-      "syncedAt": "2026-12-21T18:41:52.697484+08:00",
+      "syncedAt": "2026-12-21T19:37:39.325660+08:00",
       "races": [
         {
           "raceNo": 1,
@@ -52280,7 +52280,7 @@
     },
     "2026-12-23-HV_R1": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-21 11:32 AM",
+      "fetchedAt": "2026-12-21 06:59 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -52443,7 +52443,7 @@
     },
     "2026-12-23-HV_R2": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-21 11:32 AM",
+      "fetchedAt": "2026-12-21 06:59 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -52606,7 +52606,7 @@
     },
     "2026-12-23-HV_R3": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-21 11:32 AM",
+      "fetchedAt": "2026-12-21 06:59 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -52769,7 +52769,7 @@
     },
     "2026-12-23-HV_R4": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-21 11:32 AM",
+      "fetchedAt": "2026-12-21 06:59 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -52932,7 +52932,7 @@
     },
     "2026-12-23-HV_R5": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-21 11:32 AM",
+      "fetchedAt": "2026-12-21 06:59 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -53095,7 +53095,7 @@
     },
     "2026-12-23-HV_R6": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-21 11:32 AM",
+      "fetchedAt": "2026-12-21 06:59 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -53258,7 +53258,7 @@
     },
     "2026-12-23-HV_R7": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-21 11:32 AM",
+      "fetchedAt": "2026-12-21 06:59 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -53421,7 +53421,7 @@
     },
     "2026-12-23-HV_R8": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-21 11:32 AM",
+      "fetchedAt": "2026-12-21 06:59 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -53584,7 +53584,7 @@
     },
     "2026-12-23-HV_R9": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-21 11:32 AM",
+      "fetchedAt": "2026-12-21 06:59 PM",
       "expectedPace": "中等",
       "runners": [
         {
