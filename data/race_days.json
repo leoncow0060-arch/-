@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T10:07:30.542595+08:00",
+  "updatedAt": "2026-12-21T11:43:36.709890+08:00",
   "raceDays": [
     {
       "id": "2026-12-23-HV",
@@ -11,7 +11,7 @@
       "label": "2026-12-23 (跑馬地) — 官方排位與21日晨操 (全9場 · 自動更新)",
       "venue": "跑馬地",
       "going": "好地",
-      "syncedAt": "2026-12-21T10:07:30.515050+08:00",
+      "syncedAt": "2026-12-21T11:43:36.673487+08:00",
       "races": [
         {
           "raceNo": 1,
@@ -67,11 +67,35 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳2課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：6檔 ｜ 負134磅 ｜ 評分39分 ｜ 騎師：麥文堅 ｜ 練馬師：方嘉柏"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    30.4,
+                    28.8,
+                    25.9
+                  ],
+                  "splitsDisplay": "1.25.1s (30.4s / 28.8s / 25.9s)",
+                  "sec1": 28.8,
+                  "sec2": 25.9,
+                  "fastestSingle": 25.9,
+                  "total2Sec": 54.7,
+                  "totalRaw": "1.25.1",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "15/12",
                   "rawDate": "15/12",
@@ -587,11 +611,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳5課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：1檔 ｜ 負127磅 ｜ 評分32分 ｜ 騎師：何澤堯 ｜ 練馬師：葉楚航"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    29.9,
+                    25.9
+                  ],
+                  "splitsDisplay": "55.8s (29.9s / 25.9s)",
+                  "sec1": 29.9,
+                  "sec2": 25.9,
+                  "fastestSingle": 25.9,
+                  "total2Sec": 55.8,
+                  "totalRaw": "55.8",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "18/12",
                   "rawDate": "18/12",
@@ -1115,11 +1162,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳5課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳6課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：12檔 ｜ 負124磅 ｜ 評分29分 ｜ 騎師：杜苑欣 ｜ 練馬師：甘敏斯"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    30.3,
+                    24.0
+                  ],
+                  "splitsDisplay": "54.3s (30.3s / 24.0s)",
+                  "sec1": 30.3,
+                  "sec2": 24.0,
+                  "fastestSingle": 24.0,
+                  "total2Sec": 54.3,
+                  "totalRaw": "54.3",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "20/12",
                   "rawDate": "20/12",
@@ -1918,11 +1988,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：5檔 ｜ 負133磅 ｜ 評分56分 ｜ 騎師：黎應揚 ｜ 練馬師：羅富全"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    31.8,
+                    26.2
+                  ],
+                  "splitsDisplay": "58.0s (31.8s / 26.2s)",
+                  "sec1": 31.8,
+                  "sec2": 26.2,
+                  "fastestSingle": 26.2,
+                  "total2Sec": 58.0,
+                  "totalRaw": "58.0",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -2522,8 +2615,8 @@
               "jockey": {
                 "name": "希威森",
                 "pairCount14d": 0,
-                "fastCount14d": 1,
-                "count14d": 1
+                "fastCount14d": 2,
+                "count14d": 2
               },
               "trainer": {
                 "name": "呂健威",
@@ -2537,11 +2630,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師1次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師2次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：8檔 ｜ 負123磅 ｜ 評分46分 ｜ 騎師：希威森 ｜ 練馬師：呂健威"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    29.4,
+                    24.0
+                  ],
+                  "splitsDisplay": "53.4s (29.4s / 24.0s)",
+                  "sec1": 29.4,
+                  "sec2": 24.0,
+                  "fastestSingle": 24.0,
+                  "total2Sec": 53.4,
+                  "totalRaw": "53.4",
+                  "rider": "希威森",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "jockey"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -2918,11 +3034,33 @@
                 "fastCount14d": 2,
                 "count14d": 2
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練2次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練2次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：7檔 ｜ 負120磅 ｜ 評分43分 ｜ 騎師：巴度 ｜ 練馬師：姚本輝"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    30.6
+                  ],
+                  "splitsDisplay": "30.6s (30.6s)",
+                  "sec1": 30.6,
+                  "sec2": 30.6,
+                  "fastestSingle": 30.6,
+                  "total2Sec": 30.6,
+                  "totalRaw": "30.6",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -3040,11 +3178,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：2檔 ｜ 負119磅 ｜ 評分42分 ｜ 騎師：杜苑欣 ｜ 練馬師：沈集成"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    27.9,
+                    25.1
+                  ],
+                  "splitsDisplay": "53.0s (27.9s / 25.1s)",
+                  "sec1": 27.9,
+                  "sec2": 25.1,
+                  "fastestSingle": 25.1,
+                  "total2Sec": 53.0,
+                  "totalRaw": "53.0",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -3166,11 +3327,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳4課（騎師1次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳5課（騎師1次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：9檔 ｜ 負134磅 ｜ 評分78分 ｜ 騎師：艾道拿 ｜ 練馬師：大衛希斯"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    29.9,
+                    28.2
+                  ],
+                  "splitsDisplay": "58.1s (29.9s / 28.2s)",
+                  "sec1": 29.9,
+                  "sec2": 28.2,
+                  "fastestSingle": 28.2,
+                  "total2Sec": 58.1,
+                  "totalRaw": "58.1",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "18/12",
                   "rawDate": "18/12",
@@ -3291,8 +3475,8 @@
               "jockey": {
                 "name": "紀仁安",
                 "pairCount14d": 0,
-                "fastCount14d": 0,
-                "count14d": 0
+                "fastCount14d": 1,
+                "count14d": 1
               },
               "trainer": {
                 "name": "呂健威",
@@ -3306,11 +3490,34 @@
                 "fastCount14d": 3,
                 "count14d": 3
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練3次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師1次 / 練馬師0次 / 副練3次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：1檔 ｜ 負131磅 ｜ 評分75分 ｜ 騎師：紀仁安 ｜ 練馬師：呂健威"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    32.5,
+                    28.0
+                  ],
+                  "splitsDisplay": "1.00.5s (32.5s / 28.0s)",
+                  "sec1": 32.5,
+                  "sec2": 28.0,
+                  "fastestSingle": 28.0,
+                  "total2Sec": 60.5,
+                  "totalRaw": "1.00.5",
+                  "rider": "紀仁安",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "jockey"
+                },
                 {
                   "date": "18/12",
                   "rawDate": "18/12",
@@ -3422,11 +3629,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳1課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳2課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：3檔 ｜ 負130磅 ｜ 評分74分 ｜ 騎師：麥文堅 ｜ 練馬師：蔡約翰"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    30.2,
+                    24.9
+                  ],
+                  "splitsDisplay": "55.1s (30.2s / 24.9s)",
+                  "sec1": 30.2,
+                  "sec2": 24.9,
+                  "fastestSingle": 24.9,
+                  "total2Sec": 55.1,
+                  "totalRaw": "55.1",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "09/12",
                   "rawDate": "09/12",
@@ -3585,11 +3815,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳1課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳2課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：12檔 ｜ 負122磅 ｜ 評分66分 ｜ 騎師：黃智弘 (-3) ｜ 練馬師：方嘉柏"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 草地",
+                  "venue": "沙田 草地",
+                  "partner": "",
+                  "splits": [
+                    29.6,
+                    26.0
+                  ],
+                  "splitsDisplay": "55.6s (29.6s / 26.0s)",
+                  "sec1": 29.6,
+                  "sec2": 26.0,
+                  "fastestSingle": 26.0,
+                  "total2Sec": 55.6,
+                  "totalRaw": "55.6",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "15/12",
                   "rawDate": "15/12",
@@ -3876,11 +4129,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：8檔 ｜ 負119磅 ｜ 評分63分 ｜ 騎師：袁幸堯 (-7) ｜ 練馬師：沈集成"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    28.7,
+                    25.5
+                  ],
+                  "splitsDisplay": "54.2s (28.7s / 25.5s)",
+                  "sec1": 28.7,
+                  "sec2": 25.5,
+                  "fastestSingle": 25.5,
+                  "total2Sec": 54.2,
+                  "totalRaw": "54.2",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "14/12",
                   "rawDate": "14/12",
@@ -4237,8 +4513,8 @@
               "jockey": {
                 "name": "奧璇璧",
                 "pairCount14d": 0,
-                "fastCount14d": 0,
-                "count14d": 0
+                "fastCount14d": 1,
+                "count14d": 1
               },
               "trainer": {
                 "name": "黎昭昇",
@@ -4252,11 +4528,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師1次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：10檔 ｜ 負116磅 ｜ 評分60分 ｜ 騎師：奧璇璧 ｜ 練馬師：黎昭昇"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    33.4,
+                    27.8
+                  ],
+                  "splitsDisplay": "1.01.2s (33.4s / 27.8s)",
+                  "sec1": 33.4,
+                  "sec2": 27.8,
+                  "fastestSingle": 27.8,
+                  "total2Sec": 61.2,
+                  "totalRaw": "1.01.2",
+                  "rider": "奧璇璧",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "jockey"
+                },
                 {
                   "date": "18/12",
                   "rawDate": "18/12",
@@ -4350,8 +4649,8 @@
               "jockey": {
                 "name": "杜苑欣",
                 "pairCount14d": 0,
-                "fastCount14d": 0,
-                "count14d": 0
+                "fastCount14d": 1,
+                "count14d": 1
               },
               "trainer": {
                 "name": "姚本輝",
@@ -4365,11 +4664,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳5課（騎師1次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：6檔 ｜ 負116磅 ｜ 評分60分 ｜ 騎師：杜苑欣 ｜ 練馬師：姚本輝"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    32.1,
+                    25.9
+                  ],
+                  "splitsDisplay": "58.0s (32.1s / 25.9s)",
+                  "sec1": 32.1,
+                  "sec2": 25.9,
+                  "fastestSingle": 25.9,
+                  "total2Sec": 58.0,
+                  "totalRaw": "58.0",
+                  "rider": "杜苑欣",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "jockey"
+                },
                 {
                   "date": "15/12",
                   "rawDate": "15/12",
@@ -4521,11 +4843,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：4檔 ｜ 負135磅 ｜ 評分60分 ｜ 騎師：艾道拿 ｜ 練馬師：蔡約翰"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    27.8,
+                    25.1
+                  ],
+                  "splitsDisplay": "52.9s (27.8s / 25.1s)",
+                  "sec1": 27.8,
+                  "sec2": 25.1,
+                  "fastestSingle": 25.1,
+                  "total2Sec": 52.9,
+                  "totalRaw": "52.9",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "18/12",
                   "rawDate": "18/12",
@@ -4622,8 +4967,8 @@
               "jockey": {
                 "name": "何澤堯",
                 "pairCount14d": 0,
-                "fastCount14d": 0,
-                "count14d": 0
+                "fastCount14d": 1,
+                "count14d": 1
               },
               "trainer": {
                 "name": "羅富全",
@@ -4637,11 +4982,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師1次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：10檔 ｜ 負134磅 ｜ 評分59分 ｜ 騎師：何澤堯 ｜ 練馬師：羅富全"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    29.9,
+                    24.5
+                  ],
+                  "splitsDisplay": "54.4s (29.9s / 24.5s)",
+                  "sec1": 29.9,
+                  "sec2": 24.5,
+                  "fastestSingle": 24.5,
+                  "total2Sec": 54.4,
+                  "totalRaw": "54.4",
+                  "rider": "何澤堯",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "jockey"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -5086,14 +5454,36 @@
               "asstTrainer": {
                 "name": "姚本輝副練",
                 "pairCount14d": 0,
-                "fastCount14d": 2,
-                "count14d": 2
+                "fastCount14d": 3,
+                "count14d": 3
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師1次 / 練馬師0次 / 副練2次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師1次 / 練馬師0次 / 副練3次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：8檔 ｜ 負126磅 ｜ 評分51分 ｜ 騎師：麥文堅 ｜ 練馬師：姚本輝"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    31.2
+                  ],
+                  "splitsDisplay": "31.2s (31.2s)",
+                  "sec1": 31.2,
+                  "sec2": 31.2,
+                  "fastestSingle": 31.2,
+                  "total2Sec": 31.2,
+                  "totalRaw": "31.2",
+                  "rider": "副練馬師",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "asstTrainer"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -5330,14 +5720,36 @@
               "asstTrainer": {
                 "name": "蘇偉賢副練",
                 "pairCount14d": 0,
-                "fastCount14d": 3,
-                "count14d": 3
+                "fastCount14d": 4,
+                "count14d": 4
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練3次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練4次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：6檔 ｜ 負121磅 ｜ 評分46分 ｜ 騎師：巫顯東 (-2) ｜ 練馬師：蘇偉賢"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    28.4
+                  ],
+                  "splitsDisplay": "28.4s (28.4s)",
+                  "sec1": 28.4,
+                  "sec2": 28.4,
+                  "fastestSingle": 28.4,
+                  "total2Sec": 28.4,
+                  "totalRaw": "28.4",
+                  "rider": "副練馬師",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "asstTrainer"
+                },
                 {
                   "date": "18/12",
                   "rawDate": "18/12",
@@ -5775,8 +6187,8 @@
               "jockey": {
                 "name": "希威森",
                 "pairCount14d": 0,
-                "fastCount14d": 3,
-                "count14d": 3
+                "fastCount14d": 4,
+                "count14d": 4
               },
               "trainer": {
                 "name": "呂健威",
@@ -5790,11 +6202,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師3次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師4次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：9檔 ｜ 負116磅 ｜ 評分41分 ｜ 騎師：希威森 ｜ 練馬師：呂健威"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    29.9,
+                    27.1
+                  ],
+                  "splitsDisplay": "57.0s (29.9s / 27.1s)",
+                  "sec1": 29.9,
+                  "sec2": 27.1,
+                  "fastestSingle": 27.1,
+                  "total2Sec": 57.0,
+                  "totalRaw": "57.0",
+                  "rider": "希威森",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "jockey"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -5922,11 +6357,35 @@
                 "fastCount14d": 3,
                 "count14d": 3
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練3次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練3次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：9檔 ｜ 負135磅 ｜ 評分60分 ｜ 騎師：黎應揚 ｜ 練馬師：廖康銘"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    33.1,
+                    28.4,
+                    24.1
+                  ],
+                  "splitsDisplay": "1.25.6s (33.1s / 28.4s / 24.1s)",
+                  "sec1": 28.4,
+                  "sec2": 24.1,
+                  "fastestSingle": 24.1,
+                  "total2Sec": 52.5,
+                  "totalRaw": "1.25.6",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "15/12",
                   "rawDate": "15/12",
@@ -6170,11 +6629,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳5課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳6課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：8檔 ｜ 負132磅 ｜ 評分57分 ｜ 騎師：黃智弘 (-3) ｜ 練馬師：沈集成"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    28.4,
+                    25.3
+                  ],
+                  "splitsDisplay": "53.7s (28.4s / 25.3s)",
+                  "sec1": 28.4,
+                  "sec2": 25.3,
+                  "fastestSingle": 25.3,
+                  "total2Sec": 53.7,
+                  "totalRaw": "53.7",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -6679,8 +7161,8 @@
               "jockey": {
                 "name": "班德禮",
                 "pairCount14d": 0,
-                "fastCount14d": 0,
-                "count14d": 0
+                "fastCount14d": 1,
+                "count14d": 1
               },
               "trainer": {
                 "name": "大衛希斯",
@@ -6694,11 +7176,35 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳5課（騎師1次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：6檔 ｜ 負122磅 ｜ 評分47分 ｜ 騎師：班德禮 ｜ 練馬師：大衛希斯"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    30.5,
+                    26.9,
+                    26.2
+                  ],
+                  "splitsDisplay": "1.23.6s (30.5s / 26.9s / 26.2s)",
+                  "sec1": 26.9,
+                  "sec2": 26.2,
+                  "fastestSingle": 26.2,
+                  "total2Sec": 53.1,
+                  "totalRaw": "1.23.6",
+                  "rider": "班德禮",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "jockey"
+                },
                 {
                   "date": "18/12",
                   "rawDate": "18/12",
@@ -7183,11 +7689,33 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳2課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：12檔 ｜ 負117磅 ｜ 評分42分 ｜ 騎師：杜苑欣 ｜ 練馬師：姚本輝"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    31.5
+                  ],
+                  "splitsDisplay": "31.5s (31.5s)",
+                  "sec1": 31.5,
+                  "sec2": 31.5,
+                  "fastestSingle": 31.5,
+                  "total2Sec": 31.5,
+                  "totalRaw": "31.5",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "08/12",
                   "rawDate": "08/12",
@@ -7282,11 +7810,33 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳5課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：2檔 ｜ 負116磅 ｜ 評分41分 ｜ 騎師：巴度 ｜ 練馬師：蘇偉賢"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    27.9
+                  ],
+                  "splitsDisplay": "27.9s (27.9s)",
+                  "sec1": 27.9,
+                  "sec2": 27.9,
+                  "fastestSingle": 27.9,
+                  "total2Sec": 27.9,
+                  "totalRaw": "27.9",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -7534,14 +8084,37 @@
               "asstTrainer": {
                 "name": "呂健威副練",
                 "pairCount14d": 0,
-                "fastCount14d": 2,
-                "count14d": 2
+                "fastCount14d": 3,
+                "count14d": 3
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練2次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練3次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：5檔 ｜ 負134磅 ｜ 評分58分 ｜ 騎師：霍宏聲 ｜ 練馬師：呂健威"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    29.3,
+                    25.5
+                  ],
+                  "splitsDisplay": "54.8s (29.3s / 25.5s)",
+                  "sec1": 29.3,
+                  "sec2": 25.5,
+                  "fastestSingle": 25.5,
+                  "total2Sec": 54.8,
+                  "totalRaw": "54.8",
+                  "rider": "副練馬師",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "asstTrainer"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -7643,9 +8216,9 @@
               ],
               "jockey": {
                 "name": "麥文堅",
-                "pairCount14d": 0,
-                "fastCount14d": 0,
-                "count14d": 0
+                "pairCount14d": 1,
+                "fastCount14d": 1,
+                "count14d": 1
               },
               "trainer": {
                 "name": "沈集成",
@@ -7659,11 +8232,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師1次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：3檔 ｜ 負130磅 ｜ 評分54分 ｜ 騎師：麥文堅 ｜ 練馬師：沈集成"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "拍跳",
+                  "isPair": true,
+                  "track": "沙田 草閘",
+                  "venue": "沙田 草閘",
+                  "partner": "升升雙息",
+                  "splits": [
+                    26.9,
+                    26.2
+                  ],
+                  "splitsDisplay": "53.1s (26.9s / 26.2s)",
+                  "sec1": 26.9,
+                  "sec2": 26.2,
+                  "fastestSingle": 26.2,
+                  "total2Sec": 53.1,
+                  "totalRaw": "53.1",
+                  "rider": "麥文堅",
+                  "note": "官方拍跳紀錄",
+                  "riderRole": "jockey"
+                },
                 {
                   "date": "16/12",
                   "rawDate": "16/12",
@@ -8019,11 +8615,33 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳2課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：11檔 ｜ 負125磅 ｜ 評分49分 ｜ 騎師：希威森 ｜ 練馬師：姚本輝"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    31.1
+                  ],
+                  "splitsDisplay": "31.1s (31.1s)",
+                  "sec1": 31.1,
+                  "sec2": 31.1,
+                  "fastestSingle": 31.1,
+                  "total2Sec": 31.1,
+                  "totalRaw": "31.1",
+                  "rider": "袁幸堯",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "otherJockey"
+                },
                 {
                   "date": "12/12",
                   "rawDate": "12/12",
@@ -8906,9 +9524,9 @@
               ],
               "jockey": {
                 "name": "何澤堯",
-                "pairCount14d": 0,
-                "fastCount14d": 0,
-                "count14d": 0
+                "pairCount14d": 1,
+                "fastCount14d": 1,
+                "count14d": 1
               },
               "trainer": {
                 "name": "呂健威",
@@ -8922,11 +9540,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳5課（騎師1次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：6檔 ｜ 負132磅 ｜ 評分77分 ｜ 騎師：何澤堯 ｜ 練馬師：呂健威"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "拍跳",
+                  "isPair": true,
+                  "track": "沙田 草閘",
+                  "venue": "沙田 草閘",
+                  "partner": "同心",
+                  "splits": [
+                    25.2,
+                    22.7
+                  ],
+                  "splitsDisplay": "47.9s (25.2s / 22.7s)",
+                  "sec1": 25.2,
+                  "sec2": 22.7,
+                  "fastestSingle": 22.7,
+                  "total2Sec": 47.9,
+                  "totalRaw": "47.9",
+                  "rider": "何澤堯",
+                  "note": "官方拍跳紀錄",
+                  "riderRole": "jockey"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -9146,8 +9787,8 @@
               "jockey": {
                 "name": "麥文堅",
                 "pairCount14d": 0,
-                "fastCount14d": 0,
-                "count14d": 0
+                "fastCount14d": 1,
+                "count14d": 1
               },
               "trainer": {
                 "name": "羅富全",
@@ -9161,11 +9802,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師1次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：9檔 ｜ 負124磅 ｜ 評分69分 ｜ 騎師：麥文堅 ｜ 練馬師：羅富全"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    30.6,
+                    25.7
+                  ],
+                  "splitsDisplay": "56.3s (30.6s / 25.7s)",
+                  "sec1": 30.6,
+                  "sec2": 25.7,
+                  "fastestSingle": 25.7,
+                  "total2Sec": 56.3,
+                  "totalRaw": "56.3",
+                  "rider": "麥文堅",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "jockey"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -9494,11 +10158,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：2檔 ｜ 負120磅 ｜ 評分65分 ｜ 騎師：潘明輝 ｜ 練馬師：蔡約翰"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "拍跳",
+                  "isPair": true,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "極速寶寶",
+                  "splits": [
+                    30.3,
+                    25.1
+                  ],
+                  "splitsDisplay": "55.4s (30.3s / 25.1s)",
+                  "sec1": 30.3,
+                  "sec2": 25.1,
+                  "fastestSingle": 25.1,
+                  "total2Sec": 55.4,
+                  "totalRaw": "55.4",
+                  "rider": "助手",
+                  "note": "官方拍跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "18/12",
                   "rawDate": "18/12",
@@ -9616,11 +10303,33 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳2課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：4檔 ｜ 負119磅 ｜ 評分64分 ｜ 騎師：杜苑欣 ｜ 練馬師：韋達"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    27.5
+                  ],
+                  "splitsDisplay": "27.5s (27.5s)",
+                  "sec1": 27.5,
+                  "sec2": 27.5,
+                  "fastestSingle": 27.5,
+                  "total2Sec": 27.5,
+                  "totalRaw": "27.5",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -10439,11 +11148,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：12檔 ｜ 負132磅 ｜ 評分76分 ｜ 騎師：黎應揚 ｜ 練馬師：沈集成"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    29.0,
+                    25.2
+                  ],
+                  "splitsDisplay": "54.2s (29.0s / 25.2s)",
+                  "sec1": 29.0,
+                  "sec2": 25.2,
+                  "fastestSingle": 25.2,
+                  "total2Sec": 54.2,
+                  "totalRaw": "54.2",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "16/12",
                   "rawDate": "16/12",
@@ -11276,11 +12008,33 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：4檔 ｜ 負120磅 ｜ 評分64分 ｜ 騎師：鍾易禮 (-2) ｜ 練馬師：蘇偉賢"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    26.7
+                  ],
+                  "splitsDisplay": "26.7s (26.7s)",
+                  "sec1": 26.7,
+                  "sec2": 26.7,
+                  "fastestSingle": 26.7,
+                  "total2Sec": 26.7,
+                  "totalRaw": "26.7",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "11/12",
                   "rawDate": "11/12",
@@ -11398,11 +12152,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳5課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：9檔 ｜ 負120磅 ｜ 評分64分 ｜ 騎師：巴度 ｜ 練馬師：甘敏斯"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    30.0,
+                    25.8
+                  ],
+                  "splitsDisplay": "55.8s (30.0s / 25.8s)",
+                  "sec1": 30.0,
+                  "sec2": 25.8,
+                  "fastestSingle": 25.8,
+                  "total2Sec": 55.8,
+                  "totalRaw": "55.8",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "18/12",
                   "rawDate": "18/12",
@@ -11853,8 +12630,8 @@
               "jockey": {
                 "name": "田泰安",
                 "pairCount14d": 1,
-                "fastCount14d": 1,
-                "count14d": 1
+                "fastCount14d": 2,
+                "count14d": 2
               },
               "trainer": {
                 "name": "葉楚航",
@@ -11868,11 +12645,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳5課（騎師1次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳6課（騎師2次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：10檔 ｜ 負118磅 ｜ 評分62分 ｜ 騎師：田泰安 ｜ 練馬師：葉楚航"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    30.2,
+                    26.5
+                  ],
+                  "splitsDisplay": "56.7s (30.2s / 26.5s)",
+                  "sec1": 30.2,
+                  "sec2": 26.5,
+                  "fastestSingle": 26.5,
+                  "total2Sec": 56.7,
+                  "totalRaw": "56.7",
+                  "rider": "田泰安",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "jockey"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -12047,11 +12847,34 @@
                 "fastCount14d": 1,
                 "count14d": 1
               },
-              "riderSummaryNote": "官方21日快跳2課（騎師0次 / 練馬師0次 / 副練1次）",
+              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練1次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：9檔 ｜ 負135磅 ｜ 評分96分 ｜ 騎師：黃智弘 (-3) ｜ 練馬師：沈集成"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 草地",
+                  "venue": "沙田 草地",
+                  "partner": "",
+                  "splits": [
+                    30.5,
+                    24.9
+                  ],
+                  "splitsDisplay": "55.4s (30.5s / 24.9s)",
+                  "sec1": 30.5,
+                  "sec2": 24.9,
+                  "fastestSingle": 24.9,
+                  "total2Sec": 55.4,
+                  "totalRaw": "55.4",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "16/12",
                   "rawDate": "16/12",
@@ -12131,8 +12954,8 @@
               "jockey": {
                 "name": "班德禮",
                 "pairCount14d": 0,
-                "fastCount14d": 1,
-                "count14d": 1
+                "fastCount14d": 2,
+                "count14d": 2
               },
               "trainer": {
                 "name": "呂健威",
@@ -12146,11 +12969,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師1次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師2次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：5檔 ｜ 負135磅 ｜ 評分96分 ｜ 騎師：班德禮 ｜ 練馬師：呂健威"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    30.2,
+                    26.3
+                  ],
+                  "splitsDisplay": "56.5s (30.2s / 26.3s)",
+                  "sec1": 30.2,
+                  "sec2": 26.3,
+                  "fastestSingle": 26.3,
+                  "total2Sec": 56.5,
+                  "totalRaw": "56.5",
+                  "rider": "班德禮",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "jockey"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -12507,11 +13353,33 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：1檔 ｜ 負125磅 ｜ 評分86分 ｜ 騎師：巴度 ｜ 練馬師：徐雨石"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    34.0
+                  ],
+                  "splitsDisplay": "34.0s (34.0s)",
+                  "sec1": 34.0,
+                  "sec2": 34.0,
+                  "fastestSingle": 34.0,
+                  "total2Sec": 34.0,
+                  "totalRaw": "34.0",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "19/12",
                   "rawDate": "19/12",
@@ -12869,11 +13737,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳2課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：8檔 ｜ 負120磅 ｜ 評分81分 ｜ 騎師：蔡明紹 ｜ 練馬師：蔡約翰"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    30.3,
+                    24.5
+                  ],
+                  "splitsDisplay": "54.8s (30.3s / 24.5s)",
+                  "sec1": 30.3,
+                  "sec2": 24.5,
+                  "fastestSingle": 24.5,
+                  "total2Sec": 54.8,
+                  "totalRaw": "54.8",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "10/12",
                   "rawDate": "10/12",
@@ -13014,11 +13905,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：10檔 ｜ 負119磅 ｜ 評分80分 ｜ 騎師：楊明綸 ｜ 練馬師：蔡約翰"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    32.6,
+                    24.5
+                  ],
+                  "splitsDisplay": "57.1s (32.6s / 24.5s)",
+                  "sec1": 32.6,
+                  "sec2": 24.5,
+                  "fastestSingle": 24.5,
+                  "total2Sec": 57.1,
+                  "totalRaw": "57.1",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -13121,8 +14035,8 @@
               "jockey": {
                 "name": "杜苑欣",
                 "pairCount14d": 0,
-                "fastCount14d": 0,
-                "count14d": 0
+                "fastCount14d": 1,
+                "count14d": 1
               },
               "trainer": {
                 "name": "羅富全",
@@ -13136,11 +14050,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師1次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：11檔 ｜ 負119磅 ｜ 評分80分 ｜ 騎師：杜苑欣 ｜ 練馬師：羅富全"
               ],
               "gallops14d": [
+                {
+                  "date": "21/12",
+                  "rawDate": "21/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    29.7,
+                    25.6
+                  ],
+                  "splitsDisplay": "55.3s (29.7s / 25.6s)",
+                  "sec1": 29.7,
+                  "sec2": 25.6,
+                  "fastestSingle": 25.6,
+                  "total2Sec": 55.3,
+                  "totalRaw": "55.3",
+                  "rider": "杜苑欣",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "jockey"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
