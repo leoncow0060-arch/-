@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T09:52:20.485241+08:00",
+  "updatedAt": "2026-12-22T10:41:02.384048+08:00",
   "raceDays": [
     {
       "id": "2026-12-23-HV",
@@ -11,7 +11,7 @@
       "label": "2026-12-23 (跑馬地) — 官方排位與21日晨操 (全9場 · 自動更新)",
       "venue": "跑馬地",
       "going": "好地",
-      "syncedAt": "2026-12-22T09:52:20.462414+08:00",
+      "syncedAt": "2026-12-22T10:41:02.357098+08:00",
       "races": [
         {
           "raceNo": 1,
@@ -11770,11 +11770,33 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳4課（騎師2次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳5課（騎師2次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-23 官方排位：2檔 ｜ 負121磅 ｜ 評分65分 ｜ 騎師：潘明輝 ｜ 練馬師：賀賢"
               ],
               "gallops14d": [
+                {
+                  "date": "22/12",
+                  "rawDate": "22/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    30.7
+                  ],
+                  "splitsDisplay": "30.7s (30.7s)",
+                  "sec1": 30.7,
+                  "sec2": 30.7,
+                  "fastestSingle": 30.7,
+                  "total2Sec": 30.7,
+                  "totalRaw": "30.7",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "19/12",
                   "rawDate": "19/12",
