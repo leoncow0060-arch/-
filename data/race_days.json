@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T09:51:05.995593+08:00",
+  "updatedAt": "2026-12-25T10:39:58.249780+08:00",
   "raceDays": [
     {
       "id": "2026-12-26-ST",
@@ -11,7 +11,7 @@
       "label": "2026-12-26 (沙田) — 官方排位與21日晨操 (全11場 · 自動更新)",
       "venue": "沙田",
       "going": "好地",
-      "syncedAt": "2026-12-25T09:51:05.900154+08:00",
+      "syncedAt": "2026-12-25T10:39:58.163224+08:00",
       "races": [
         {
           "raceNo": 1,
@@ -9144,11 +9144,33 @@
                 "fastCount14d": 1,
                 "count14d": 1
               },
-              "riderSummaryNote": "官方21日快跳5課（騎師3次 / 練馬師0次 / 副練1次）",
+              "riderSummaryNote": "官方21日快跳6課（騎師3次 / 練馬師0次 / 副練1次）",
               "trotsSummary": [
                 "馬會 2026-12-26 官方排位：9檔 ｜ 負128磅 ｜ 評分52分 ｜ 騎師：田泰安 ｜ 練馬師：桂福特"
               ],
               "gallops14d": [
+                {
+                  "date": "25/12",
+                  "rawDate": "25/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    32.7
+                  ],
+                  "splitsDisplay": "32.7s (32.7s)",
+                  "sec1": 32.7,
+                  "sec2": 32.7,
+                  "fastestSingle": 32.7,
+                  "total2Sec": 32.7,
+                  "totalRaw": "32.7",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
@@ -11064,11 +11086,34 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳2課（騎師1次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳3課（騎師1次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-26 官方排位：13檔 ｜ 負119磅 ｜ 評分64分 ｜ 騎師：潘明輝 ｜ 練馬師：賀賢"
               ],
               "gallops14d": [
+                {
+                  "date": "25/12",
+                  "rawDate": "25/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    33.1,
+                    31.7
+                  ],
+                  "splitsDisplay": "1.04.8s (33.1s / 31.7s)",
+                  "sec1": 33.1,
+                  "sec2": 31.7,
+                  "fastestSingle": 31.7,
+                  "total2Sec": 64.8,
+                  "totalRaw": "1.04.8",
+                  "rider": "助手",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "assistant"
+                },
                 {
                   "date": "17/12",
                   "rawDate": "17/12",
