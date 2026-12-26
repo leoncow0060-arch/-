@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T11:31:35.171951+08:00",
+  "updatedAt": "2026-12-26T12:34:14.795162+08:00",
   "raceDays": [
     {
       "id": "2026-12-26-ST",
@@ -11,7 +11,7 @@
       "label": "2026-12-26 (沙田) — 官方排位與21日晨操 (全11場 · 自動更新)",
       "venue": "沙田",
       "going": "好地",
-      "syncedAt": "2026-12-26T11:31:35.113881+08:00",
+      "syncedAt": "2026-12-26T12:34:14.748356+08:00",
       "races": [
         {
           "raceNo": 1,
@@ -168,174 +168,6 @@
                   "rider": "黃寶妮",
                   "note": "官方單跳紀錄",
                   "riderRole": "otherJockey"
-                }
-              ]
-            },
-            {
-              "no": 3,
-              "name": "大才 (G192)",
-              "weight": 135,
-              "overweight": "",
-              "draw": 7,
-              "rating": 40,
-              "ratingDiff": "",
-              "bodyWeight": 1082,
-              "bodyWeightDiff": "",
-              "bestTime": "1:08.74",
-              "age": 9,
-              "gear": "H",
-              "priorityNote": "正選",
-              "runningStyle": "居中",
-              "styleNote": "馬會 2026-12-26 自動同步 (葉楚航廄)",
-              "recentForm": "6-6-2-4-5-8",
-              "daysSinceLastRun": 24,
-              "lastRaceDate": "",
-              "isQuickUnder8d": false,
-              "isQuickBackup14d": false,
-              "sameDistRuns": [
-                {
-                  "date": "同程最佳 (1200米)",
-                  "weight": 135,
-                  "time": "1:08.74"
-                }
-              ],
-              "jockey": {
-                "name": "袁幸堯 (-7)",
-                "pairCount14d": 0,
-                "fastCount14d": 0,
-                "count14d": 0
-              },
-              "trainer": {
-                "name": "葉楚航",
-                "pairCount14d": 0,
-                "fastCount14d": 0,
-                "count14d": 0
-              },
-              "asstTrainer": {
-                "name": "葉楚航副練",
-                "pairCount14d": 0,
-                "fastCount14d": 0,
-                "count14d": 0
-              },
-              "riderSummaryNote": "官方21日快跳5課（騎師0次 / 練馬師0次 / 副練0次）",
-              "trotsSummary": [
-                "馬會 2026-12-26 官方排位：7檔 ｜ 負135磅 ｜ 評分40分 ｜ 騎師：袁幸堯 (-7) ｜ 練馬師：葉楚航"
-              ],
-              "gallops14d": [
-                {
-                  "date": "24/12",
-                  "rawDate": "24/12",
-                  "in14d": true,
-                  "type": "單跳",
-                  "isPair": false,
-                  "track": "沙田 全天候",
-                  "venue": "沙田 全天候",
-                  "partner": "",
-                  "splits": [
-                    29.0,
-                    26.0
-                  ],
-                  "splitsDisplay": "55.0s (29.0s / 26.0s)",
-                  "sec1": 29.0,
-                  "sec2": 26.0,
-                  "fastestSingle": 26.0,
-                  "total2Sec": 55.0,
-                  "totalRaw": "55.0",
-                  "rider": "助手",
-                  "note": "官方單跳紀錄",
-                  "riderRole": "assistant"
-                },
-                {
-                  "date": "21/12",
-                  "rawDate": "21/12",
-                  "in14d": true,
-                  "type": "單跳",
-                  "isPair": false,
-                  "track": "沙田 全天候",
-                  "venue": "沙田 全天候",
-                  "partner": "",
-                  "splits": [
-                    29.1,
-                    25.8
-                  ],
-                  "splitsDisplay": "54.9s (29.1s / 25.8s)",
-                  "sec1": 29.1,
-                  "sec2": 25.8,
-                  "fastestSingle": 25.8,
-                  "total2Sec": 54.9,
-                  "totalRaw": "54.9",
-                  "rider": "助手",
-                  "note": "官方單跳紀錄",
-                  "riderRole": "assistant"
-                },
-                {
-                  "date": "17/12",
-                  "rawDate": "17/12",
-                  "in14d": true,
-                  "type": "拍跳",
-                  "isPair": true,
-                  "track": "沙田 全天候",
-                  "venue": "沙田 全天候",
-                  "partner": "優才",
-                  "splits": [
-                    28.8,
-                    25.4
-                  ],
-                  "splitsDisplay": "54.2s (28.8s / 25.4s)",
-                  "sec1": 28.8,
-                  "sec2": 25.4,
-                  "fastestSingle": 25.4,
-                  "total2Sec": 54.2,
-                  "totalRaw": "54.2",
-                  "rider": "助手",
-                  "note": "官方拍跳紀錄",
-                  "riderRole": "assistant"
-                },
-                {
-                  "date": "14/12",
-                  "rawDate": "14/12",
-                  "in14d": true,
-                  "type": "單跳",
-                  "isPair": false,
-                  "track": "沙田 全天候",
-                  "venue": "沙田 全天候",
-                  "partner": "",
-                  "splits": [
-                    30.0,
-                    27.2
-                  ],
-                  "splitsDisplay": "57.2s (30.0s / 27.2s)",
-                  "sec1": 30.0,
-                  "sec2": 27.2,
-                  "fastestSingle": 27.2,
-                  "total2Sec": 57.2,
-                  "totalRaw": "57.2",
-                  "rider": "助手",
-                  "note": "官方單跳紀錄",
-                  "riderRole": "assistant"
-                },
-                {
-                  "date": "11/12",
-                  "rawDate": "11/12",
-                  "in14d": true,
-                  "type": "單跳",
-                  "isPair": false,
-                  "track": "沙田 全天候",
-                  "venue": "沙田 全天候",
-                  "partner": "",
-                  "splits": [
-                    30.4,
-                    26.8
-                  ],
-                  "splitsDisplay": "57.2s (30.4s / 26.8s)",
-                  "sec1": 30.4,
-                  "sec2": 26.8,
-                  "fastestSingle": 26.8,
-                  "total2Sec": 57.2,
-                  "totalRaw": "57.2",
-                  "rider": "助手",
-                  "note": "官方單跳紀錄",
-                  "riderRole": "assistant"
                 }
               ]
             },
@@ -72836,7 +72668,7 @@
           "no": 3,
           "name": "大才",
           "draw": 7,
-          "jockey": "袁幸堯 (-7)",
+          "jockey": "",
           "zone": "居中",
           "best12m": "92",
           "bestDist12m": "91",
