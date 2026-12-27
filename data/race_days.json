@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T14:30:25.181388+08:00",
+  "updatedAt": "2026-12-27T15:42:33.560010+08:00",
   "raceDays": [
     {
       "id": "2026-12-29-HV",
@@ -11,7 +11,7 @@
       "label": "2026-12-29 (跑馬地) — 官方排位與21日晨操 (全9場 · 自動更新)",
       "venue": "跑馬地",
       "going": "好地",
-      "syncedAt": "2026-12-27T14:30:25.112286+08:00",
+      "syncedAt": "2026-12-27T15:42:33.490541+08:00",
       "races": [
         {
           "raceNo": 1,
@@ -10163,140 +10163,122 @@
             },
             {
               "no": 4,
-              "name": "極上芳華 (L429)",
-              "weight": 122,
+              "name": "凌登 (L151)",
+              "weight": 135,
               "overweight": "",
               "draw": 5,
-              "rating": 67,
+              "rating": 80,
               "ratingDiff": "",
               "bodyWeight": null,
               "bodyWeightDiff": "",
-              "bestTime": "",
-              "age": 4,
-              "gear": "B2",
+              "bestTime": "1:39.18",
+              "age": 5,
+              "gear": "TT",
               "priorityNote": "正選",
               "runningStyle": "居中",
-              "styleNote": "馬會 2026-12-29 自動同步 (羅富全廄)",
-              "recentForm": "-",
-              "daysSinceLastRun": null,
+              "styleNote": "馬會 2026-12-29 自動同步 (沈集成廄)",
+              "recentForm": "10-12-1-2-1-4",
+              "daysSinceLastRun": 65,
               "lastRaceDate": "",
               "isQuickUnder8d": false,
               "isQuickBackup14d": false,
-              "sameDistRuns": [],
+              "sameDistRuns": [
+                {
+                  "date": "同程最佳 (1650米)",
+                  "weight": 135,
+                  "time": "1:39.18"
+                }
+              ],
               "jockey": {
-                "name": "杜苑欣",
-                "pairCount14d": 1,
-                "fastCount14d": 2,
-                "count14d": 2
+                "name": "黎應揚",
+                "pairCount14d": 0,
+                "fastCount14d": 0,
+                "count14d": 0
               },
               "trainer": {
-                "name": "羅富全",
+                "name": "沈集成",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "羅富全副練",
-                "pairCount14d": 1,
-                "fastCount14d": 1,
-                "count14d": 1
+                "name": "沈集成副練",
+                "pairCount14d": 0,
+                "fastCount14d": 3,
+                "count14d": 3
               },
-              "riderSummaryNote": "官方21日快跳4課（騎師2次 / 練馬師0次 / 副練1次）",
+              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練3次）",
               "trotsSummary": [
-                "馬會 2026-12-29 官方排位：5檔 ｜ 負122磅 ｜ 評分67分 ｜ 騎師：杜苑欣 ｜ 練馬師：羅富全"
+                "馬會 2026-12-29 官方排位：5檔 ｜ 負135磅 ｜ 評分80分 ｜ 騎師：黎應揚 ｜ 練馬師：沈集成"
               ],
               "gallops14d": [
                 {
                   "date": "24/12",
                   "rawDate": "24/12",
                   "in14d": true,
-                  "type": "拍跳",
-                  "isPair": true,
-                  "track": "沙田 全天候",
-                  "venue": "沙田 全天候",
-                  "partner": "獎星",
-                  "splits": [
-                    32.1,
-                    25.3
-                  ],
-                  "splitsDisplay": "57.4s (32.1s / 25.3s)",
-                  "sec1": 32.1,
-                  "sec2": 25.3,
-                  "fastestSingle": 25.3,
-                  "total2Sec": 57.4,
-                  "totalRaw": "57.4",
-                  "rider": "杜苑欣",
-                  "note": "官方拍跳紀錄",
-                  "riderRole": "jockey"
-                },
-                {
-                  "date": "14/12",
-                  "rawDate": "14/12",
-                  "in14d": true,
                   "type": "單跳",
                   "isPair": false,
-                  "track": "沙田 全天候",
-                  "venue": "沙田 全天候",
+                  "track": "從化 全天候",
+                  "venue": "從化 全天候",
                   "partner": "",
                   "splits": [
-                    31.1,
-                    26.6
+                    29.5,
+                    26.1
                   ],
-                  "splitsDisplay": "57.7s (31.1s / 26.6s)",
-                  "sec1": 31.1,
-                  "sec2": 26.6,
-                  "fastestSingle": 26.6,
-                  "total2Sec": 57.7,
-                  "totalRaw": "57.7",
-                  "rider": "杜苑欣",
-                  "note": "官方單跳紀錄",
-                  "riderRole": "jockey"
-                },
-                {
-                  "date": "11/12",
-                  "rawDate": "11/12",
-                  "in14d": true,
-                  "type": "單跳",
-                  "isPair": false,
-                  "track": "沙田 全天候",
-                  "venue": "沙田 全天候",
-                  "partner": "",
-                  "splits": [
-                    31.1,
-                    25.7
-                  ],
-                  "splitsDisplay": "56.8s (31.1s / 25.7s)",
-                  "sec1": 31.1,
-                  "sec2": 25.7,
-                  "fastestSingle": 25.7,
-                  "total2Sec": 56.8,
-                  "totalRaw": "56.8",
-                  "rider": "奧璇璧",
-                  "note": "官方單跳紀錄",
-                  "riderRole": "otherJockey"
-                },
-                {
-                  "date": "08/12",
-                  "rawDate": "08/12",
-                  "in14d": true,
-                  "type": "拍跳",
-                  "isPair": true,
-                  "track": "沙田 草地",
-                  "venue": "沙田 草地",
-                  "partner": "紫荊盛勢",
-                  "splits": [
-                    30.4,
-                    30.1,
-                    25.2
-                  ],
-                  "splitsDisplay": "1.25.7s (30.4s / 30.1s / 25.2s)",
-                  "sec1": 30.1,
-                  "sec2": 25.2,
-                  "fastestSingle": 25.2,
-                  "total2Sec": 55.3,
-                  "totalRaw": "1.25.7",
+                  "splitsDisplay": "55.6s (29.5s / 26.1s)",
+                  "sec1": 29.5,
+                  "sec2": 26.1,
+                  "fastestSingle": 26.1,
+                  "total2Sec": 55.6,
+                  "totalRaw": "55.6",
                   "rider": "副練馬師",
-                  "note": "官方拍跳紀錄",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "asstTrainer"
+                },
+                {
+                  "date": "13/12",
+                  "rawDate": "13/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "從化 全天候",
+                  "venue": "從化 全天候",
+                  "partner": "",
+                  "splits": [
+                    28.2,
+                    25.5
+                  ],
+                  "splitsDisplay": "53.7s (28.2s / 25.5s)",
+                  "sec1": 28.2,
+                  "sec2": 25.5,
+                  "fastestSingle": 25.5,
+                  "total2Sec": 53.7,
+                  "totalRaw": "53.7",
+                  "rider": "副練馬師",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "asstTrainer"
+                },
+                {
+                  "date": "10/12",
+                  "rawDate": "10/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "從化 全天候",
+                  "venue": "從化 全天候",
+                  "partner": "",
+                  "splits": [
+                    29.2,
+                    25.5
+                  ],
+                  "splitsDisplay": "54.7s (29.2s / 25.5s)",
+                  "sec1": 29.2,
+                  "sec2": 25.5,
+                  "fastestSingle": 25.5,
+                  "total2Sec": 54.7,
+                  "totalRaw": "54.7",
+                  "rider": "副練馬師",
+                  "note": "官方單跳紀錄",
                   "riderRole": "asstTrainer"
                 }
               ]
@@ -90375,7 +90357,7 @@
           "no": 4,
           "name": "極上芳華",
           "draw": 5,
-          "jockey": "杜苑欣",
+          "jockey": "黎應揚",
           "zone": "居中",
           "best12m": "-",
           "bestDist12m": "-",
