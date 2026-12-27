@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T17:26:17.178557+08:00",
+  "updatedAt": "2026-12-27T18:24:42.073150+08:00",
   "raceDays": [
     {
       "id": "2026-12-29-HV",
@@ -11,7 +11,7 @@
       "label": "2026-12-29 (跑馬地) — 官方排位與21日晨操 (全9場 · 自動更新)",
       "venue": "跑馬地",
       "going": "好地",
-      "syncedAt": "2026-12-27T17:26:17.135647+08:00",
+      "syncedAt": "2026-12-27T18:24:42.030065+08:00",
       "races": [
         {
           "raceNo": 1,
@@ -89333,7 +89333,7 @@
     },
     "2026-12-29-HV_R1": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 11:38 AM",
+      "fetchedAt": "2026-12-27 05:12 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -89496,7 +89496,7 @@
     },
     "2026-12-29-HV_R2": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 11:38 AM",
+      "fetchedAt": "2026-12-27 05:12 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -89659,7 +89659,7 @@
     },
     "2026-12-29-HV_R3": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 11:38 AM",
+      "fetchedAt": "2026-12-27 05:12 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -89822,7 +89822,7 @@
     },
     "2026-12-29-HV_R4": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 11:38 AM",
+      "fetchedAt": "2026-12-27 05:12 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -89985,7 +89985,7 @@
     },
     "2026-12-29-HV_R5": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 11:38 AM",
+      "fetchedAt": "2026-12-27 05:12 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -90148,7 +90148,7 @@
     },
     "2026-12-29-HV_R6": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 11:38 AM",
+      "fetchedAt": "2026-12-27 05:12 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -90311,7 +90311,7 @@
     },
     "2026-12-29-HV_R7": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 11:38 AM",
+      "fetchedAt": "2026-12-27 05:12 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -90355,16 +90355,16 @@
         },
         {
           "no": 4,
-          "name": "極上芳華",
+          "name": "凌登",
           "draw": 5,
           "jockey": "黎應揚",
           "zone": "居中",
-          "best12m": "-",
-          "bestDist12m": "-",
+          "best12m": "101",
+          "bestDist12m": "101",
           "fitness": "-",
           "energyEval": "-",
           "energyDiff": "-",
-          "recentEnergies": "-"
+          "recentEnergies": "79(沙田2000) · 81(跑馬地1800) · 101(跑馬地1650) · 101(沙田1400) · 100(跑馬地1650)"
         },
         {
           "no": 5,
@@ -90474,7 +90474,7 @@
     },
     "2026-12-29-HV_R8": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 11:38 AM",
+      "fetchedAt": "2026-12-27 05:12 PM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -90637,7 +90637,7 @@
     },
     "2026-12-29-HV_R9": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 11:38 AM",
+      "fetchedAt": "2026-12-27 05:12 PM",
       "expectedPace": "中等",
       "runners": [
         {
