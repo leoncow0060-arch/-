@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T09:56:06.171715+08:00",
+  "updatedAt": "2026-12-28T10:41:37.001255+08:00",
   "raceDays": [
     {
       "id": "2026-12-29-HV",
@@ -11,7 +11,7 @@
       "label": "2026-12-29 (跑馬地) — 官方排位與21日晨操 (全9場 · 自動更新)",
       "venue": "跑馬地",
       "going": "好地",
-      "syncedAt": "2026-12-28T09:56:06.118767+08:00",
+      "syncedAt": "2026-12-28T10:41:36.947248+08:00",
       "races": [
         {
           "raceNo": 1,
@@ -3899,11 +3899,33 @@
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳3課（騎師1次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳4課（騎師1次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
                 "馬會 2026-12-29 官方排位：8檔 ｜ 負126磅 ｜ 評分51分 ｜ 騎師：黎應揚 ｜ 練馬師：賀賢"
               ],
               "gallops14d": [
+                {
+                  "date": "28/12",
+                  "rawDate": "28/12",
+                  "in14d": true,
+                  "type": "單跳",
+                  "isPair": false,
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
+                  "partner": "",
+                  "splits": [
+                    33.3
+                  ],
+                  "splitsDisplay": "33.3s (33.3s)",
+                  "sec1": 33.3,
+                  "sec2": 33.3,
+                  "fastestSingle": 33.3,
+                  "total2Sec": 33.3,
+                  "totalRaw": "33.3",
+                  "rider": "黃寶妮",
+                  "note": "官方單跳紀錄",
+                  "riderRole": "otherJockey"
+                },
                 {
                   "date": "24/12",
                   "rawDate": "24/12",
