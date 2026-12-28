@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T11:45:24.717096+08:00",
+  "updatedAt": "2026-12-28T12:55:35.722445+08:00",
   "raceDays": [
     {
       "id": "2026-12-29-HV",
@@ -11,7 +11,7 @@
       "label": "2026-12-29 (跑馬地) — 官方排位與21日晨操 (全9場 · 自動更新)",
       "venue": "跑馬地",
       "going": "好地",
-      "syncedAt": "2026-12-28T11:45:24.649682+08:00",
+      "syncedAt": "2026-12-28T12:55:35.660818+08:00",
       "races": [
         {
           "raceNo": 1,
@@ -89333,7 +89333,7 @@
     },
     "2026-12-29-HV_R1": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 05:12 PM",
+      "fetchedAt": "2026-12-28 11:22 AM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -89344,9 +89344,9 @@
           "zone": "居中",
           "best12m": "94",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "89",
+          "energyDiff": "0",
           "recentEnergies": "79(沙田1400) · 85(沙田1400) · 86(沙田1600) · 83(沙田1400) · 89(跑馬地1200)"
         },
         {
@@ -89357,9 +89357,9 @@
           "zone": "前領",
           "best12m": "89",
           "bestDist12m": "86",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "90",
+          "energyDiff": "0",
           "recentEnergies": "89(跑馬地1800) · 83(跑馬地1650) · 77(沙田1400) · 85(沙田1400) · 86(跑馬地1650)"
         },
         {
@@ -89370,9 +89370,9 @@
           "zone": "留後",
           "best12m": "87",
           "bestDist12m": "86",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "86",
+          "energyDiff": "-4",
           "recentEnergies": "85(跑馬地1650) · 81(沙田1400) · 86(跑馬地1650) · 85(跑馬地1650) · 84(沙田1600)"
         },
         {
@@ -89383,9 +89383,9 @@
           "zone": "前領",
           "best12m": "88",
           "bestDist12m": "55",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "88",
+          "energyDiff": "-2",
           "recentEnergies": "82(沙田1200) · 81(跑馬地1200) · 73(跑馬地1000) · 55(跑馬地1650) · 86(跑馬地1200)"
         },
         {
@@ -89396,9 +89396,9 @@
           "zone": "前領",
           "best12m": "95",
           "bestDist12m": "91",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "91",
+          "energyDiff": "+1",
           "recentEnergies": "83(沙田1400) · 82(沙田1400) · 87(沙田1200) · 91(跑馬地1650) · 87(跑馬地1200)"
         },
         {
@@ -89409,9 +89409,9 @@
           "zone": "居中",
           "best12m": "93",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "86",
+          "energyDiff": "-3",
           "recentEnergies": "80(沙田1200) · 84(跑馬地1200) · 79(跑馬地1200) · 85(沙田1200) · 86(沙田1200)"
         },
         {
@@ -89422,9 +89422,9 @@
           "zone": "前領",
           "best12m": "91",
           "bestDist12m": "91",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "91",
+          "energyDiff": "+2",
           "recentEnergies": "88(跑馬地1800) · 91(跑馬地1650) · 88(跑馬地1650) · 89(沙田1800) · 87(跑馬地1800)"
         },
         {
@@ -89435,9 +89435,9 @@
           "zone": "居中",
           "best12m": "92",
           "bestDist12m": "91",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "90",
+          "energyDiff": "+2",
           "recentEnergies": "88(跑馬地1650) · 90(跑馬地1800) · 91(跑馬地1650) · 89(跑馬地1650) · 82(沙田1400)"
         },
         {
@@ -89448,9 +89448,9 @@
           "zone": "留後",
           "best12m": "89",
           "bestDist12m": "89",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "平",
+          "energyEval": "85",
+          "energyDiff": "-2",
           "recentEnergies": "66(沙田1200) · 71(跑馬地1650) · 89(跑馬地1650) · 87(沙田1600) · 89(跑馬地1800)"
         },
         {
@@ -89461,9 +89461,9 @@
           "zone": "居中",
           "best12m": "92",
           "bestDist12m": "92",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "83",
+          "energyDiff": "-3",
           "recentEnergies": "84(跑馬地1650) · 65(沙田1650) · 83(沙田1800) · 82(跑馬地1650) · 85(沙田1600)"
         },
         {
@@ -89474,9 +89474,9 @@
           "zone": "居中",
           "best12m": "91",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "平",
+          "energyEval": "81",
+          "energyDiff": "-4",
           "recentEnergies": "80(跑馬地2200) · 80(跑馬地1800) · 80(沙田1800) · 81(跑馬地1800) · 80(沙田1600)"
         },
         {
@@ -89487,16 +89487,16 @@
           "zone": "留後",
           "best12m": "92",
           "bestDist12m": "92",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "平",
+          "energyEval": "82",
+          "energyDiff": "-2",
           "recentEnergies": "62(沙田1400) · 74(沙田1650) · 65(沙田1650) · 78(跑馬地1650) · 84(沙田1800)"
         }
       ]
     },
     "2026-12-29-HV_R2": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 05:12 PM",
+      "fetchedAt": "2026-12-28 11:22 AM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -89507,9 +89507,9 @@
           "zone": "居中",
           "best12m": "91",
           "bestDist12m": "89",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "91",
+          "energyDiff": "0",
           "recentEnergies": "89(跑馬地1200) · 89(跑馬地1200) · 87(跑馬地1650) · 86(跑馬地1200) · 86(沙田1200)"
         },
         {
@@ -89520,9 +89520,9 @@
           "zone": "前領",
           "best12m": "92",
           "bestDist12m": "90",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "90",
+          "energyDiff": "-1",
           "recentEnergies": "70(沙田1650) · 84(沙田1400) · 92(沙田1400) · 84(跑馬地1200) · 86(沙田1200)"
         },
         {
@@ -89533,9 +89533,9 @@
           "zone": "前領",
           "best12m": "92",
           "bestDist12m": "92",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "89",
+          "energyDiff": "-1",
           "recentEnergies": "52(跑馬地1200) · 84(跑馬地1200) · 87(跑馬地1200) · 89(跑馬地1200) · 85(跑馬地1200)"
         },
         {
@@ -89546,9 +89546,9 @@
           "zone": "留後",
           "best12m": "90",
           "bestDist12m": "89",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "91",
+          "energyDiff": "+1",
           "recentEnergies": "89(跑馬地1200) · 84(沙田1200) · 80(沙田1000) · 70(跑馬地1200) · 82(跑馬地1200)"
         },
         {
@@ -89559,9 +89559,9 @@
           "zone": "留後",
           "best12m": "91",
           "bestDist12m": "90",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "91",
+          "energyDiff": "+1",
           "recentEnergies": "84(沙田1400) · 83(沙田1650) · 91(沙田1400) · 88(跑馬地1200) · 83(沙田1400)"
         },
         {
@@ -89572,9 +89572,9 @@
           "zone": "前領",
           "best12m": "91",
           "bestDist12m": "91",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "86",
+          "energyDiff": "-2",
           "recentEnergies": "87(沙田1200) · 67(沙田1650) · 84(沙田1400) · 84(跑馬地1200) · 87(沙田1200)"
         },
         {
@@ -89585,9 +89585,9 @@
           "zone": "居中",
           "best12m": "89",
           "bestDist12m": "86",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "86",
+          "energyDiff": "-2",
           "recentEnergies": "85(跑馬地1200) · 79(沙田1650) · 80(沙田1200) · 81(沙田1200) · 88(沙田1200)"
         },
         {
@@ -89598,9 +89598,9 @@
           "zone": "居中",
           "best12m": "87",
           "bestDist12m": "86",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "86",
+          "energyDiff": "-1",
           "recentEnergies": "85(跑馬地1200) · 74(跑馬地1200) · 86(跑馬地1200) · 85(沙田1000) · 87(跑馬地1000)"
         },
         {
@@ -89611,9 +89611,9 @@
           "zone": "居中",
           "best12m": "93",
           "bestDist12m": "89",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "88",
+          "energyDiff": "+1",
           "recentEnergies": "86(跑馬地1200) · 85(跑馬地1000) · 88(跑馬地1200) · 88(跑馬地1200) · 81(沙田1400)"
         },
         {
@@ -89624,9 +89624,9 @@
           "zone": "居中",
           "best12m": "90",
           "bestDist12m": "90",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "84",
+          "energyDiff": "-3",
           "recentEnergies": "80(跑馬地1200) · 83(沙田1000) · 65(沙田1650) · 84(跑馬地1200) · 86(跑馬地1200)"
         },
         {
@@ -89637,9 +89637,9 @@
           "zone": "前領",
           "best12m": "88",
           "bestDist12m": "81",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "85",
+          "energyDiff": "0",
           "recentEnergies": "79(沙田1200) · 81(跑馬地1200) · 85(沙田1000) · 81(跑馬地1200) · 86(沙田1200)"
         },
         {
@@ -89650,16 +89650,16 @@
           "zone": "留後",
           "best12m": "90",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "83",
+          "energyDiff": "-2",
           "recentEnergies": "78(沙田1650) · 85(沙田1650) · 65(沙田1200) · 84(沙田1200) · 76(沙田1400)"
         }
       ]
     },
     "2026-12-29-HV_R3": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 05:12 PM",
+      "fetchedAt": "2026-12-28 11:22 AM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -89670,9 +89670,9 @@
           "zone": "留後",
           "best12m": "97",
           "bestDist12m": "94",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "94",
+          "energyDiff": "+2",
           "recentEnergies": "83(跑馬地1200) · 94(跑馬地1200) · 87(跑馬地1200) · 94(跑馬地1200) · 75(跑馬地1000)"
         },
         {
@@ -89683,9 +89683,9 @@
           "zone": "居中",
           "best12m": "89",
           "bestDist12m": "73",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "平",
+          "energyEval": "89",
+          "energyDiff": "-3",
           "recentEnergies": "73(跑馬地1200) · 69(跑馬地1000) · 89(沙田1000)"
         },
         {
@@ -89696,9 +89696,9 @@
           "zone": "居中",
           "best12m": "96",
           "bestDist12m": "96",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "93",
+          "energyDiff": "-1",
           "recentEnergies": "88(跑馬地1200) · 85(跑馬地1200) · 94(跑馬地1200) · 94(跑馬地1200) · 84(跑馬地1200)"
         },
         {
@@ -89709,9 +89709,9 @@
           "zone": "前領",
           "best12m": "78",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "平",
+          "energyEval": "88",
+          "energyDiff": "-5",
           "recentEnergies": "78(沙田1000)"
         },
         {
@@ -89722,9 +89722,9 @@
           "zone": "前領",
           "best12m": "-",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "90",
+          "energyDiff": "-3",
           "recentEnergies": "-"
         },
         {
@@ -89735,9 +89735,9 @@
           "zone": "居中",
           "best12m": "94",
           "bestDist12m": "94",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "92",
+          "energyDiff": "-1",
           "recentEnergies": "90(跑馬地1200) · 89(跑馬地1200) · 94(跑馬地1200) · 80(跑馬地1200) · 83(跑馬地1200)"
         },
         {
@@ -89748,9 +89748,9 @@
           "zone": "居中",
           "best12m": "94",
           "bestDist12m": "91",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "93",
+          "energyDiff": "+1",
           "recentEnergies": "91(跑馬地1200) · 84(沙田1400) · 53(沙田1200) · 85(跑馬地1200) · 89(沙田1200)"
         },
         {
@@ -89761,9 +89761,9 @@
           "zone": "留後",
           "best12m": "94",
           "bestDist12m": "94",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "92",
+          "energyDiff": "+1",
           "recentEnergies": "93(跑馬地1200) · 94(跑馬地1200) · 85(跑馬地1200) · 83(沙田1200) · 89(沙田1200)"
         },
         {
@@ -89774,9 +89774,9 @@
           "zone": "前領",
           "best12m": "91",
           "bestDist12m": "91",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "93",
+          "energyDiff": "+2",
           "recentEnergies": "91(跑馬地1200) · 86(跑馬地1200) · 84(跑馬地1000) · 67(沙田1200) · 78(沙田1000)"
         },
         {
@@ -89787,9 +89787,9 @@
           "zone": "前領",
           "best12m": "85",
           "bestDist12m": "71",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "86",
+          "energyDiff": "-5",
           "recentEnergies": "71(跑馬地1200) · 72(沙田1000) · 81(沙田1200) · 74(沙田1200) · 85(沙田1200)"
         },
         {
@@ -89800,9 +89800,9 @@
           "zone": "留後",
           "best12m": "88",
           "bestDist12m": "88",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "88",
+          "energyDiff": "-2",
           "recentEnergies": "82(跑馬地1200) · 88(跑馬地1200) · 84(跑馬地1200) · 87(沙田1200) · 81(沙田1200)"
         },
         {
@@ -89813,16 +89813,16 @@
           "zone": "居中",
           "best12m": "95",
           "bestDist12m": "95",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "92",
+          "energyDiff": "+2",
           "recentEnergies": "89(跑馬地1200) · 92(沙田1200) · 88(沙田1400) · 81(沙田1400) · 84(跑馬地1200)"
         }
       ]
     },
     "2026-12-29-HV_R4": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 05:12 PM",
+      "fetchedAt": "2026-12-28 11:22 AM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -89833,9 +89833,9 @@
           "zone": "居中",
           "best12m": "95",
           "bestDist12m": "95",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "95",
+          "energyDiff": "-1",
           "recentEnergies": "91(跑馬地1650) · 95(跑馬地1650) · 89(跑馬地1200) · 92(跑馬地1200) · 75(沙田1400)"
         },
         {
@@ -89846,9 +89846,9 @@
           "zone": "前領",
           "best12m": "91",
           "bestDist12m": "88",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "91",
+          "energyDiff": "-5",
           "recentEnergies": "88(跑馬地1650) · 91(沙田1400) · 89(跑馬地1200) · 78(沙田1400)"
         },
         {
@@ -89859,9 +89859,9 @@
           "zone": "居中",
           "best12m": "100",
           "bestDist12m": "100",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "94",
+          "energyDiff": "-1",
           "recentEnergies": "94(跑馬地1650) · 94(跑馬地1650) · 87(跑馬地1200) · 91(跑馬地1650) · 93(跑馬地1800)"
         },
         {
@@ -89872,9 +89872,9 @@
           "zone": "留後",
           "best12m": "97",
           "bestDist12m": "97",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "97",
+          "energyDiff": "+2",
           "recentEnergies": "97(跑馬地1650) · 94(跑馬地1650) · 91(跑馬地1650) · 94(沙田1600) · 93(沙田1600)"
         },
         {
@@ -89885,23 +89885,23 @@
           "zone": "前領",
           "best12m": "91",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "91",
+          "energyDiff": "-3",
           "recentEnergies": "89(沙田1400) · 83(沙田1200) · 86(沙田1200) · 91(沙田1000)"
         },
         {
           "no": 6,
-          "name": "凝妙星",
+          "name": "知道穩勝",
           "draw": 3,
           "jockey": "潘頓",
           "zone": "前領",
-          "best12m": "95",
-          "bestDist12m": "95",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
-          "recentEnergies": "89(跑馬地1650) · 94(跑馬地1650) · 93(沙田1800) · 91(跑馬地1650) · 95(跑馬地1650)"
+          "best12m": "97",
+          "bestDist12m": "97",
+          "fitness": "佳",
+          "energyEval": "96",
+          "energyDiff": "+1",
+          "recentEnergies": "91(跑馬地1650) · 94(跑馬地1650) · 96(跑馬地1650) · 94(跑馬地1650) · 90(跑馬地1650)"
         },
         {
           "no": 7,
@@ -89911,9 +89911,9 @@
           "zone": "前領",
           "best12m": "66",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "平",
+          "energyEval": "88",
+          "energyDiff": "-5",
           "recentEnergies": "66(沙田1400)"
         },
         {
@@ -89924,9 +89924,9 @@
           "zone": "居中",
           "best12m": "94",
           "bestDist12m": "94",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "94",
+          "energyDiff": "+1",
           "recentEnergies": "91(跑馬地1650) · 93(跑馬地1650) · 94(跑馬地1650) · 94(跑馬地1650) · 90(跑馬地1650)"
         },
         {
@@ -89937,9 +89937,9 @@
           "zone": "居中",
           "best12m": "93",
           "bestDist12m": "93",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "94",
+          "energyDiff": "+1",
           "recentEnergies": "93(跑馬地1650) · 90(跑馬地1650) · 90(跑馬地1650) · 92(跑馬地1650) · 89(跑馬地1650)"
         },
         {
@@ -89950,9 +89950,9 @@
           "zone": "居中",
           "best12m": "92",
           "bestDist12m": "91",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "90",
+          "energyDiff": "+1",
           "recentEnergies": "92(沙田1650) · 80(沙田1400) · 87(沙田1400) · 90(沙田1400) · 88(沙田1400)"
         },
         {
@@ -89963,9 +89963,9 @@
           "zone": "留後",
           "best12m": "88",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "88",
+          "energyDiff": "-2",
           "recentEnergies": "88(沙田1400) · 86(跑馬地1200) · 86(跑馬地1200) · 75(沙田1400) · 85(沙田1000)"
         },
         {
@@ -89976,16 +89976,16 @@
           "zone": "留後",
           "best12m": "90",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "88",
+          "energyDiff": "-2",
           "recentEnergies": "78(跑馬地1200) · 85(跑馬地1200) · 90(跑馬地1200) · 77(沙田1000) · 66(沙田1200)"
         }
       ]
     },
     "2026-12-29-HV_R5": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 05:12 PM",
+      "fetchedAt": "2026-12-28 11:22 AM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -89996,9 +89996,9 @@
           "zone": "居中",
           "best12m": "99",
           "bestDist12m": "94",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "極佳",
+          "energyEval": "98",
+          "energyDiff": "+3",
           "recentEnergies": "94(跑馬地1000) · 78(沙田1200) · 96(沙田1000) · 86(沙田1200) · 99(沙田1000)"
         },
         {
@@ -90009,9 +90009,9 @@
           "zone": "前領",
           "best12m": "95",
           "bestDist12m": "95",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "極佳",
+          "energyEval": "96",
+          "energyDiff": "+2",
           "recentEnergies": "95(跑馬地1000) · 95(跑馬地1000) · 95(跑馬地1200) · 91(跑馬地1200) · 92(跑馬地1200)"
         },
         {
@@ -90022,9 +90022,9 @@
           "zone": "留後",
           "best12m": "97",
           "bestDist12m": "97",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "92",
+          "energyDiff": "-1",
           "recentEnergies": "92(跑馬地1000) · 90(跑馬地1200) · 79(跑馬地1000) · 97(跑馬地1000) · 85(跑馬地1000)"
         },
         {
@@ -90035,9 +90035,9 @@
           "zone": "居中",
           "best12m": "93",
           "bestDist12m": "77",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "87",
+          "energyDiff": "-5",
           "recentEnergies": "84(沙田1000) · 68(沙田1000) · 77(跑馬地1000) · 79(沙田1200) · 76(沙田1200)"
         },
         {
@@ -90048,9 +90048,9 @@
           "zone": "居中",
           "best12m": "100",
           "bestDist12m": "90",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "92",
+          "energyDiff": "-1",
           "recentEnergies": "92(沙田1200) · 95(沙田1200) · 88(沙田1000) · 81(沙田1000) · 95(沙田1000)"
         },
         {
@@ -90061,9 +90061,9 @@
           "zone": "前領",
           "best12m": "95",
           "bestDist12m": "95",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "92",
+          "energyDiff": "0",
           "recentEnergies": "79(跑馬地1200) · 90(跑馬地1200) · 88(跑馬地1200) · 94(沙田1000) · 93(跑馬地1000)"
         },
         {
@@ -90074,9 +90074,9 @@
           "zone": "居中",
           "best12m": "90",
           "bestDist12m": "90",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "90",
+          "energyDiff": "-2",
           "recentEnergies": "90(跑馬地1000) · 85(跑馬地1000) · 88(跑馬地1000) · 88(跑馬地1000) · 83(跑馬地1000)"
         },
         {
@@ -90087,9 +90087,9 @@
           "zone": "居中",
           "best12m": "102",
           "bestDist12m": "93",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "94",
+          "energyDiff": "+2",
           "recentEnergies": "93(跑馬地1000) · 93(跑馬地1000) · 81(跑馬地1000) · 90(跑馬地1200) · 89(跑馬地1200)"
         },
         {
@@ -90100,9 +90100,9 @@
           "zone": "留後",
           "best12m": "82",
           "bestDist12m": "82",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "86",
+          "energyDiff": "-5",
           "recentEnergies": "82(跑馬地1000) · 14(沙田1000)"
         },
         {
@@ -90113,9 +90113,9 @@
           "zone": "前領",
           "best12m": "83",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "86",
+          "energyDiff": "-5",
           "recentEnergies": "83(沙田1200) · 83(沙田1000)"
         },
         {
@@ -90126,9 +90126,9 @@
           "zone": "前領",
           "best12m": "93",
           "bestDist12m": "93",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "92",
+          "energyDiff": "+3",
           "recentEnergies": "93(跑馬地1000) · 88(跑馬地1000) · 89(跑馬地1000) · 88(跑馬地1000) · 83(跑馬地1000)"
         },
         {
@@ -90139,16 +90139,16 @@
           "zone": "留後",
           "best12m": "90",
           "bestDist12m": "84",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "88",
+          "energyDiff": "-1",
           "recentEnergies": "88(沙田1200) · 60(沙田1200) · 81(沙田1000) · 73(跑馬地1000) · 81(跑馬地1000)"
         }
       ]
     },
     "2026-12-29-HV_R6": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 05:12 PM",
+      "fetchedAt": "2026-12-28 11:22 AM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -90159,9 +90159,9 @@
           "zone": "居中",
           "best12m": "98",
           "bestDist12m": "97",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "96",
+          "energyDiff": "0",
           "recentEnergies": "92(跑馬地1200) · 96(跑馬地1200) · 92(跑馬地1200) · 96(跑馬地1200) · 93(跑馬地1200)"
         },
         {
@@ -90172,9 +90172,9 @@
           "zone": "前領",
           "best12m": "93",
           "bestDist12m": "93",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "極佳",
+          "energyEval": "94",
+          "energyDiff": "+1",
           "recentEnergies": "93(跑馬地1200) · 93(跑馬地1200) · 93(跑馬地1200) · 90(跑馬地1200) · 90(沙田1200)"
         },
         {
@@ -90185,9 +90185,9 @@
           "zone": "居中",
           "best12m": "96",
           "bestDist12m": "96",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "95",
+          "energyDiff": "0",
           "recentEnergies": "94(跑馬地1200) · 93(跑馬地1200) · 94(跑馬地1200) · 94(跑馬地1200) · 92(沙田1200)"
         },
         {
@@ -90198,9 +90198,9 @@
           "zone": "留後",
           "best12m": "94",
           "bestDist12m": "93",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "91",
+          "energyDiff": "-4",
           "recentEnergies": "93(跑馬地1200) · 85(沙田1200) · 78(沙田1200) · 92(沙田1200) · 76(跑馬地1200)"
         },
         {
@@ -90211,9 +90211,9 @@
           "zone": "前領",
           "best12m": "94",
           "bestDist12m": "94",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "95",
+          "energyDiff": "0",
           "recentEnergies": "90(跑馬地1200) · 94(跑馬地1200) · 74(沙田1200) · 88(跑馬地1200) · 89(沙田1200)"
         },
         {
@@ -90224,9 +90224,9 @@
           "zone": "居中",
           "best12m": "95",
           "bestDist12m": "93",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "93",
+          "energyDiff": "-1",
           "recentEnergies": "93(跑馬地1200) · 89(跑馬地1200) · 86(跑馬地1000) · 86(跑馬地1000) · 92(跑馬地1000)"
         },
         {
@@ -90237,9 +90237,9 @@
           "zone": "居中",
           "best12m": "-",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "93",
+          "energyDiff": "-1",
           "recentEnergies": "-"
         },
         {
@@ -90250,9 +90250,9 @@
           "zone": "前領",
           "best12m": "95",
           "bestDist12m": "95",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "95",
+          "energyDiff": "+1",
           "recentEnergies": "93(跑馬地1200) · 95(跑馬地1200) · 91(跑馬地1200) · 77(沙田1400) · 88(跑馬地1200)"
         },
         {
@@ -90263,9 +90263,9 @@
           "zone": "留後",
           "best12m": "99",
           "bestDist12m": "84",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "90",
+          "energyDiff": "-2",
           "recentEnergies": "81(沙田1400) · 94(沙田1400) · 90(沙田1400) · 89(沙田1400) · 81(沙田1400)"
         },
         {
@@ -90276,9 +90276,9 @@
           "zone": "前領",
           "best12m": "91",
           "bestDist12m": "91",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "89",
+          "energyDiff": "-2",
           "recentEnergies": "88(跑馬地1200) · 86(跑馬地1200) · 74(跑馬地1200) · 77(跑馬地1650) · 83(沙田1200)"
         },
         {
@@ -90289,9 +90289,9 @@
           "zone": "留後",
           "best12m": "93",
           "bestDist12m": "89",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "89",
+          "energyDiff": "-2",
           "recentEnergies": "89(跑馬地1200) · 85(跑馬地1200) · 77(沙田1400) · 88(沙田1200) · 91(沙田1200)"
         },
         {
@@ -90302,16 +90302,16 @@
           "zone": "居中",
           "best12m": "92",
           "bestDist12m": "92",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "89",
+          "energyDiff": "-1",
           "recentEnergies": "87(跑馬地1200) · 85(跑馬地1200) · 86(跑馬地1200) · 89(跑馬地1200) · 89(跑馬地1200)"
         }
       ]
     },
     "2026-12-29-HV_R7": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 05:12 PM",
+      "fetchedAt": "2026-12-28 11:22 AM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -90322,9 +90322,9 @@
           "zone": "前領",
           "best12m": "103",
           "bestDist12m": "101",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "103",
+          "energyDiff": "-1",
           "recentEnergies": "96(跑馬地1800) · 97(跑馬地1650) · 100(跑馬地1800) · 103(跑馬地1800) · 101(跑馬地1650)"
         },
         {
@@ -90335,9 +90335,9 @@
           "zone": "留後",
           "best12m": "100",
           "bestDist12m": "100",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "100",
+          "energyDiff": "-2",
           "recentEnergies": "100(跑馬地1800) · 98(跑馬地1800) · 100(跑馬地1800) · 97(跑馬地1800) · 100(跑馬地1650)"
         },
         {
@@ -90348,9 +90348,9 @@
           "zone": "前領",
           "best12m": "101",
           "bestDist12m": "101",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "極佳",
+          "energyEval": "102",
+          "energyDiff": "0",
           "recentEnergies": "100(跑馬地1650) · 101(跑馬地1650) · 89(沙田1600) · 95(跑馬地1800) · 100(跑馬地1650)"
         },
         {
@@ -90361,9 +90361,9 @@
           "zone": "居中",
           "best12m": "101",
           "bestDist12m": "101",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "100",
+          "energyDiff": "-4",
           "recentEnergies": "79(沙田2000) · 81(跑馬地1800) · 101(跑馬地1650) · 101(沙田1400) · 100(跑馬地1650)"
         },
         {
@@ -90374,9 +90374,9 @@
           "zone": "居中",
           "best12m": "100",
           "bestDist12m": "99",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "100",
+          "energyDiff": "0",
           "recentEnergies": "96(跑馬地1650) · 99(跑馬地1650) · 99(跑馬地1650) · 94(沙田1800) · 99(沙田1400)"
         },
         {
@@ -90387,9 +90387,9 @@
           "zone": "居中",
           "best12m": "99",
           "bestDist12m": "99",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "96",
+          "energyDiff": "-2",
           "recentEnergies": "95(跑馬地1650) · 92(沙田1400) · 99(跑馬地1650) · 90(沙田1400) · 99(沙田1400)"
         },
         {
@@ -90400,9 +90400,9 @@
           "zone": "居中",
           "best12m": "99",
           "bestDist12m": "98",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "極佳",
+          "energyEval": "101",
+          "energyDiff": "+2",
           "recentEnergies": "99(跑馬地1800) · 98(跑馬地1650) · 98(跑馬地1650) · 94(沙田1400) · 94(沙田1400)"
         },
         {
@@ -90413,9 +90413,9 @@
           "zone": "居中",
           "best12m": "99",
           "bestDist12m": "99",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "99",
+          "energyDiff": "0",
           "recentEnergies": "95(跑馬地1650) · 99(跑馬地1650) · 70(沙田1400) · 88(沙田1200)"
         },
         {
@@ -90426,9 +90426,9 @@
           "zone": "留後",
           "best12m": "99",
           "bestDist12m": "99",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "96",
+          "energyDiff": "-2",
           "recentEnergies": "94(沙田1600) · 94(沙田1650) · 96(跑馬地1650) · 92(沙田1600) · 98(跑馬地1650)"
         },
         {
@@ -90439,9 +90439,9 @@
           "zone": "留後",
           "best12m": "99",
           "bestDist12m": "99",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "100",
+          "energyDiff": "+1",
           "recentEnergies": "96(跑馬地1650) · 96(跑馬地1800) · 99(跑馬地1800) · 92(沙田1600) · 97(跑馬地1650)"
         },
         {
@@ -90452,9 +90452,9 @@
           "zone": "前領",
           "best12m": "87",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "93",
+          "energyDiff": "-5",
           "recentEnergies": "85(沙田1400) · 87(沙田1200)"
         },
         {
@@ -90465,16 +90465,16 @@
           "zone": "前領",
           "best12m": "98",
           "bestDist12m": "98",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "97",
+          "energyDiff": "-1",
           "recentEnergies": "98(跑馬地1650) · 95(跑馬地1650) · 95(沙田1400) · 86(沙田1400) · 95(沙田1400)"
         }
       ]
     },
     "2026-12-29-HV_R8": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 05:12 PM",
+      "fetchedAt": "2026-12-28 11:22 AM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -90485,9 +90485,9 @@
           "zone": "前領",
           "best12m": "104",
           "bestDist12m": "104",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "103",
+          "energyDiff": "0",
           "recentEnergies": "97(沙田1000) · 101(沙田1200) · 100(跑馬地1200) · 103(跑馬地1000) · 79(跑馬地1200)"
         },
         {
@@ -90498,9 +90498,9 @@
           "zone": "居中",
           "best12m": "101",
           "bestDist12m": "101",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "101",
+          "energyDiff": "-1",
           "recentEnergies": "98(跑馬地1200) · 101(跑馬地1200) · 96(沙田1200) · 94(跑馬地1200) · 88(跑馬地1200)"
         },
         {
@@ -90511,9 +90511,9 @@
           "zone": "居中",
           "best12m": "101",
           "bestDist12m": "101",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "99",
+          "energyDiff": "-2",
           "recentEnergies": "93(跑馬地1650) · 97(跑馬地1200) · 86(跑馬地1200) · 101(跑馬地1200) · 98(跑馬地1200)"
         },
         {
@@ -90524,9 +90524,9 @@
           "zone": "留後",
           "best12m": "99",
           "bestDist12m": "99",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "99",
+          "energyDiff": "-1",
           "recentEnergies": "99(跑馬地1200) · 97(跑馬地1200) · 91(跑馬地1200) · 92(跑馬地1200) · 95(跑馬地1200)"
         },
         {
@@ -90537,9 +90537,9 @@
           "zone": "留後",
           "best12m": "102",
           "bestDist12m": "102",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "極佳",
+          "energyEval": "103",
+          "energyDiff": "+4",
           "recentEnergies": "102(跑馬地1200) · 100(跑馬地1200) · 98(跑馬地1200) · 95(沙田1200)"
         },
         {
@@ -90550,9 +90550,9 @@
           "zone": "留後",
           "best12m": "98",
           "bestDist12m": "98",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "98",
+          "energyDiff": "+1",
           "recentEnergies": "95(跑馬地1200) · 96(跑馬地1200) · 98(跑馬地1200) · 90(跑馬地1200) · 81(沙田1200)"
         },
         {
@@ -90563,9 +90563,9 @@
           "zone": "前領",
           "best12m": "95",
           "bestDist12m": "95",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "95",
+          "energyDiff": "-4",
           "recentEnergies": "95(跑馬地1200)"
         },
         {
@@ -90576,9 +90576,9 @@
           "zone": "前領",
           "best12m": "98",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "97",
+          "energyDiff": "-1",
           "recentEnergies": "98(沙田1200) · 90(沙田1400) · 96(沙田1400) · 98(沙田1200) · 89(沙田1200)"
         },
         {
@@ -90589,9 +90589,9 @@
           "zone": "居中",
           "best12m": "-",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "95",
+          "energyDiff": "-3",
           "recentEnergies": "-"
         },
         {
@@ -90602,9 +90602,9 @@
           "zone": "居中",
           "best12m": "100",
           "bestDist12m": "99",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "101",
+          "energyDiff": "+3",
           "recentEnergies": "99(跑馬地1200) · 97(跑馬地1200) · 94(跑馬地1200) · 96(沙田1200) · 95(沙田1400)"
         },
         {
@@ -90615,9 +90615,9 @@
           "zone": "前領",
           "best12m": "96",
           "bestDist12m": "96",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "96",
+          "energyDiff": "0",
           "recentEnergies": "96(跑馬地1200) · 92(跑馬地1200) · 90(沙田1400) · 95(跑馬地1200) · 95(沙田1400)"
         },
         {
@@ -90628,16 +90628,16 @@
           "zone": "居中",
           "best12m": "102",
           "bestDist12m": "73",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "94",
+          "energyDiff": "-3",
           "recentEnergies": "86(沙田1200) · 90(沙田1650) · 96(沙田1400) · 86(跑馬地1650) · 94(沙田1400)"
         }
       ]
     },
     "2026-12-29-HV_R9": {
       "source": "hkjc_live",
-      "fetchedAt": "2026-12-27 05:12 PM",
+      "fetchedAt": "2026-12-28 11:22 AM",
       "expectedPace": "中等",
       "runners": [
         {
@@ -90648,9 +90648,9 @@
           "zone": "居中",
           "best12m": "102",
           "bestDist12m": "102",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "102",
+          "energyDiff": "+1",
           "recentEnergies": "102(跑馬地1200) · 101(跑馬地1200) · 94(跑馬地1200) · 96(跑馬地1200) · 96(跑馬地1000)"
         },
         {
@@ -90661,9 +90661,9 @@
           "zone": "居中",
           "best12m": "104",
           "bestDist12m": "104",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "101",
+          "energyDiff": "0",
           "recentEnergies": "98(跑馬地1200) · 101(跑馬地1200) · 101(跑馬地1200) · 104(跑馬地1200) · 98(跑馬地1200)"
         },
         {
@@ -90674,9 +90674,9 @@
           "zone": "居中",
           "best12m": "101",
           "bestDist12m": "101",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "99",
+          "energyDiff": "-1",
           "recentEnergies": "91(跑馬地1200) · 99(跑馬地1200) · 87(跑馬地1000) · 90(跑馬地1200) · 93(跑馬地1200)"
         },
         {
@@ -90687,9 +90687,9 @@
           "zone": "留後",
           "best12m": "98",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "98",
+          "energyDiff": "-2",
           "recentEnergies": "98(沙田1200)"
         },
         {
@@ -90700,9 +90700,9 @@
           "zone": "前領",
           "best12m": "100",
           "bestDist12m": "100",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "100",
+          "energyDiff": "+1",
           "recentEnergies": "89(跑馬地1200) · 100(跑馬地1200) · 96(跑馬地1200) · 94(跑馬地1200) · 96(沙田1200)"
         },
         {
@@ -90713,9 +90713,9 @@
           "zone": "留後",
           "best12m": "103",
           "bestDist12m": "91",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "94",
+          "energyDiff": "-2",
           "recentEnergies": "91(沙田1200) · 82(沙田1000) · 83(沙田1200) · 103(沙田1200) · 80(沙田1200)"
         },
         {
@@ -90726,9 +90726,9 @@
           "zone": "留後",
           "best12m": "105",
           "bestDist12m": "102",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "96",
+          "energyDiff": "-1",
           "recentEnergies": "96(跑馬地1200) · 96(跑馬地1200) · 86(跑馬地1200) · 89(沙田1200) · 92(沙田1200)"
         },
         {
@@ -90739,9 +90739,9 @@
           "zone": "居中",
           "best12m": "100",
           "bestDist12m": "98",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "100",
+          "energyDiff": "+2",
           "recentEnergies": "98(沙田1400) · 100(沙田1400) · 94(跑馬地1200) · 94(沙田1200) · 98(跑馬地1200)"
         },
         {
@@ -90752,9 +90752,9 @@
           "zone": "前領",
           "best12m": "-",
           "bestDist12m": "-",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "95",
+          "energyDiff": "-2",
           "recentEnergies": "-"
         },
         {
@@ -90765,9 +90765,9 @@
           "zone": "前領",
           "best12m": "94",
           "bestDist12m": "94",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "96",
+          "energyDiff": "0",
           "recentEnergies": "94(跑馬地1200) · 92(跑馬地1200) · 85(沙田1200) · 80(跑馬地1000) · 86(沙田1200)"
         },
         {
@@ -90778,9 +90778,9 @@
           "zone": "居中",
           "best12m": "97",
           "bestDist12m": "97",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "佳",
+          "energyEval": "94",
+          "energyDiff": "-1",
           "recentEnergies": "74(沙田1400) · 97(跑馬地1200) · 87(跑馬地1200) · 89(沙田1200) · 97(跑馬地1200)"
         },
         {
@@ -90791,9 +90791,9 @@
           "zone": "前領",
           "best12m": "90",
           "bestDist12m": "73",
-          "fitness": "-",
-          "energyEval": "-",
-          "energyDiff": "-",
+          "fitness": "穩",
+          "energyEval": "91",
+          "energyDiff": "-5",
           "recentEnergies": "82(跑馬地1000) · 90(跑馬地1000) · 73(跑馬地1200) · 83(沙田1000)"
         }
       ]
