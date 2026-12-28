@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T08:29:35.038713+08:00",
+  "updatedAt": "2026-12-28T09:56:06.171715+08:00",
   "raceDays": [
     {
       "id": "2026-12-29-HV",
@@ -11,7 +11,7 @@
       "label": "2026-12-29 (跑馬地) — 官方排位與21日晨操 (全9場 · 自動更新)",
       "venue": "跑馬地",
       "going": "好地",
-      "syncedAt": "2026-12-28T08:29:34.970238+08:00",
+      "syncedAt": "2026-12-28T09:56:06.118767+08:00",
       "races": [
         {
           "raceNo": 1,
@@ -5438,21 +5438,21 @@
             },
             {
               "no": 6,
-              "name": "凝妙星 (K444)",
-              "weight": 127,
+              "name": "知道穩勝 (K406)",
+              "weight": 133,
               "overweight": "",
               "draw": 3,
-              "rating": 52,
+              "rating": 58,
               "ratingDiff": "",
-              "bodyWeight": 1144,
+              "bodyWeight": 1084,
               "bodyWeightDiff": "",
-              "bestTime": "1:39.32",
-              "age": 5,
-              "gear": "V",
+              "bestTime": "1:39.55",
+              "age": 4,
+              "gear": "TT",
               "priorityNote": "正選",
               "runningStyle": "前領",
-              "styleNote": "馬會 2026-12-29 自動同步 (大衛希斯廄)",
-              "recentForm": "7-4-3-6-1-6",
+              "styleNote": "馬會 2026-12-29 自動同步 (沈集成廄)",
+              "recentForm": "11-6-3-8-8-3",
               "daysSinceLastRun": 20,
               "lastRaceDate": "",
               "isQuickUnder8d": false,
@@ -5460,31 +5460,31 @@
               "sameDistRuns": [
                 {
                   "date": "同程最佳 (1650米)",
-                  "weight": 127,
-                  "time": "1:39.32"
+                  "weight": 133,
+                  "time": "1:39.55"
                 }
               ],
               "jockey": {
-                "name": "田泰安",
+                "name": "潘頓",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "大衛希斯",
+                "name": "沈集成",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "大衛希斯副練",
+                "name": "沈集成副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
-              "riderSummaryNote": "官方21日快跳4課（騎師0次 / 練馬師0次 / 副練0次）",
+              "riderSummaryNote": "官方21日快跳3課（騎師0次 / 練馬師0次 / 副練0次）",
               "trotsSummary": [
-                "馬會 2026-12-29 官方排位：3檔 ｜ 負127磅 ｜ 評分52分 ｜ 騎師：田泰安 ｜ 練馬師：大衛希斯"
+                "馬會 2026-12-29 官方排位：3檔 ｜ 負133磅 ｜ 評分58分 ｜ 騎師：潘頓 ｜ 練馬師：沈集成"
               ],
               "gallops14d": [
                 {
@@ -5493,65 +5493,42 @@
                   "in14d": true,
                   "type": "單跳",
                   "isPair": false,
-                  "track": "從化 全天候",
-                  "venue": "從化 全天候",
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
                   "partner": "",
                   "splits": [
-                    29.1,
-                    27.0
+                    26.6,
+                    24.6
                   ],
-                  "splitsDisplay": "56.1s (29.1s / 27.0s)",
-                  "sec1": 29.1,
-                  "sec2": 27.0,
-                  "fastestSingle": 27.0,
-                  "total2Sec": 56.1,
-                  "totalRaw": "56.1",
+                  "splitsDisplay": "51.2s (26.6s / 24.6s)",
+                  "sec1": 26.6,
+                  "sec2": 24.6,
+                  "fastestSingle": 24.6,
+                  "total2Sec": 51.2,
+                  "totalRaw": "51.2",
                   "rider": "助手",
                   "note": "官方單跳紀錄",
                   "riderRole": "assistant"
                 },
                 {
-                  "date": "22/12",
-                  "rawDate": "22/12",
-                  "in14d": true,
-                  "type": "拍跳",
-                  "isPair": true,
-                  "track": "從化 草閘",
-                  "venue": "從化 草閘",
-                  "partner": "太陽先鋒",
-                  "splits": [
-                    25.7,
-                    23.0
-                  ],
-                  "splitsDisplay": "48.7s (25.7s / 23.0s)",
-                  "sec1": 25.7,
-                  "sec2": 23.0,
-                  "fastestSingle": 23.0,
-                  "total2Sec": 48.7,
-                  "totalRaw": "48.7",
-                  "rider": "助手",
-                  "note": "官方拍跳紀錄",
-                  "riderRole": "assistant"
-                },
-                {
-                  "date": "19/12",
-                  "rawDate": "19/12",
+                  "date": "21/12",
+                  "rawDate": "21/12",
                   "in14d": true,
                   "type": "單跳",
                   "isPair": false,
-                  "track": "從化 登山跑道",
-                  "venue": "從化 登山跑道",
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
                   "partner": "",
                   "splits": [
-                    30.1,
-                    28.4
+                    27.5,
+                    24.6
                   ],
-                  "splitsDisplay": "58.5s (30.1s / 28.4s)",
-                  "sec1": 30.1,
-                  "sec2": 28.4,
-                  "fastestSingle": 28.4,
-                  "total2Sec": 58.5,
-                  "totalRaw": "58.5",
+                  "splitsDisplay": "52.1s (27.5s / 24.6s)",
+                  "sec1": 27.5,
+                  "sec2": 24.6,
+                  "fastestSingle": 24.6,
+                  "total2Sec": 52.1,
+                  "totalRaw": "52.1",
                   "rider": "助手",
                   "note": "官方單跳紀錄",
                   "riderRole": "assistant"
@@ -5562,19 +5539,20 @@
                   "in14d": true,
                   "type": "單跳",
                   "isPair": false,
-                  "track": "從化 登山跑道",
-                  "venue": "從化 登山跑道",
+                  "track": "沙田 全天候",
+                  "venue": "沙田 全天候",
                   "partner": "",
                   "splits": [
-                    29.9,
-                    28.1
+                    32.6,
+                    26.6,
+                    25.2
                   ],
-                  "splitsDisplay": "58.0s (29.9s / 28.1s)",
-                  "sec1": 29.9,
-                  "sec2": 28.1,
-                  "fastestSingle": 28.1,
-                  "total2Sec": 58.0,
-                  "totalRaw": "58.0",
+                  "splitsDisplay": "1.24.4s (32.6s / 26.6s / 25.2s)",
+                  "sec1": 26.6,
+                  "sec2": 25.2,
+                  "fastestSingle": 25.2,
+                  "total2Sec": 51.8,
+                  "totalRaw": "1.24.4",
                   "rider": "助手",
                   "note": "官方單跳紀錄",
                   "riderRole": "assistant"
@@ -89894,7 +89872,7 @@
           "no": 6,
           "name": "凝妙星",
           "draw": 3,
-          "jockey": "田泰安",
+          "jockey": "潘頓",
           "zone": "前領",
           "best12m": "95",
           "bestDist12m": "95",
