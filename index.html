@@ -756,14 +756,46 @@
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2 py-0.5 rounded-md bg-purple-500 text-white font-extrabold text-[11px] whitespace-nowrap">🤖 AI 綜合預測引擎</span>
               <span id="aiPredictScopeBadge" class="px-2 py-0.5 rounded-md bg-slate-800 text-purple-300 border border-purple-500/30 font-mono text-[10px] font-semibold">載入中...</span>
+              <button type="button" id="aiSpeedProSourceBadge" onclick="switchMainPage('speedpro')" class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/35 hover:brightness-110 transition font-mono text-[10px] font-semibold cursor-pointer" title="點擊前往速勢能量頁面抓取或貼上馬會最新數據">🟡 速勢能量：推算模式</button>
             </div>
-            <h2 id="aiPredictPageTitle" class="text-sm sm:text-lg font-bold text-white mt-1">五大專屬數據 AI 綜合評分與選馬預測</h2>
+            <h2 id="aiPredictPageTitle" class="text-sm sm:text-lg font-bold text-white mt-1">五大專屬數據＋速勢能量 AI 綜合評分與選馬預測</h2>
             <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5 leading-relaxed">
-              採用系統 <strong class="text-sky-300">五維數據</strong>（負磅時間・檔位步速推算・3大條件・賽道檔位・跑法步速），並直接合併<strong class="text-orange-300">近績跑近加分</strong>（最高 +24 分）、<strong class="text-lime-300">上仗末段 400m 加分</strong>（最高 +8 分）、<strong class="text-pink-300">騎練加分</strong>與<strong class="text-cyan-300">12 個實證規律</strong>（含改變配備，權重減半）作<strong>單一總分計算</strong>，即時運算當場步速、各馬推算跑法與前 3 名心水組合。
+              採用 <strong class="text-purple-300">v2 機器學習分（70%）</strong>＋ <strong class="text-sky-300">五維實戰分（30%）</strong>（平磅負磅時間僅取近 2 場，新馬採該班次標準時間；含檔位步速・3大條件・賽道檔位・跑法步速）並納入 <strong class="text-yellow-300">⚡ 速勢能量</strong>（能量評估・評估相差・12個月/同程最佳能量・狀態評級與官方預計步速），再結合<strong class="text-orange-300">近績跑近加分</strong>（最高 +24 分）、<strong class="text-lime-300">上仗末段 400m 加分</strong>（最高 +8 分）、<strong class="text-pink-300">騎練加分</strong>與<strong class="text-cyan-300">12 個實證規律</strong>（含改變配備，權重 1.0 不減半・比重 ×3）作<strong>單一總分計算</strong>，即時運算當場步速、各馬推算跑法與前 3 名心水組合。
             </p>
             <div id="aiModelModeBar" class="flex flex-wrap items-center gap-1.5 mt-2">
-              <span class="text-[11px] font-bold text-slate-400 mr-1">預測引擎：</span>
-              <button type="button" data-ai-mode="five_dim" onclick="setAiModelMode('five_dim')" class="ai-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border transition bg-purple-500 text-white border-purple-400 shadow">📊 AI預測（五維）</button>
+              <span class="text-[11px] font-bold text-slate-400 mr-1">獨立排序檢視：</span>
+              <button type="button" data-ai-view="total" onclick="setAiViewModule('total')" class="ai-view-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border transition bg-purple-500 text-white border-purple-400 shadow">🏆 綜合總分</button>
+              <button type="button" data-ai-view="v2ml" onclick="setAiViewModule('v2ml')" class="ai-view-btn px-2 py-1 rounded-lg text-[11px] font-semibold border transition bg-slate-800 text-slate-200 border-slate-700 hover:border-purple-400">🧠 v2機器學習</button>
+              <button type="button" data-ai-view="time" onclick="setAiViewModule('time')" class="ai-view-btn px-2 py-1 rounded-lg text-[11px] font-semibold border transition bg-slate-800 text-slate-200 border-slate-700 hover:border-sky-400">⏱️ 負磅時間</button>
+              <button type="button" data-ai-view="drawPace" onclick="setAiViewModule('drawPace')" class="ai-view-btn px-2 py-1 rounded-lg text-[11px] font-semibold border transition bg-slate-800 text-slate-200 border-slate-700 hover:border-amber-400">🧭 檔位步速</button>
+              <button type="button" data-ai-view="speedPro" onclick="setAiViewModule('speedPro')" class="ai-view-btn px-2 py-1 rounded-lg text-[11px] font-semibold border transition bg-slate-800 text-slate-200 border-slate-700 hover:border-yellow-400">⚡ 速勢能量</button>
+              <button type="button" data-ai-view="cond" onclick="setAiViewModule('cond')" class="ai-view-btn px-2 py-1 rounded-lg text-[11px] font-semibold border transition bg-slate-800 text-slate-200 border-slate-700 hover:border-teal-400">🎯 3大條件</button>
+              <button type="button" data-ai-view="track" onclick="setAiViewModule('track')" class="ai-view-btn px-2 py-1 rounded-lg text-[11px] font-semibold border transition bg-slate-800 text-slate-200 border-slate-700 hover:border-indigo-400">📊 賽道檔位</button>
+              <button type="button" data-ai-view="style" onclick="setAiViewModule('style')" class="ai-view-btn px-2 py-1 rounded-lg text-[11px] font-semibold border transition bg-slate-800 text-slate-200 border-slate-700 hover:border-rose-400">🐎 跑法步速</button>
+              <button type="button" data-ai-view="gear" onclick="setAiViewModule('gear')" class="ai-view-btn px-2 py-1 rounded-lg text-[11px] font-semibold border transition bg-slate-800 text-slate-200 border-slate-700 hover:border-cyan-400">🔧 改變配備</button>
+            </div>
+            <div id="aiModuleToggleBar" class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 px-2.5 py-1.5 rounded-lg bg-slate-950/75 border border-slate-800 text-[11px] text-slate-200">
+              <span class="font-bold text-slate-400">獨立開關：</span>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkModV2ml" checked onchange="onAiModuleToggle('v2ml', this.checked)" class="accent-purple-400"><span>🧠 v2機器學習(70%)</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkModTime" checked onchange="onAiModuleToggle('time', this.checked)" class="accent-sky-400"><span>⏱️ 負磅時間</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkModDrawPace" checked onchange="onAiModuleToggle('drawPace', this.checked)" class="accent-amber-400"><span>🧭 檔位步速</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkModSpeedPro" checked onchange="onAiModuleToggle('speedPro', this.checked)" class="accent-yellow-400"><span>⚡ 速勢能量</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkModCond" checked onchange="onAiModuleToggle('cond', this.checked)" class="accent-teal-400"><span>🎯 3大條件</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkModTrack" checked onchange="onAiModuleToggle('track', this.checked)" class="accent-indigo-400"><span>📊 賽道檔位</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkModStyle" checked onchange="onAiModuleToggle('style', this.checked)" class="accent-rose-400"><span>🐎 跑法步速</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkModGear" checked onchange="onAiModuleToggle('gear', this.checked)" class="accent-cyan-400"><span>🔧 改變配備(+3)</span></label>
+            </div>
+            <div id="aiV2SubToggleBar" class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1 px-2.5 py-1.5 rounded-lg bg-purple-950/35 border border-purple-500/30 text-[11px] text-purple-100">
+              <span class="font-bold text-purple-300">🧠 V2 子項獨立開關（20項拆為9組）：</span>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkV2Form" checked onchange="onAiV2SubToggle('form', this.checked)" class="accent-orange-400"><span>近績(4)</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkV2Jt" checked onchange="onAiV2SubToggle('jt', this.checked)" class="accent-pink-400"><span>騎練(6)</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkV2Rating" checked onchange="onAiV2SubToggle('rating', this.checked)" class="accent-amber-400"><span>評分(2)</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkV2Draw3" checked onchange="onAiV2SubToggle('draw3', this.checked)" class="accent-indigo-400"><span>三季檔位(2)</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkV2Split" checked onchange="onAiV2SubToggle('split', this.checked)" class="accent-lime-400"><span>末段400m(1)</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkV2Time" checked onchange="onAiV2SubToggle('time', this.checked)" class="accent-sky-400"><span>平磅時間(1)</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkV2Style" checked onchange="onAiV2SubToggle('style', this.checked)" class="accent-rose-400"><span>跑法主動權(2)</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkV2Cond" checked onchange="onAiV2SubToggle('cond', this.checked)" class="accent-teal-400"><span>博殺條件(1)</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkV2Gear" checked onchange="onAiV2SubToggle('gear', this.checked)" class="accent-cyan-400"><span>改變配備×3(1)</span></label>
             </div>
             <div id="pqMlPatternStrip" class="hidden mt-2 rounded-lg bg-slate-950/80 border border-cyan-500/30 px-2.5 py-1.5"></div>
           </div>
@@ -840,6 +872,15 @@
         </div>
         <div id="aiPredictTableWrap" class="overflow-x-auto"></div>
       </section>
+
+      <!-- Section 4: 🧠 V2 機器學習 9 大獨立子項拆解表（20項特徵逐組加分透明化） -->
+      <section class="bg-slate-900/85 border border-purple-500/35 rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-lg space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+          <h3 class="text-sm sm:text-base font-bold text-purple-300">🧠 V2 機器學習 9 大子項獨立拆解表（基礎分 62 ＋ 各組加減分 ＝ V2總分）</h3>
+          <span class="text-[11px] text-slate-400">勾選上方 V2 子項開關可即時重新計算 V2 總分與勝率</span>
+        </div>
+        <div id="aiV2BreakdownTableWrap" class="overflow-x-auto"></div>
+      </section>
     </div>
 
     <!-- ====================================================================== -->
@@ -888,39 +929,103 @@
           </select>
         </div>
 
-        <!-- Direct Live 5-Factor Weight Tuner for Instant Backtesting -->
-        <div class="rounded-xl bg-slate-950/85 border border-slate-700/80 p-3 space-y-2.5">
+        <!-- Direct Live All-Independent-Ratings Tuner for Instant Backtesting -->
+        <div class="rounded-xl bg-slate-950/85 border border-slate-700/80 p-3 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-            <span class="text-xs font-bold text-purple-300">⚙️ 自訂五大數據權重比例（系統自動正規化為 100%，拖動即時重算命中率）</span>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button onclick="applyAiWeightPreset('user_default')" class="px-2 py-0.5 rounded bg-purple-600/35 hover:bg-purple-600/50 text-[11px] text-purple-200 border border-purple-400/50 font-bold">⭐ 我的預設</button>
-              <button onclick="applyAiWeightPreset('balanced')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-purple-600/40 text-[11px] text-slate-200 border border-slate-700">⚖️ 均衡實戰</button>
-              <button onclick="applyAiWeightPreset('time')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-sky-600/40 text-[11px] text-slate-200 border border-slate-700">⏱️ 偏重負磅時間</button>
-              <button onclick="applyAiWeightPreset('speedpro')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-amber-600/40 text-[11px] text-slate-200 border border-slate-700">🧭 偏重檔位步速</button>
-              <button onclick="applyAiWeightPreset('cond')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-teal-600/40 text-[11px] text-slate-200 border border-slate-700">🎯 偏重3大條件與賽道</button>
+            <span class="text-xs font-bold text-purple-300">⚙️ 全獨立評分比例調整器（拖動即時重算命中率，與 AI 預測頁同步儲存）</span>
+          </div>
+
+          <!-- Group A: Top-Level Engine Blend & Bonus Scales -->
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold text-amber-300">① 主引擎融合與獨立加成比例</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs bg-slate-900/60 border border-slate-800 rounded-lg p-2.5">
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>🧠 V2 機器學習佔比</span><strong id="btLblScaleV2Pct" class="text-fuchsia-300 font-mono">70%</strong></div>
+                <input id="btRngScaleV2Pct" type="range" min="0" max="100" step="5" value="70" oninput="onAiScaleInput('v2Pct', this.value)" class="w-full accent-fuchsia-400">
+              </label>
+              <div class="space-y-1 flex flex-col justify-center">
+                <div class="flex justify-between"><span>📊 五維實戰佔比（互補）</span><strong id="btLblScaleFivePct" class="text-sky-300 font-mono">30%</strong></div>
+                <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden"><div id="btBarScaleFivePct" class="h-full bg-sky-400 transition-all" style="width: 30%"></div></div>
+              </div>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>⚡ 速勢能量倍率</span><strong id="btLblScaleSpeedPro" class="text-yellow-300 font-mono">1.0×</strong></div>
+                <input id="btRngScaleSpeedPro" type="range" min="0" max="3" step="0.1" value="1" oninput="onAiScaleInput('speedProMult', this.value)" class="w-full accent-yellow-400">
+              </label>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>🔧 改變配備加分</span><strong id="btLblScaleGearBonus" class="text-cyan-300 font-mono">+3.0分</strong></div>
+                <input id="btRngScaleGearBonus" type="range" min="0" max="10" step="0.5" value="3" oninput="onAiScaleInput('gearBonusPts', this.value)" class="w-full accent-cyan-400">
+              </label>
             </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-            <label class="space-y-1">
-              <div class="flex justify-between"><span>⏱️ 平磅負磅時間</span><strong id="btLblWeightTime" class="text-sky-300 font-mono">10%</strong></div>
-              <input id="btRngWeightTime" type="range" min="0" max="60" value="10" oninput="onAiWeightInput('bt')" class="w-full accent-sky-400">
-            </label>
-            <label class="space-y-1">
-              <div class="flex justify-between"><span>🧭 檔位步速推算</span><strong id="btLblWeightSpeedPro" class="text-amber-300 font-mono">30%</strong></div>
-              <input id="btRngWeightSpeedPro" type="range" min="0" max="60" value="30" oninput="onAiWeightInput('bt')" class="w-full accent-amber-400">
-            </label>
-            <label class="space-y-1">
-              <div class="flex justify-between"><span>🎯 3大條件命中</span><strong id="btLblWeightCond" class="text-teal-300 font-mono">0%</strong></div>
-              <input id="btRngWeightCond" type="range" min="0" max="60" value="0" oninput="onAiWeightInput('bt')" class="w-full accent-teal-400">
-            </label>
-            <label class="space-y-1">
-              <div class="flex justify-between"><span>📊 賽道檔位統計</span><strong id="btLblWeightTrack" class="text-indigo-300 font-mono">60%</strong></div>
-              <input id="btRngWeightTrack" type="range" min="0" max="60" value="60" oninput="onAiWeightInput('bt')" class="w-full accent-indigo-400">
-            </label>
-            <label class="space-y-1">
-              <div class="flex justify-between"><span>🐎 跑法步速契合</span><strong id="btLblWeightStyle" class="text-rose-300 font-mono">0%</strong></div>
-              <input id="btRngWeightStyle" type="range" min="0" max="60" value="0" oninput="onAiWeightInput('bt')" class="w-full accent-rose-400">
-            </label>
+
+          <!-- Group B: Five-Dimension Weights -->
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold text-sky-300">② 五維實戰各項目比例（自動正規化為 100%）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs bg-slate-900/60 border border-slate-800 rounded-lg p-2.5">
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>⏱️ 平磅負磅時間</span><strong id="btLblWeightTime" class="text-sky-300 font-mono">10%</strong></div>
+                <input id="btRngWeightTime" type="range" min="0" max="60" value="10" oninput="onAiWeightInput('bt')" class="w-full accent-sky-400">
+              </label>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>🧭 檔位步速推算</span><strong id="btLblWeightSpeedPro" class="text-amber-300 font-mono">30%</strong></div>
+                <input id="btRngWeightSpeedPro" type="range" min="0" max="60" value="30" oninput="onAiWeightInput('bt')" class="w-full accent-amber-400">
+              </label>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>🎯 3大條件命中</span><strong id="btLblWeightCond" class="text-teal-300 font-mono">0%</strong></div>
+                <input id="btRngWeightCond" type="range" min="0" max="60" value="0" oninput="onAiWeightInput('bt')" class="w-full accent-teal-400">
+              </label>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>📊 賽道檔位統計</span><strong id="btLblWeightTrack" class="text-indigo-300 font-mono">60%</strong></div>
+                <input id="btRngWeightTrack" type="range" min="0" max="60" value="60" oninput="onAiWeightInput('bt')" class="w-full accent-indigo-400">
+              </label>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>🐎 跑法步速契合</span><strong id="btLblWeightStyle" class="text-rose-300 font-mono">0%</strong></div>
+                <input id="btRngWeightStyle" type="range" min="0" max="60" value="0" oninput="onAiWeightInput('bt')" class="w-full accent-rose-400">
+              </label>
+            </div>
+          </div>
+
+          <!-- Group C: V2 9 Independent Sub-Module Multipliers -->
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold text-purple-300">③ V2 機器學習 9 大獨立子項倍率（設為 0.0× 即停用該組）</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-xs bg-purple-950/25 border border-purple-500/30 rounded-lg p-2.5">
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>近績(4)</span><strong id="btLblV2ScaleForm" class="text-orange-300 font-mono">1.0×</strong></div>
+                <input id="btRngV2ScaleForm" type="range" min="0" max="4" step="0.1" value="1" oninput="onAiV2ScaleInput('form', this.value)" class="w-full accent-orange-400">
+              </label>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>騎練(6)</span><strong id="btLblV2ScaleJt" class="text-pink-300 font-mono">1.0×</strong></div>
+                <input id="btRngV2ScaleJt" type="range" min="0" max="4" step="0.1" value="1" oninput="onAiV2ScaleInput('jt', this.value)" class="w-full accent-pink-400">
+              </label>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>評分(2)</span><strong id="btLblV2ScaleRating" class="text-amber-300 font-mono">1.0×</strong></div>
+                <input id="btRngV2ScaleRating" type="range" min="0" max="4" step="0.1" value="1" oninput="onAiV2ScaleInput('rating', this.value)" class="w-full accent-amber-400">
+              </label>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>三季檔位(2)</span><strong id="btLblV2ScaleDraw3" class="text-indigo-300 font-mono">1.0×</strong></div>
+                <input id="btRngV2ScaleDraw3" type="range" min="0" max="4" step="0.1" value="1" oninput="onAiV2ScaleInput('draw3', this.value)" class="w-full accent-indigo-400">
+              </label>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>末段400m(1)</span><strong id="btLblV2ScaleSplit" class="text-lime-300 font-mono">1.0×</strong></div>
+                <input id="btRngV2ScaleSplit" type="range" min="0" max="4" step="0.1" value="1" oninput="onAiV2ScaleInput('split', this.value)" class="w-full accent-lime-400">
+              </label>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>平磅時間(1)</span><strong id="btLblV2ScaleTime" class="text-sky-300 font-mono">1.0×</strong></div>
+                <input id="btRngV2ScaleTime" type="range" min="0" max="4" step="0.1" value="1" oninput="onAiV2ScaleInput('time', this.value)" class="w-full accent-sky-400">
+              </label>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>跑法主動權(2)</span><strong id="btLblV2ScaleStyle" class="text-rose-300 font-mono">1.0×</strong></div>
+                <input id="btRngV2ScaleStyle" type="range" min="0" max="4" step="0.1" value="1" oninput="onAiV2ScaleInput('style', this.value)" class="w-full accent-rose-400">
+              </label>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>博殺條件(1)</span><strong id="btLblV2ScaleCond" class="text-teal-300 font-mono">1.0×</strong></div>
+                <input id="btRngV2ScaleCond" type="range" min="0" max="4" step="0.1" value="1" oninput="onAiV2ScaleInput('cond', this.value)" class="w-full accent-teal-400">
+              </label>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span>改變配備(1)</span><strong id="btLblV2ScaleGear" class="text-cyan-300 font-mono">3.0×</strong></div>
+                <input id="btRngV2ScaleGear" type="range" min="0" max="6" step="0.1" value="3" oninput="onAiV2ScaleInput('gear', this.value)" class="w-full accent-cyan-400">
+              </label>
+            </div>
           </div>
         </div>
       </section>
@@ -2823,7 +2928,19 @@
         2000: 121.80,
         2200: 135.00
       };
-      const distStandardSec = distStdMap[distNum] || 69.50;
+      const baseDistStandardSec = distStdMap[distNum] || 69.50;
+      const clsStr = String((race && race.classText) || (race && race.name) || "");
+      const distScale = distNum / 1200;
+      let classOffsetSec = 0;
+      if (/一級|二級|三級|分級|國際|盃/.test(clsStr) && /G[123]|級/.test(clsStr)) classOffsetSec = -0.90 * distScale;
+      else if (clsStr.includes("第一班") || clsStr.includes("1班")) classOffsetSec = -0.65 * distScale;
+      else if (clsStr.includes("第二班") || clsStr.includes("2班")) classOffsetSec = -0.35 * distScale;
+      else if (clsStr.includes("第三班") || clsStr.includes("3班")) classOffsetSec = 0;
+      else if (clsStr.includes("第四班") || clsStr.includes("4班")) classOffsetSec = 0.45 * distScale;
+      else if (clsStr.includes("第五班") || clsStr.includes("5班")) classOffsetSec = 0.95 * distScale;
+      else if (clsStr.includes("新馬") || clsStr.includes("拍賣")) classOffsetSec = 0.75 * distScale;
+      const classStandardSec = Math.round((baseDistStandardSec + classOffsetSec) * 100) / 100;
+      const distStandardSec = baseDistStandardSec;
       const minValidRaceSec = distStandardSec - 5.5;
       const maxValidRaceSec = distStandardSec + 8.5;
 
@@ -2937,41 +3054,35 @@
           return { sec, runDist, equal126RunSec, per400Equal126Sec, equal126Sec, adjSec, weight: rw, rawTime: r.time, isBestSummary, rIdx };
         }).filter(Boolean);
 
+        // 平磅負磅時間：嚴格只使用最近 2 場真實賽事數據；若新馬／無近2場時間紀錄則改用該班次標準時間
         const recentEntries = parsedCandidates.filter(x => !x.isBestSummary);
-        const bestEntries = parsedCandidates.filter(x => x.isBestSummary);
         const runs = [];
         const seenKeys = new Set();
-        for (const item of [...recentEntries, ...bestEntries]) {
+        for (const item of recentEntries) {
           const key = `${item.sec.toFixed(2)}_${item.weight}_${item.runDist}`;
-          if (seenKeys.has(key) && recentEntries.length >= 1 && item.isBestSummary) continue;
+          if (seenKeys.has(key)) continue;
           seenKeys.add(key);
           runs.push(item);
           if (runs.length >= 2) break;
         }
 
-        const isLeakedBestTime = h.bestTime && h.officialFinishTime && String(h.bestTime).trim() === String(h.officialFinishTime).trim();
-        if (runs.length === 0 && h.bestTime && !isLeakedBestTime) {
-          const bSec = parseRaceTime(h.bestTime);
-          if (bSec >= minValidRaceSec && bSec <= maxValidRaceSec) {
-            const per400Equal126Sec = bSec / (distNum / 400);
-            const equal126Sec = bSec;
-            const adjSec = bSec + (effectiveWeight - 126) * lbsFactor;
-            runs.push({ sec: bSec, runDist: distNum, equal126RunSec: bSec, per400Equal126Sec, equal126Sec, adjSec, weight: 126, rawTime: h.bestTime, isBestSummary: true, rIdx: 0 });
-          }
-        }
-
+        const isClassStandardFallback = runs.length === 0;
         const recent3EqualCount = runs.length;
-        const avgPer400Equal126Sec = runs.length > 0 ? runs.reduce((acc, x) => acc + x.per400Equal126Sec, 0) / runs.length : null;
-        const equal126Sec = avgPer400Equal126Sec !== null ? avgPer400Equal126Sec * (distNum / 400) : null;
+        const avgPer400Equal126Sec = runs.length > 0
+          ? runs.reduce((acc, x) => acc + x.per400Equal126Sec, 0) / runs.length
+          : (classStandardSec / (distNum / 400));
+        const equal126Sec = avgPer400Equal126Sec * (distNum / 400);
         const raceWeightDeltaSec = (effectiveWeight - 126) * lbsFactor;
-        const predFinishSec = equal126Sec !== null ? equal126Sec + raceWeightDeltaSec : null;
-        const segObj = equal126Sec !== null ? buildPer400Segments(equal126Sec, distNum, h.runningStyle, ls.splitSec) : null;
+        const predFinishSec = equal126Sec + raceWeightDeltaSec;
+        const segObj = buildPer400Segments(equal126Sec, distNum, h.runningStyle, ls.splitSec);
 
         return {
           horseNo: h.no,
           hasGearChange: Boolean(gearInfo.hasGearChange),
           effectiveWeight,
           recent3EqualCount,
+          isClassStandardFallback,
+          timeSourceLabel: isClassStandardFallback ? "班次標準" : `近${runs.length}場`,
           equal126Sec,
           equal126PredStr: equal126Sec !== null ? formatSecondsToRaceTime(equal126Sec) : "-",
           equal126SegmentsStr: segObj ? segObj.segmentsStr : "-",
@@ -8144,6 +8255,7 @@ jobs:
       });
       saveSpeedProCache();
       renderSpeedProPage();
+      if (typeof renderAiPredictPage === "function" && appState.activePage === "ai_predict") renderAiPredictPage();
       showToast(`已清除 ${day.dateISO} 的速勢能量實時快取，已回復為本地排位推算`);
     }
 
@@ -8366,6 +8478,7 @@ jobs:
       if (progBar) progBar.style.width = "100%";
       saveSpeedProCache();
       renderSpeedProPage();
+      if (typeof renderAiPredictPage === "function" && appState.activePage === "ai_predict") renderAiPredictPage();
 
       setTimeout(() => {
         if (progWrap) progWrap.classList.add("hidden");
@@ -8398,6 +8511,7 @@ jobs:
       toggleSpeedProPastePanel(false);
       input.value = "";
       renderSpeedProPage();
+      if (typeof renderAiPredictPage === "function" && appState.activePage === "ai_predict") renderAiPredictPage();
       showToast(`已成功解析並套用第 ${race.raceNo} 場馬會速勢能量數據！`);
     }
 
@@ -8408,6 +8522,121 @@ jobs:
         return cached;
       }
       return inferLocalSpeedProData(day, race);
+    }
+
+    function _parseSpeedProNum(val) {
+      if (val === null || val === undefined) return null;
+      const s = String(val).replace(/[+,]/g, "").trim();
+      if (!s || s === "-") return null;
+      const n = parseFloat(s);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function _speedProFitnessValue(fitnessStr) {
+      const s = String(fitnessStr || "").trim().toLowerCase();
+      if (!s || s === "-") return 0;
+      if (s === "佳" || s === "good" || s === "fit") return 1.0;
+      if (s === "好") return 0.7;
+      if (s === "穩") return 0.35;
+      if (s === "平" || s === "fair") return 0;
+      if (s === "弱") return -0.7;
+      return 0;
+    }
+
+    function computeSpeedProEnergyMetricsForRace(day, race, horses) {
+      const spData = getActiveSpeedProDataForRace(day, race);
+      const isLive = Boolean(spData && spData.source === "hkjc_live");
+      const byNo = {};
+      const byName = {};
+      if (spData && Array.isArray(spData.runners)) {
+        spData.runners.forEach(r => {
+          if (r && r.no !== undefined && r.no !== null) byNo[String(r.no)] = r;
+          if (r && r.name) byName[String(r.name).trim()] = r;
+        });
+      }
+
+      const list = (horses || []).map(h => {
+        const rec = byNo[String(h.no)] || byName[String(h.name || "").trim()] || null;
+        const energyEval = rec ? _parseSpeedProNum(rec.energyEval) : null;
+        const energyDiff = rec ? _parseSpeedProNum(rec.energyDiff) : null;
+        const best12m = rec ? _parseSpeedProNum(rec.best12m) : null;
+        const bestDist12m = rec ? _parseSpeedProNum(rec.bestDist12m) : null;
+        const fitness = rec && rec.fitness ? String(rec.fitness).trim() : "-";
+        const fitnessVal = _speedProFitnessValue(fitness);
+        return {
+          no: h.no,
+          rec,
+          energyEval,
+          energyDiff,
+          best12m,
+          bestDist12m,
+          fitness,
+          fitnessVal
+        };
+      });
+
+      const evalVals = list.map(x => x.energyEval).filter(v => v !== null);
+      const bestVals = list.map(x => x.best12m).filter(v => v !== null);
+      const distVals = list.map(x => x.bestDist12m).filter(v => v !== null);
+      const mean = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+      const std = (arr, m) => {
+        if (arr.length < 2) return 1;
+        const v = arr.reduce((a, b) => a + (b - m) * (b - m), 0) / arr.length;
+        return Math.sqrt(v) || 1;
+      };
+      const evalMu = mean(evalVals), evalSd = Math.max(2.0, std(evalVals, evalMu));
+      const bestMu = mean(bestVals), bestSd = Math.max(2.0, std(bestVals, bestMu));
+      const distMu = mean(distVals), distSd = Math.max(2.0, std(distVals, distMu));
+
+      const rankedEval = list
+        .filter(x => x.energyEval !== null)
+        .slice()
+        .sort((a, b) => b.energyEval - a.energyEval);
+      const rankMap = {};
+      rankedEval.forEach((x, idx) => { rankMap[String(x.no)] = idx + 1; });
+
+      const metricsByNo = {};
+      list.forEach(x => {
+        const zEval = x.energyEval !== null ? Math.max(-2.5, Math.min(2.5, (x.energyEval - evalMu) / evalSd)) : 0;
+        const zBest = x.best12m !== null ? Math.max(-2.5, Math.min(2.5, (x.best12m - bestMu) / bestSd)) : 0;
+        const zDist = x.bestDist12m !== null ? Math.max(-2.5, Math.min(2.5, (x.bestDist12m - distMu) / distSd)) : 0;
+        const diffClamped = x.energyDiff !== null ? Math.max(-8, Math.min(8, x.energyDiff)) : 0;
+
+        // Composite standardized energy signal (0-centered)
+        const hasDist = x.bestDist12m !== null;
+        const compositeZ = (
+          0.48 * zEval +
+          (hasDist ? 0.20 * zBest + 0.16 * zDist : 0.30 * zBest) +
+          0.16 * (diffClamped / 4.0) +
+          0.22 * x.fitnessVal
+        );
+
+        const energyScore = Math.max(28, Math.min(100, Math.round(58 + compositeZ * 15)));
+        // Live HKJC SpeedPRO receives stronger weight; local inferred stays conservative to avoid double-counting rating/trackwork
+        const rawBonus = isLive ? (compositeZ * 2.8) : (compositeZ * 1.45);
+        const cap = isLive ? 6.0 : 3.2;
+        const energyBonus = Math.round(Math.max(-cap, Math.min(cap, rawBonus)) * 10) / 10;
+
+        metricsByNo[String(x.no)] = {
+          source: isLive ? "hkjc_live" : "local_inferred",
+          energyEval: x.energyEval,
+          energyDiff: x.energyDiff,
+          best12m: x.best12m,
+          bestDist12m: x.bestDist12m,
+          fitness: x.fitness,
+          zone: x.rec ? x.rec.zone : null,
+          evalRank: rankMap[String(x.no)] || null,
+          energyScore,
+          energyBonus
+        };
+      });
+
+      return {
+        source: isLive ? "hkjc_live" : "local_inferred",
+        fetchedAt: spData ? spData.fetchedAt : null,
+        expectedPace: spData ? spData.expectedPace : null,
+        metricsByNo
+      };
     }
 
     function renderSpeedProPage() {
@@ -9139,7 +9368,8 @@ jobs:
       { key: "predTZ",   label: "平磅負磅時間 Z 分" },
       { key: "stLead",   label: "放頭／單騎主動權" },
       { key: "stBack",   label: "留後被動懲罰" },
-      { key: "condCnt",  label: "博殺條件命中" }
+      { key: "condCnt",  label: "博殺條件命中" },
+      { key: "gearChg",  label: "改變配備" }
     ];
 
     let _pqMlCacheKey = "";
@@ -9239,6 +9469,8 @@ jobs:
             const stBack = st === "留後" ? 1.0 : 0.0;
             const condEv = evaluateHorseFourConditions(h, d);
             const condCnt = Math.min(3, (condEv && condEv.matchCount) || 0) / 3.0;
+            const _gInfoD = (typeof parseGearChangeInfo === "function") ? parseGearChangeInfo(h.gear) : { hasGearChange: false };
+            const gearChg = (_gInfoD && _gInfoD.hasGearChange) ? 1.0 : 0.0;
             const ratDiff = Math.max(-10, Math.min(10, Number(h.ratingDiff) || 0)) / 5.0;
 
             return {
@@ -9263,7 +9495,8 @@ jobs:
                 predTZ[idx],
                 stLead,
                 stBack,
-                condCnt
+                condCnt,
+                gearChg
               ]
             };
           });
@@ -9298,10 +9531,10 @@ jobs:
       const D = PQ_ML_FEAT_NAMES.length;
       if (!trainRaces || trainRaces.length < 20) {
         return {
-          w: [0.15, 0.04, 0.07, 0.06, 0.09, 0.09, 0.08, 0.08, 0.02, 0.05, 0.02, 0.05, 0.08, 0.05, 0.09, 0.05, 0.15, -0.18, 0.06],
+          w: [0.15, 0.04, 0.07, 0.06, 0.09, 0.09, 0.08, 0.08, 0.02, 0.05, 0.02, 0.05, 0.08, 0.05, 0.09, 0.05, 0.15, -0.18, 0.06, 0.12],
           b: 0,
           mu: new Array(D).fill(0),
-          sd: [0.20, 0.25, 0.19, 0.16, 0.043, 0.048, 0.076, 0.075, 0.069, 0.060, 0.61, 0.23, 0.019, 0.033, 0.83, 0.72, 0.23, 0.44, 0.10],
+          sd: [0.20, 0.25, 0.19, 0.16, 0.043, 0.048, 0.076, 0.075, 0.069, 0.060, 0.61, 0.23, 0.019, 0.033, 0.83, 0.72, 0.23, 0.44, 0.10, 0.28],
           trainRaces: trainRaces ? trainRaces.length : 0
         };
       }
@@ -9378,7 +9611,7 @@ jobs:
       const el = document.getElementById("pqMlSummaryStrip");
       if (!el) return;
       const mod = getPqMlModelForDay(day);
-      el.textContent = `AI預測 v2（位置Q／連贏Q 強化 · 19項特徵 45%獨贏+55%位置 · ${mod.trainRaces || 0} 場無洩漏訓練）`;
+      el.textContent = `AI預測 v2（位置Q／連贏Q 強化 · 20項特徵(含改變配備權重1.0×3) 45%獨贏+55%位置 · ${mod.trainRaces || 0} 場無洩漏訓練）`;
     }
 
     function computePqMlPredictionsForRace(day, race, trackDataset) {
@@ -9479,7 +9712,7 @@ jobs:
         const tPlace = (ts.p + 12 * 0.25) / (ts.s + 12);
 
         const _gInfo = (typeof parseGearChangeInfo === "function") ? parseGearChangeInfo(h.gear) : { hasGearChange: false };
-        const gearChg = (_gInfo && _gInfo.hasGearChange) ? 1 : 0;
+        const gearChg = (_gInfo && _gInfo.hasGearChange) ? 3 : 0;
         const x = [draw3s, rfRec, timeZ[idx], jPlace, jWin, lastPos, rfClose, tPlace, rfTrend, ageOpt, ratZ[idx], gearChg];
         let z = mod.b;
         const contribs = [];
@@ -9513,7 +9746,7 @@ jobs:
           recentFormBonus: Math.round(rfRec * 20 * 10) / 10,
           lastSplitBonus: 0,
           jtSynergyBonus: Math.round((jPlace - 0.25) * 40 * 10) / 10,
-          pattern11Bonus: Math.round((placeProb * 100 - 25) * 0.5 * 10) / 10,
+          pattern11Bonus: Math.round((placeProb * 100 - 25) * 1.0 * 10) / 10,
           p11Prob: Math.round(placeProb * 1000) / 10,
           jtPlacePct: js.s >= 3 ? `${Math.round((js.p / js.s) * 100)}%` : "-",
           closeCount,
@@ -9531,6 +9764,227 @@ jobs:
       return { predictions: scored, expectedPace: dpModel.expectedPace, trackInfo: trackLookup.trackInfo, trackLookup };
     }
 
+    const AI_SCALES_STORAGE_KEY = "hkjc_ai_independent_scales_v1";
+    const DEFAULT_AI_SCALES = {
+      v2Pct: 70,
+      speedProMult: 1.0,
+      gearBonusPts: 3.0,
+      v2SubMult: {
+        form: 1.0, jt: 1.0, rating: 1.0, draw3: 1.0,
+        split: 1.0, time: 1.0, style: 1.0, cond: 1.0, gear: 3.0
+      }
+    };
+    let _aiScales = JSON.parse(JSON.stringify(DEFAULT_AI_SCALES));
+    try {
+      const savedSc = JSON.parse(localStorage.getItem(AI_SCALES_STORAGE_KEY) || "null");
+      if (savedSc && typeof savedSc === "object") {
+        if (typeof savedSc.v2Pct === "number") _aiScales.v2Pct = Math.max(0, Math.min(100, savedSc.v2Pct));
+        if (typeof savedSc.speedProMult === "number") _aiScales.speedProMult = Math.max(0, Math.min(3, savedSc.speedProMult));
+        if (typeof savedSc.gearBonusPts === "number") _aiScales.gearBonusPts = Math.max(0, Math.min(10, savedSc.gearBonusPts));
+        if (savedSc.v2SubMult && typeof savedSc.v2SubMult === "object") {
+          Object.keys(_aiScales.v2SubMult).forEach(k => {
+            if (typeof savedSc.v2SubMult[k] === "number") _aiScales.v2SubMult[k] = savedSc.v2SubMult[k];
+          });
+        }
+      }
+    } catch (e) {}
+
+    function saveAiScales() {
+      try { localStorage.setItem(AI_SCALES_STORAGE_KEY, JSON.stringify(_aiScales)); } catch (e) {}
+    }
+
+    function syncAiScaleSliders() {
+      const v2Pct = Math.round(_aiScales.v2Pct);
+      const fivePct = 100 - v2Pct;
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setVal("btRngScaleV2Pct", v2Pct);
+      setTxt("btLblScaleV2Pct", `${v2Pct}%`);
+      setTxt("btLblScaleFivePct", `${fivePct}%`);
+      const bar = document.getElementById("btBarScaleFivePct");
+      if (bar) bar.style.width = `${fivePct}%`;
+      setVal("btRngScaleSpeedPro", _aiScales.speedProMult);
+      setTxt("btLblScaleSpeedPro", `${Number(_aiScales.speedProMult).toFixed(1)}×`);
+      setVal("btRngScaleGearBonus", _aiScales.gearBonusPts);
+      setTxt("btLblScaleGearBonus", `+${Number(_aiScales.gearBonusPts).toFixed(1)}分`);
+
+      const subMap = {
+        form: ["btRngV2ScaleForm", "btLblV2ScaleForm"],
+        jt: ["btRngV2ScaleJt", "btLblV2ScaleJt"],
+        rating: ["btRngV2ScaleRating", "btLblV2ScaleRating"],
+        draw3: ["btRngV2ScaleDraw3", "btLblV2ScaleDraw3"],
+        split: ["btRngV2ScaleSplit", "btLblV2ScaleSplit"],
+        time: ["btRngV2ScaleTime", "btLblV2ScaleTime"],
+        style: ["btRngV2ScaleStyle", "btLblV2ScaleStyle"],
+        cond: ["btRngV2ScaleCond", "btLblV2ScaleCond"],
+        gear: ["btRngV2ScaleGear", "btLblV2ScaleGear"]
+      };
+      Object.keys(subMap).forEach(k => {
+        const [rId, lId] = subMap[k];
+        const v = Number(_aiScales.v2SubMult[k] ?? 1.0);
+        setVal(rId, v);
+        setTxt(lId, `${v.toFixed(1)}×`);
+      });
+    }
+
+    function onAiScaleInput(key, rawVal) {
+      const val = parseFloat(rawVal);
+      if (isNaN(val)) return;
+      if (key === "v2Pct") _aiScales.v2Pct = Math.max(0, Math.min(100, val));
+      else if (key === "speedProMult") _aiScales.speedProMult = Math.max(0, Math.min(3, val));
+      else if (key === "gearBonusPts") _aiScales.gearBonusPts = Math.max(0, Math.min(10, val));
+      saveAiScales();
+      syncAiScaleSliders();
+      if (appState.activePage === "ai_backtest") renderAiBacktestPage();
+      else renderAiPredictPage();
+    }
+
+    function onAiV2ScaleInput(subKey, rawVal) {
+      const val = parseFloat(rawVal);
+      if (isNaN(val) || !Object.prototype.hasOwnProperty.call(_aiScales.v2SubMult, subKey)) return;
+      _aiScales.v2SubMult[subKey] = Math.max(0, Math.min(6, val));
+      saveAiScales();
+      syncAiScaleSliders();
+      if (appState.activePage === "ai_backtest") renderAiBacktestPage();
+      else renderAiPredictPage();
+    }
+
+    function resetAllAiIndependentScales() {
+      _aiScales = JSON.parse(JSON.stringify(DEFAULT_AI_SCALES));
+      saveAiScales();
+      syncAiScaleSliders();
+      const v = getActiveVenueForAi();
+      _aiWeights = { ...(AI_VENUE_DEFAULT_WEIGHTS[v] || AI_VENUE_DEFAULT_WEIGHTS.ST) };
+      _aiWeightsByVenue[v] = { ..._aiWeights };
+      try { localStorage.setItem(AI_WEIGHTS_STORAGE_KEY, JSON.stringify(_aiWeightsByVenue)); } catch (e) {}
+      syncAiWeightSliders();
+      if (appState.activePage === "ai_backtest") renderAiBacktestPage();
+      else renderAiPredictPage();
+      showToast("已重設全部獨立評分比例為預設值（V2 70%／五維 30%／改變配備 3.0×·+3.0分）");
+    }
+
+    const AI_V2_SUB_STORAGE_KEY = "hkjc_ai_v2_submodules_v1";
+    const AI_V2_SUB_GROUPS = [
+      { key: "form",   chkId: "chkV2Form",   label: "近績",     indices: [0, 1, 2, 3],       cls: "text-orange-300" },
+      { key: "jt",     chkId: "chkV2Jt",     label: "騎練",     indices: [4, 5, 6, 7, 8, 9], cls: "text-pink-300" },
+      { key: "rating", chkId: "chkV2Rating", label: "評分",     indices: [10, 11],           cls: "text-amber-300" },
+      { key: "draw3",  chkId: "chkV2Draw3",  label: "三季檔位", indices: [12, 13],           cls: "text-indigo-300" },
+      { key: "split",  chkId: "chkV2Split",  label: "末段400m", indices: [14],               cls: "text-lime-300" },
+      { key: "time",   chkId: "chkV2Time",   label: "平磅時間", indices: [15],               cls: "text-sky-300" },
+      { key: "style",  chkId: "chkV2Style",  label: "跑法主動", indices: [16, 17],           cls: "text-rose-300" },
+      { key: "cond",   chkId: "chkV2Cond",   label: "博殺條件", indices: [18],               cls: "text-teal-300" },
+      { key: "gear",   chkId: "chkV2Gear",   label: "改變配備", indices: [19],               cls: "text-cyan-300" }
+    ];
+    let _aiV2SubEnabled = {
+      form: true, jt: true, rating: true, draw3: true,
+      split: true, time: true, style: true, cond: true, gear: true
+    };
+    try {
+      const savedV2Sub = JSON.parse(localStorage.getItem(AI_V2_SUB_STORAGE_KEY) || "null");
+      if (savedV2Sub && typeof savedV2Sub === "object") {
+        Object.keys(_aiV2SubEnabled).forEach(k => {
+          if (typeof savedV2Sub[k] === "boolean") _aiV2SubEnabled[k] = savedV2Sub[k];
+        });
+      }
+    } catch (e) {}
+
+    function onAiV2SubToggle(subKey, checked) {
+      if (Object.prototype.hasOwnProperty.call(_aiV2SubEnabled, subKey)) {
+        _aiV2SubEnabled[subKey] = Boolean(checked);
+        try { localStorage.setItem(AI_V2_SUB_STORAGE_KEY, JSON.stringify(_aiV2SubEnabled)); } catch (e) {}
+        renderAiPredictPage();
+      }
+    }
+
+    const AI_MODULES_STORAGE_KEY = "hkjc_ai_independent_modules_v1";
+    const AI_VIEW_LABELS = {
+      total: "綜合總分",
+      v2ml: "🧠 v2機器學習",
+      time: "⏱️ 負磅時間（近2場／班次標準）",
+      drawPace: "🧭 檔位步速（純檔位推算）",
+      speedPro: "⚡ 速勢能量（獨立計算）",
+      cond: "🎯 3大條件",
+      track: "📊 賽道檔位",
+      style: "🐎 跑法步速",
+      gear: "🔧 改變配備（權重1.0×3）"
+    };
+    let _aiActiveViewModule = "total";
+    let _aiEnabledModules = {
+      v2ml: true,
+      time: true,
+      drawPace: true,
+      speedPro: true,
+      cond: true,
+      track: true,
+      style: true,
+      gear: true
+    };
+    try {
+      const savedMods = JSON.parse(localStorage.getItem(AI_MODULES_STORAGE_KEY) || "null");
+      if (savedMods && typeof savedMods === "object") {
+        Object.keys(_aiEnabledModules).forEach(k => {
+          if (typeof savedMods[k] === "boolean") _aiEnabledModules[k] = savedMods[k];
+        });
+      }
+    } catch (e) {}
+
+    function syncAiModuleControlsUI() {
+      const idMap = {
+        v2ml: "chkModV2ml",
+        time: "chkModTime",
+        drawPace: "chkModDrawPace",
+        speedPro: "chkModSpeedPro",
+        cond: "chkModCond",
+        track: "chkModTrack",
+        style: "chkModStyle",
+        gear: "chkModGear"
+      };
+      Object.keys(idMap).forEach(k => {
+        const el = document.getElementById(idMap[k]);
+        if (el) el.checked = Boolean(_aiEnabledModules[k]);
+      });
+      AI_V2_SUB_GROUPS.forEach(g => {
+        const el = document.getElementById(g.chkId);
+        if (el) el.checked = Boolean(_aiV2SubEnabled[g.key]);
+      });
+      document.querySelectorAll(".ai-view-btn").forEach(btn => {
+        const mode = btn.getAttribute("data-ai-view");
+        if (mode === _aiActiveViewModule) {
+          btn.className = "ai-view-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border transition bg-purple-500 text-white border-purple-400 shadow";
+        } else {
+          btn.className = "ai-view-btn px-2 py-1 rounded-lg text-[11px] font-semibold border transition bg-slate-800 text-slate-200 border-slate-700 hover:border-purple-400";
+        }
+      });
+    }
+
+    function setAiViewModule(modKey) {
+      _aiActiveViewModule = AI_VIEW_LABELS[modKey] ? modKey : "total";
+      syncAiModuleControlsUI();
+      renderAiPredictPage();
+    }
+
+    function onAiModuleToggle(modKey, checked) {
+      if (Object.prototype.hasOwnProperty.call(_aiEnabledModules, modKey)) {
+        _aiEnabledModules[modKey] = Boolean(checked);
+        try { localStorage.setItem(AI_MODULES_STORAGE_KEY, JSON.stringify(_aiEnabledModules)); } catch (e) {}
+        renderAiPredictPage();
+      }
+    }
+
+    function _getAiViewMetricValue(predItem, viewKey) {
+      if (!predItem) return 0;
+      const mods = predItem.modules || {};
+      if (viewKey === "v2ml") return mods.v2ml ? mods.v2ml.score : 0;
+      if (viewKey === "time") return predItem.timeScore || 0;
+      if (viewKey === "drawPace") return mods.drawPace ? mods.drawPace.score : (predItem.spScore || 0);
+      if (viewKey === "speedPro") return mods.speedPro ? mods.speedPro.score : 50;
+      if (viewKey === "cond") return predItem.condScore || 0;
+      if (viewKey === "track") return predItem.trackScore || 0;
+      if (viewKey === "style") return predItem.styleScore || 0;
+      if (viewKey === "gear") return predItem.hasGearChange ? 3 : 0;
+      return predItem.totalScore || 0;
+    }
+
     function computeAiPredictionsForRace(day, race, trackDataset) {
       if (!day || !race) return { predictions: [], expectedPace: "中等", trackInfo: null };
 
@@ -9540,7 +9994,10 @@ jobs:
 
       // Calculate expected race pace & each horse's running style purely from past running styles & draws
       const dpModel = computeDrawPaceModelForRace(day, race, horses);
-      const expectedPace = dpModel.expectedPace;
+      // 納入速勢能量 (SpeedPRO) 數據作為 AI 預測參考（有馬會實時/貼上快取優先使用，否則使用本地推算）
+      const spEnergyPack = computeSpeedProEnergyMetricsForRace(day, race, horses);
+      const spIsLive = spEnergyPack.source === "hkjc_live";
+      const expectedPace = (spIsLive && spEnergyPack.expectedPace) ? spEnergyPack.expectedPace : dpModel.expectedPace;
 
       const trackLookup = computeTrackLookupForRace(day, race, trackDataset);
       const jtPrior = getPriorJockeyTrainerStats(day);
@@ -9592,8 +10049,21 @@ jobs:
           const reliabilityAdj = (tm.recent3EqualCount || 0) >= 2 ? 2.5 : 0;
           timeScore = Math.max(28, Math.min(100, Math.round(0.55 * expPart + 0.45 * zPart + reliabilityAdj)));
         }
-        // 2. 檔位步速推算 Score (已由嚴謹實證跑法推算 + 場地/途程調整)
-        const spScore = Math.max(28, Math.min(100, Math.round(dp.drawPaceScore || 58)));
+        // 2. 檔位步速推算 Score (融合速勢能量評分：實時官網數據權重較高，本地推算採保守加權)
+        const spMeta = (spEnergyPack.metricsByNo && spEnergyPack.metricsByNo[String(h.no)]) || {
+          source: spEnergyPack.source,
+          energyEval: null,
+          energyDiff: null,
+          best12m: null,
+          bestDist12m: null,
+          fitness: "-",
+          evalRank: null,
+          energyScore: 58,
+          energyBonus: 0
+        };
+        // 檔位步速推算 Score 與 速勢能量 Score 完全獨立分開，不再混合
+        const rawDrawPaceScore = Math.max(28, Math.min(100, Math.round(dp.drawPaceScore || 58)));
+        const spScore = rawDrawPaceScore;
         // 3. 3大條件 Score (優化版：平滑證據加權，消除階梯跳躍)
         const condMatchCnt = Math.min(3, condEv.matchCount || 0);
         const condBoostPctMap = [0, 10, 18, 25];
@@ -9651,7 +10121,15 @@ jobs:
         const crowdPenalty = (zone === "居中" && zoneCrowdCnt >= 7) ? -3 : ((zone === "放頭" && zoneCrowdCnt >= 3) ? -6 : ((zone === "放頭" && zoneCrowdCnt === 1) ? 4 : 0));
         const styleStyleConf = (dp.styleRuns || 0) >= 2 ? 2 : 0;
         const styleScore = Math.max(28, Math.min(100, Math.round(56 + (stylePlaceS - 0.25) * 165 + paceBonus + crowdPenalty + styleStyleConf)));
-        const fiveDimScore = Math.round((timeScore * wTime + spScore * wSp + condScore * wCond + trackScore * wTrack + styleScore * wStyle) * 10) / 10;
+        const _eTime = _aiEnabledModules.time ? wTime : 0;
+        const _eDp = _aiEnabledModules.drawPace ? wSp : 0;
+        const _eCond = _aiEnabledModules.cond ? wCond : 0;
+        const _eTrack = _aiEnabledModules.track ? wTrack : 0;
+        const _eStyle = _aiEnabledModules.style ? wStyle : 0;
+        const _eFiveSum = _eTime + _eDp + _eCond + _eTrack + _eStyle;
+        const fiveDimScore = _eFiveSum > 0
+          ? Math.round(((timeScore * _eTime + spScore * _eDp + condScore * _eCond + trackScore * _eTrack + styleScore * _eStyle) / _eFiveSum) * 10) / 10
+          : 0;
 
         const formNums = _extractCleanRecentFormNums(h);
         const formCount = formNums.length;
@@ -9682,10 +10160,14 @@ jobs:
         const stBack = baseSt === "留後" ? 1.0 : 0.0;
         const ratDiff = Math.max(-10, Math.min(10, Number(h.ratingDiff) || 0)) / 5.0;
 
+        const _gearInfoV2 = (typeof parseGearChangeInfo === "function") ? parseGearChangeInfo(h.gear) : { hasGearChange: false };
+        const hasGearChgV2 = Boolean(_gearInfoV2 && _gearInfoV2.hasGearChange);
+        const gearChgFeat = hasGearChgV2 ? 1.0 : 0.0;
+
         _v2RawX.push([
           rfRec, rfLast1, rfClose, rfTop3, jWinS, jvWinS, jPlcS, jvPlcS, jtPlcS, tPlcS,
           _v2RatZ[hIdx], ratDiff, d3WinS, d3PlcS, _v2LsZ[hIdx], _v2PredTZ[hIdx],
-          stLead, stBack, condMatchCnt / 3.0
+          stLead, stBack, condMatchCnt / 3.0, gearChgFeat
         ]);
 
         const recentFormBonus = formCount > 0 ? Math.round((rfRec - 0.24) * 26 * 10) / 10 : 0;
@@ -9699,7 +10181,7 @@ jobs:
         return {
           h, tm, dp, condEv, zone, dStat, sStat, drawPlaceRate, stylePlaceRate,
           timeScore, spScore, condScore, condBoostPct, condMatchCnt, trackScore, styleScore,
-          fiveDimScore, recentFormBonus, lastSplitBonus, jtSynergyBonus,
+          fiveDimScore, recentFormBonus, lastSplitBonus, jtSynergyBonus, spMeta, hasGearChgV2,
           jName, js, nPace, paceBonus, closeCount, formCount, top3Count, allLast3Close
         };
       });
@@ -9714,9 +10196,27 @@ jobs:
           _v2Mu[j] = s / _v2RawX.length;
         }
       }
+      const _gearIdx = _v2D - 1;
+      const _v2SubBreakdowns = [];
       const _v2Logits = _v2RawX.map(row => {
+        const subObj = {};
         let z = 0;
-        for (let j = 0; j < _v2D; j++) z += _v2Mod.w[j] * ((row[j] - _v2Mu[j]) / _v2Mod.sd[j]);
+        AI_V2_SUB_GROUPS.forEach(g => {
+          let gz = 0;
+          const groupMult = (_aiScales && _aiScales.v2SubMult && typeof _aiScales.v2SubMult[g.key] === "number")
+            ? _aiScales.v2SubMult[g.key]
+            : (g.key === "gear" ? 3.0 : 1.0);
+          for (let k = 0; k < g.indices.length; k++) {
+            const j = g.indices[k];
+            if (j >= _v2D) continue;
+            gz += groupMult * _v2Mod.w[j] * ((row[j] - _v2Mu[j]) / _v2Mod.sd[j]);
+          }
+          const gPts = Math.round(gz * 18 * 10) / 10;
+          const isOn = Boolean(_aiV2SubEnabled[g.key]);
+          subObj[g.key] = { label: g.label, z: gz, pts: gPts, enabled: isOn };
+          if (isOn) z += gz;
+        });
+        _v2SubBreakdowns.push(subObj);
         return Math.max(-15, Math.min(15, z));
       });
       const _v2MaxZ = _v2Logits.length ? Math.max(..._v2Logits) : 0;
@@ -9727,12 +10227,32 @@ jobs:
       const scored = _v2Temp.map((it, idx) => {
         const winProbPct = Math.round(_v2Probs[idx] * 1000) / 10;
         const logitZ = _v2Logits[idx];
-        // AI v2 統一總分：Conditional Logit Softmax（50%）＋ 五維實戰評分優化版（50%）
+        // 獨立計算每項分數與貢獻值，依勾選開關組合總分
         const v2CoreScore = Math.round((62 + logitZ * 18) * 10) / 10;
         const pattern11Bonus = Math.round((winProbPct - (100 / Math.max(4, horses.length))) * 0.8 * 10) / 10;
-        const totalScore = Math.round((v2CoreScore * 0.50 + it.fiveDimScore * 0.50) * 10) / 10;
+        const baseSpeedProBonus = (it.spMeta && typeof it.spMeta.energyBonus === "number") ? it.spMeta.energyBonus : 0;
+        const rawSpeedProBonus = Math.round(baseSpeedProBonus * (_aiScales ? _aiScales.speedProMult : 1.0) * 10) / 10;
+        const speedProBonus = _aiEnabledModules.speedPro ? rawSpeedProBonus : 0;
+        // 改變配備：預設 +3.0 分（權重 1.0 × 3），可於回測頁自由調整
+        const rawGearBonus = it.hasGearChgV2 ? (_aiScales ? Number(_aiScales.gearBonusPts) : 3.0) : 0;
+        const gearChangeBonus = _aiEnabledModules.gear ? rawGearBonus : 0;
+
+        const useV2 = Boolean(_aiEnabledModules.v2ml);
+        const useFive = Boolean(_aiEnabledModules.time || _aiEnabledModules.drawPace || _aiEnabledModules.cond || _aiEnabledModules.track || _aiEnabledModules.style);
+        const cfgV2Ratio = (_aiScales && typeof _aiScales.v2Pct === "number") ? (_aiScales.v2Pct / 100) : 0.70;
+        const wV2Eff = useV2 ? (useFive ? cfgV2Ratio : 1.0) : 0;
+        const wFiveEff = useFive ? (useV2 ? (1.0 - cfgV2Ratio) : 1.0) : 0;
+        const v2Contrib = Math.round(v2CoreScore * wV2Eff * 10) / 10;
+        const fiveContrib = Math.round(it.fiveDimScore * wFiveEff * 10) / 10;
+        const totalScore = Math.round((v2CoreScore * wV2Eff + it.fiveDimScore * wFiveEff + speedProBonus + gearChangeBonus) * 10) / 10;
 
         const reasons = [];
+        if (it.hasGearChgV2) reasons.push(`🔧改變配備(+3.0)`);
+        if (it.spMeta && it.spMeta.evalRank && it.spMeta.evalRank <= 3 && it.spMeta.energyEval !== null) {
+          reasons.push(`速勢能量#${it.spMeta.evalRank}(${it.spMeta.energyEval}${it.spMeta.energyDiff !== null ? (it.spMeta.energyDiff >= 0 ? `,+${it.spMeta.energyDiff}` : `,${it.spMeta.energyDiff}`) : ""})`);
+        } else if (it.spMeta && it.spMeta.energyDiff !== null && it.spMeta.energyDiff >= 3) {
+          reasons.push(`能量相差+${it.spMeta.energyDiff}`);
+        }
         if (it.js.s >= 5 && it.jtSynergyBonus >= 2.5 && it.jName) reasons.push(`騎師強配(${it.jName})`);
         if (it.allLast3Close) reasons.push(`近3場全前5`);
         else if (it.closeCount >= 2 && it.formCount > 0) reasons.push(`近績跑近${it.closeCount}/${it.formCount}`);
@@ -9761,6 +10281,24 @@ jobs:
           recentFormBonus: it.recentFormBonus,
           lastSplitBonus: it.lastSplitBonus,
           jtSynergyBonus: it.jtSynergyBonus,
+          speedProBonus,
+          speedProEnergy: it.spMeta,
+          v2CoreScore,
+          v2Contrib,
+          v2SubBreakdown: _v2SubBreakdowns[idx] || {},
+          fiveContrib,
+          gearChangeBonus,
+          hasGearChange: it.hasGearChgV2,
+          modules: {
+            v2ml: { label: "v2機器學習", score: v2CoreScore, contrib: v2Contrib, enabled: useV2, rank: 0 },
+            time: { label: "負磅時間", score: it.timeScore, enabled: Boolean(_aiEnabledModules.time), rank: 0 },
+            drawPace: { label: "檔位步速", score: it.spScore, enabled: Boolean(_aiEnabledModules.drawPace), rank: 0 },
+            speedPro: { label: "速勢能量", score: (it.spMeta ? it.spMeta.energyScore : 50), bonus: rawSpeedProBonus, enabled: Boolean(_aiEnabledModules.speedPro), rank: 0 },
+            cond: { label: "3大條件", score: it.condScore, enabled: Boolean(_aiEnabledModules.cond), rank: 0 },
+            track: { label: "賽道檔位", score: it.trackScore, enabled: Boolean(_aiEnabledModules.track), rank: 0 },
+            style: { label: "跑法步速", score: it.styleScore, enabled: Boolean(_aiEnabledModules.style), rank: 0 },
+            gear: { label: "改變配備", score: rawGearBonus, bonus: rawGearBonus, enabled: Boolean(_aiEnabledModules.gear), rank: 0 }
+          },
           pattern11Bonus,
           p11Prob: winProbPct,
           jtPlacePct: (it.js.s >= 3 ? Math.round((it.js.p / it.js.s) * 100) + "%" : "-"),
@@ -9774,9 +10312,21 @@ jobs:
         };
       });
 
+      // 為每個獨立計算模組產生同場排名 (#1, #2, ...)
+      ["v2ml", "time", "drawPace", "speedPro", "cond", "track", "style", "gear"].forEach(mKey => {
+        const ranked = scored.slice().sort((a, b) => {
+          const av = a.modules && a.modules[mKey] ? a.modules[mKey].score : 0;
+          const bv = b.modules && b.modules[mKey] ? b.modules[mKey].score : 0;
+          return bv - av || b.totalScore - a.totalScore;
+        });
+        ranked.forEach((item, rIdx) => {
+          if (item.modules && item.modules[mKey]) item.modules[mKey].rank = rIdx + 1;
+        });
+      });
+
       scored.sort((a, b) => b.totalScore - a.totalScore || (b.winProb - a.winProb));
 
-            return { predictions: scored, expectedPace, trackLookup };
+      return { predictions: scored, expectedPace, trackLookup, speedProSource: spEnergyPack.source, speedProFetchedAt: spEnergyPack.fetchedAt };
     }
 
     function copyAiPredictShareText() {
@@ -9785,12 +10335,17 @@ jobs:
       if (!day || !race) return;
       const targetYear = "ALL";
       const trackDataset = buildTrackStatsDataset("ALL");
-      const { predictions, expectedPace } = computeAiPredictionsForRace(day, race, trackDataset);
+      const { predictions, expectedPace, speedProSource } = computeAiPredictionsForRace(day, race, trackDataset);
       const top3 = predictions.slice(0, 3);
+      const spSrcLabel = speedProSource === "hkjc_live" ? "馬會速勢能量實時數據" : "本地速勢能量推算";
       const lines = [
         `🤖 【${day.dateISO} ${day.venueCode === "ST" ? "沙田" : "跑馬地"} 第${race.raceNo}場 (${race.distance}) ${getAiModelModeLabel()}】`,
-        `預計步速：${getPaceBadgeStyle(expectedPace).label}`,
-        ...top3.map((p, idx) => `${idx + 1}. #${p.horse.no} ${p.horse.name} (${p.horse.draw}檔 · AI ${p.totalScore}分)`),
+        `預計步速：${getPaceBadgeStyle(expectedPace).label}｜參考：${spSrcLabel}`,
+        ...top3.map((p, idx) => {
+          const spE = p.speedProEnergy;
+          const spTxt = (spE && spE.energyEval !== null) ? ` · ⚡能量${spE.energyEval}${spE.energyDiff !== null ? `(${spE.energyDiff >= 0 ? "+" : ""}${spE.energyDiff})` : ""}` : "";
+          return `${idx + 1}. #${p.horse.no} ${p.horse.name} (${p.horse.draw}檔 · AI ${p.totalScore}分${spTxt})`;
+        }),
         `🎯 AI 3選 (連贏/位置Q/單T)：#${top3[0] ? top3[0].horse.no : "-"}、#${top3[1] ? top3[1].horse.no : "-"}、#${top3[2] ? top3[2].horse.no : "-"}`
       ];
       navigator.clipboard.writeText(lines.join("\n")).then(() => {
@@ -9808,6 +10363,7 @@ jobs:
       syncActiveAiWeightsForVenue(day.venueCode);
       syncAiWeightSliders();
       syncAiModelModeButtons();
+      syncAiModuleControlsUI();
       _renderPqMlSummaryStrip(day);
       const targetYear = "ALL";
       const trackDataset = buildTrackStatsDataset("ALL");
@@ -9893,17 +10449,34 @@ jobs:
       }
 
       // 2. Active Race Top 4 Cards
-      const { predictions, expectedPace, trackLookup } = computeAiPredictionsForRace(day, race, trackDataset);
+      const { predictions, expectedPace, trackLookup, speedProSource, speedProFetchedAt } = computeAiPredictionsForRace(day, race, trackDataset);
       const paceStyle = getPaceBadgeStyle(expectedPace);
+
+      const aiSpBadge = document.getElementById("aiSpeedProSourceBadge");
+      if (aiSpBadge) {
+        if (speedProSource === "hkjc_live") {
+          aiSpBadge.className = "px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:brightness-110 transition font-mono text-[10px] font-bold cursor-pointer";
+          aiSpBadge.textContent = `🟢 已納入速勢能量官網數據 (${speedProFetchedAt || "已載入"})`;
+        } else {
+          aiSpBadge.className = "px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/35 hover:brightness-110 transition font-mono text-[10px] font-semibold cursor-pointer";
+          aiSpBadge.textContent = "🟡 已納入速勢能量本地推算（點此抓取官網）";
+        }
+      }
+
+      const activeViewKey = _aiActiveViewModule || "total";
+      const viewPredictions = activeViewKey === "total"
+        ? predictions
+        : predictions.slice().sort((a, b) => _getAiViewMetricValue(b, activeViewKey) - _getAiViewMetricValue(a, activeViewKey) || b.totalScore - a.totalScore);
+      const activeViewLabel = AI_VIEW_LABELS[activeViewKey] || "綜合總分";
 
       const raceHeaderEl = document.getElementById("aiPredictRaceHeader");
       if (raceHeaderEl) {
-        raceHeaderEl.textContent = `🏆 第 ${race.raceNo} 場 AI Top 3 重點推介（${trackLookup.trackInfo.trackLabel} · ${paceStyle.label}）`;
+        raceHeaderEl.textContent = `🏆 第 ${race.raceNo} 場 AI Top 3（${activeViewLabel} · ${trackLookup.trackInfo.trackLabel} · ${paceStyle.label}）`;
       }
 
       const comboBadgeEl = document.getElementById("aiPredictComboBadge");
-      if (comboBadgeEl && predictions.length >= 3) {
-        comboBadgeEl.textContent = `AI 3選組合（連贏/位置Q/單T）：#${predictions[0].horse.no}、#${predictions[1].horse.no}、#${predictions[2].horse.no}`;
+      if (comboBadgeEl && viewPredictions.length >= 3) {
+        comboBadgeEl.textContent = `3選組合（連贏/位置Q/單T）：#${viewPredictions[0].horse.no}、#${viewPredictions[1].horse.no}、#${viewPredictions[2].horse.no}`;
       }
 
       const top4Grid = document.getElementById("aiPredictTop4Grid");
@@ -9913,7 +10486,7 @@ jobs:
           { title: "🥈 AI 第 2 選", cls: "border-slate-300/60 bg-slate-800/40" },
           { title: "🥉 AI 第 3 選", cls: "border-emerald-400/60 bg-emerald-950/25" }
         ];
-        top4Grid.innerHTML = predictions.slice(0, 3).map((p, idx) => {
+        top4Grid.innerHTML = viewPredictions.slice(0, 3).map((p, idx) => {
           const m = medals[idx];
           return `
             <div onclick="openDetailModal(${p.horse.no})" class="cursor-pointer rounded-xl border ${m.cls} p-3 space-y-2 hover:brightness-110 transition">
@@ -9929,6 +10502,7 @@ jobs:
                 <span>${p.horse.draw}檔 (${p.drawPlaceRate})</span>
                 <span>· ${p.zone}</span>
                 <span>· ⏱️ ${p.tm.predFinishStr || "-"}</span>
+                ${p.speedProEnergy && p.speedProEnergy.energyEval !== null ? `<span class="text-yellow-300 font-mono">· ⚡${p.speedProEnergy.energyEval}${p.speedProEnergy.energyDiff !== null ? `(${p.speedProEnergy.energyDiff >= 0 ? "+" : ""}${p.speedProEnergy.energyDiff})` : ""}</span>` : ""}
               </div>
               <div class="flex flex-wrap gap-1 pt-0.5">
                 ${p.reasons.map(r => `<span class="px-1.5 py-0.5 rounded bg-slate-950/70 border border-slate-700 text-[10px] text-slate-200">${r}</span>`).join("")}
@@ -9942,7 +10516,7 @@ jobs:
       const tableWrap = document.getElementById("aiPredictTableWrap");
       if (tableWrap) {
         const offRes = (typeof OFFICIAL_RACE_RESULTS !== "undefined" && OFFICIAL_RACE_RESULTS[day.id]) ? OFFICIAL_RACE_RESULTS[day.id][race.raceNo] : null;
-        const rowsHtml = predictions.map((p, idx) => {
+        const rowsHtml = viewPredictions.map((p, idx) => {
           let actualBadge = "-";
           if (offRes && Array.isArray(offRes.top4)) {
             const pIdx = offRes.top4.indexOf(p.horse.no);
@@ -9957,12 +10531,14 @@ jobs:
               <td class="py-2 px-2.5 whitespace-nowrap">
                 <span class="font-mono font-bold text-amber-300 mr-1">#${p.horse.no}</span>
                 ${renderHkjcHorseLinkHtml(p.horse.name, p.horse, "font-extrabold horse-name-text")}
-                <span class="text-[10px] text-slate-400 ml-1">(${p.horse.draw}檔·${p.baseZone && p.baseZone !== p.zone ? `${p.baseZone}→${p.zone}` : p.zone})</span>
+                <span class="text-[10px] text-slate-400 ml-1">(${p.horse.draw}檔·${p.baseZone && p.baseZone !== p.zone ? `${p.baseZone}→${p.zone}` : p.zone})</span>${p.hasGearChange ? `<span class="ml-1 px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 text-[9px] font-bold">🔧配備+${p.gearChangeBonus}</span>` : ""}
               </td>
               <td class="py-2 px-2.5 text-center font-mono font-extrabold text-purple-300">${p.totalScore}</td>
               <td class="py-2 px-2.5 text-center font-mono font-bold text-emerald-300">${p.winProb}%</td>
-              <td class="py-2 px-2.5 text-center font-mono text-sky-300">${p.timeScore} <span class="text-[10px] text-slate-400">(${p.tm.predFinishStr || "-"})</span></td>
+              <td class="py-2 px-2.5 text-center font-mono ${p.modules && p.modules.v2ml && p.modules.v2ml.enabled ? "text-fuchsia-300" : "text-slate-600 line-through"}">${p.v2CoreScore != null ? p.v2CoreScore : "-"} <span class="text-[10px] text-slate-400">(${p.modules && p.modules.v2ml ? `#${p.modules.v2ml.rank}` : "-"})</span></td>
+              <td class="py-2 px-2.5 text-center font-mono ${_aiEnabledModules.time ? "text-sky-300" : "text-slate-600 line-through"}">${p.timeScore} <span class="text-[10px] text-slate-400">(${p.tm.predFinishStr || "-"}${p.tm.isClassStandardFallback ? "·標" : ""})</span></td>
               <td class="py-2 px-2.5 text-center font-mono text-amber-300">${p.spScore} <span class="text-[10px] text-slate-400">(${p.zone})</span></td>
+              <td class="py-2 px-2.5 text-center font-mono ${(p.speedProBonus || 0) > 0 ? "text-yellow-300 font-bold" : ((p.speedProBonus || 0) < 0 ? "text-rose-300" : "text-slate-400")}">${(p.speedProBonus || 0) > 0 ? `+${p.speedProBonus}` : (p.speedProBonus || 0)} <span class="text-[10px] text-slate-400">(${p.speedProEnergy && p.speedProEnergy.energyEval !== null ? `${p.speedProEnergy.energyEval}${p.speedProEnergy.energyDiff !== null ? `·${p.speedProEnergy.energyDiff >= 0 ? "+" : ""}${p.speedProEnergy.energyDiff}` : ""}` : "-"})</span></td>
               <td class="py-2 px-2.5 text-center font-mono text-teal-300">${p.condScore} <span class="text-[10px] text-slate-400">(${p.condEv.matchCount}/3${p.condBoostPct ? `·+${p.condBoostPct}%` : ""})</span></td>
               <td class="py-2 px-2.5 text-center font-mono text-indigo-300">${p.trackScore} <span class="text-[10px] text-slate-400">(${p.drawPlaceRate})</span></td>
               <td class="py-2 px-2.5 text-center font-mono text-rose-300">${p.styleScore}</td>
@@ -9983,8 +10559,10 @@ jobs:
                 <th class="py-2 px-2.5">馬號 / 馬名 / 檔位跑法</th>
                 <th class="py-2 px-2.5 text-center">AI總分</th>
                 <th class="py-2 px-2.5 text-center">勝率%</th>
+                <th class="py-2 px-2.5 text-center">🧠 v2機器學習</th>
                 <th class="py-2 px-2.5 text-center">⏱️ 負磅時間</th>
                 <th class="py-2 px-2.5 text-center">🧭 檔位步速</th>
+                <th class="py-2 px-2.5 text-center">⚡ 速勢能量</th>
                 <th class="py-2 px-2.5 text-center">🎯 3大條件</th>
                 <th class="py-2 px-2.5 text-center">📊 賽道檔位</th>
                 <th class="py-2 px-2.5 text-center">🐎 跑法步速</th>
@@ -9996,6 +10574,57 @@ jobs:
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
+      }
+
+      // 4. V2 9-Sub-Module Breakdown Table
+      const v2BreakWrap = document.getElementById("aiV2BreakdownTableWrap");
+      if (v2BreakWrap) {
+        const v2Sorted = predictions.slice().sort((a, b) => (b.v2CoreScore || 0) - (a.v2CoreScore || 0) || b.winProb - a.winProb);
+        const v2Rows = v2Sorted.map((p, idx) => {
+          const sb = p.v2SubBreakdown || {};
+          const cells = AI_V2_SUB_GROUPS.map(g => {
+            const it = sb[g.key] || { pts: 0, enabled: true };
+            const valStr = it.pts > 0 ? `+${it.pts.toFixed(1)}` : it.pts.toFixed(1);
+            const cellCls = !it.enabled
+              ? "text-slate-600 line-through"
+              : (it.pts > 0 ? g.cls : (it.pts < 0 ? "text-slate-400" : "text-slate-500"));
+            return `<td class="py-2 px-2 text-center font-mono ${cellCls}">${valStr}</td>`;
+          }).join("");
+          return `
+            <tr onclick="openDetailModal(${p.horse.no})" class="border-b border-slate-800/70 hover:bg-slate-800/40 transition cursor-pointer">
+              <td class="py-2 px-2 text-center font-mono font-bold ${idx < 3 ? "text-purple-300" : "text-slate-400"}">#${idx + 1}</td>
+              <td class="py-2 px-2.5 whitespace-nowrap">
+                <span class="font-mono font-bold text-amber-300 mr-1">#${p.horse.no}</span>
+                ${renderHkjcHorseLinkHtml(p.horse.name, p.horse, "font-bold horse-name-text")}
+              </td>
+              <td class="py-2 px-2 text-center font-mono font-extrabold text-fuchsia-300">${p.v2CoreScore != null ? p.v2CoreScore : "-"}</td>
+              <td class="py-2 px-2 text-center font-mono font-bold text-emerald-300">${p.winProb}%</td>
+              <td class="py-2 px-2 text-center font-mono text-slate-400">62.0</td>
+              ${cells}
+            </tr>
+          `;
+        }).join("");
+
+        const v2Headers = AI_V2_SUB_GROUPS.map(g => {
+          const on = Boolean(_aiV2SubEnabled[g.key]);
+          return `<th class="py-2 px-2 text-center whitespace-nowrap ${on ? "text-slate-200" : "text-slate-600 line-through"}">${g.label}</th>`;
+        }).join("");
+
+        v2BreakWrap.innerHTML = `
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-700 bg-slate-950/70 text-slate-300">
+                <th class="py-2 px-2 text-center">V2名次</th>
+                <th class="py-2 px-2.5">馬號 / 馬名</th>
+                <th class="py-2 px-2 text-center">V2總分</th>
+                <th class="py-2 px-2 text-center">勝率%</th>
+                <th class="py-2 px-2 text-center">基礎分</th>
+                ${v2Headers}
+              </tr>
+            </thead>
+            <tbody>${v2Rows}</tbody>
           </table>
         `;
       }
@@ -10075,7 +10704,7 @@ jobs:
               cond: p.condScore,
               track: p.trackScore,
               style: p.styleScore,
-              bonus: (p.recentFormBonus || 0) + (p.lastSplitBonus || 0) + (p.jtSynergyBonus || 0) + (p.pattern11Bonus || 0),
+              bonus: (p.recentFormBonus || 0) + (p.lastSplitBonus || 0) + (p.jtSynergyBonus || 0) + (p.pattern11Bonus || 0) + (p.speedProBonus || 0) + (p.gearChangeBonus || 0),
               tRank: (p.tm && p.tm.predTimeRank) ? p.tm.predTimeRank : 99
             }))
           });
@@ -10134,26 +10763,53 @@ jobs:
       }
 
       const PRESET_PQ_WEIGHTS = {
-        ST: { time: 2, speedpro: 0, cond: 20, track: 66, style: 13 },
-        HV: { time: 4, speedpro: 31, cond: 17, track: 36, style: 12 }
+        ST: { time: 0, speedpro: 2, cond: 17, track: 65, style: 15 },
+        HV: { time: 3, speedpro: 18, cond: 20, track: 51, style: 8 }
+      };
+      const PRESET_PQ_SCALES = {
+        ST: {
+          v2Pct: 35,
+          speedProMult: 1.4,
+          gearBonusPts: 6.5,
+          v2SubMult: {
+            form: 1.3, jt: 0.8, rating: 0.9, draw3: 0.4,
+            split: 1.1, time: 1.3, style: 1.0, cond: 0.9, gear: 3.8
+          }
+        },
+        HV: {
+          v2Pct: 35,
+          speedProMult: 1.6,
+          gearBonusPts: 3.5,
+          v2SubMult: {
+            form: 1.3, jt: 1.0, rating: 1.2, draw3: 0.8,
+            split: 1.1, time: 1.6, style: 0.7, cond: 2.1, gear: 4.4
+          }
+        }
       };
       const bestW = { ...PRESET_PQ_WEIGHTS[targetVenue] };
-      const bestStat = evalWeights(bestW);
 
       _aiWeightsByVenue[targetVenue] = { ...bestW };
       _aiWeights = { ...bestW };
       try { localStorage.setItem(AI_WEIGHTS_STORAGE_KEY, JSON.stringify(_aiWeightsByVenue)); } catch (e) {}
+      if (PRESET_PQ_SCALES[targetVenue]) {
+        _aiScales = JSON.parse(JSON.stringify(PRESET_PQ_SCALES[targetVenue]));
+        saveAiScales();
+      }
       _aiBacktestFilter.venue = targetVenue;
       _aiBacktestFilter.dayId = "ALL";
       syncAiWeightSliders();
+      if (typeof syncAiScaleSliders === "function") syncAiScaleSliders();
       renderAiBacktestPage();
 
+      const bestStat = evalWeights(bestW);
       const pqPct = ((bestStat.pq / cachedRaces.length) * 100).toFixed(1);
-      showToast(`已套用${venueLabel}位置Q權重：時間${bestW.time}%・檔步${bestW.speedpro}%・條件${bestW.cond}%・賽道${bestW.track}%・跑法${bestW.style}%（${bestStat.pq}/${cachedRaces.length} 場 / ${pqPct}%）`);
+      const scaleNote = targetVenue === "HV" ? "（V2 35%/五維 65%・速勢1.6×・配備+3.5分）" : "（V2 35%/五維 65%・速勢1.4×・配備+6.5分）";
+      showToast(`已套用${venueLabel}位置Q比例${scaleNote}：時間${bestW.time}%・檔步${bestW.speedpro}%・條件${bestW.cond}%・賽道${bestW.track}%・跑法${bestW.style}%`);
     }
 
     function renderAiBacktestPage() {
       syncAiWeightSliders();
+      syncAiScaleSliders();
       const targetYear = "ALL";
       const trackDataset = buildTrackStatsDataset("ALL");
       const allDays = (appState.raceDays || []).slice();
