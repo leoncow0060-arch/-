@@ -50,4 +50,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/active_horses.json
           git diff --staged --quiet || git commit -m "Auto-update HKJC active horses database ($(date -u +%Y-%m-%d))"
+          git pull --rebase --autostash origin main
           git push
