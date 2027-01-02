@@ -901,11 +901,14 @@
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-            <button type="button" onclick="autoTuneBestPQWeights('ST')" class="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow transition">
-              <span>🎯 一鍵沙田最高位置Q</span>
+            <button type="button" onclick="saveCurrentVenueAiPreset()" class="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-cyan-600 hover:bg-cyan-500 text-white shadow transition">
+              <span>💾 記錄目前比例</span>
             </button>
-            <button type="button" onclick="autoTuneBestPQWeights('HV')" class="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white shadow transition">
-              <span>🎯 一鍵跑馬地最高位置Q</span>
+            <button type="button" onclick="applySavedVenueAiPreset('ST')" class="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow transition">
+              <span>📌 沙田已存比例</span>
+            </button>
+            <button type="button" onclick="applySavedVenueAiPreset('HV')" class="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white shadow transition">
+              <span>📌 跑馬地已存比例</span>
             </button>
             <button onclick="renderAiBacktestPage()" class="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-rose-500 hover:bg-rose-400 text-white shadow transition">
               <span>🔄 依最新權重重新回測</span>
@@ -9762,6 +9765,77 @@ jobs:
 
       scored.sort((a, b) => b.totalScore - a.totalScore || (a.tm.predTimeRank || 99) - (b.tm.predTimeRank || 99));
       return { predictions: scored, expectedPace: dpModel.expectedPace, trackInfo: trackLookup.trackInfo, trackLookup };
+    }
+
+    const AI_SAVED_PRESETS_STORAGE_KEY = "hkjc_ai_saved_venue_presets_v1";
+    const DEFAULT_SAVED_VENUE_PRESETS = {
+      ST: {
+        weights: { time: 0, speedpro: 2, cond: 17, track: 65, style: 15 },
+        scales: {
+          v2Pct: 35,
+          speedProMult: 1.4,
+          gearBonusPts: 6.5,
+          v2SubMult: { form: 1.3, jt: 0.8, rating: 0.9, draw3: 0.4, split: 1.1, time: 1.3, style: 1.0, cond: 0.9, gear: 3.8 }
+        },
+        savedAt: "初始預設"
+      },
+      HV: {
+        weights: { time: 3, speedpro: 18, cond: 20, track: 51, style: 8 },
+        scales: {
+          v2Pct: 35,
+          speedProMult: 1.6,
+          gearBonusPts: 3.5,
+          v2SubMult: { form: 1.3, jt: 1.0, rating: 1.2, draw3: 0.8, split: 1.1, time: 1.6, style: 0.7, cond: 2.1, gear: 4.4 }
+        },
+        savedAt: "初始預設"
+      }
+    };
+    let _aiSavedVenuePresets = JSON.parse(JSON.stringify(DEFAULT_SAVED_VENUE_PRESETS));
+    try {
+      const rawSavedPresets = JSON.parse(localStorage.getItem(AI_SAVED_PRESETS_STORAGE_KEY) || "null");
+      if (rawSavedPresets && typeof rawSavedPresets === "object") {
+        ["ST", "HV"].forEach(vk => {
+          if (rawSavedPresets[vk] && rawSavedPresets[vk].weights && rawSavedPresets[vk].scales) {
+            _aiSavedVenuePresets[vk] = rawSavedPresets[vk];
+          }
+        });
+      }
+    } catch (e) {}
+
+    function saveCurrentVenueAiPreset() {
+      const targetVenue = getActiveVenueForAi();
+      const venueLabel = targetVenue === "HV" ? "跑馬地" : "沙田";
+      const nowStr = new Date().toLocaleString("zh-HK", { hour12: false });
+      _aiSavedVenuePresets[targetVenue] = {
+        weights: { ..._aiWeights },
+        scales: JSON.parse(JSON.stringify(_aiScales)),
+        savedAt: nowStr
+      };
+      try { localStorage.setItem(AI_SAVED_PRESETS_STORAGE_KEY, JSON.stringify(_aiSavedVenuePresets)); } catch (e) {}
+      showToast(`💾 已記錄目前【${venueLabel}】比例（${nowStr}），下次點擊「${venueLabel}已存比例」即可一鍵還原！`);
+    }
+
+    function applySavedVenueAiPreset(venueCode) {
+      const targetVenue = venueCode === "HV" ? "HV" : "ST";
+      const venueLabel = targetVenue === "HV" ? "跑馬地" : "沙田";
+      const snap = _aiSavedVenuePresets[targetVenue] || DEFAULT_SAVED_VENUE_PRESETS[targetVenue];
+      if (!snap || !snap.weights || !snap.scales) {
+        showToast(`${venueLabel}尚未有已記錄的比例`);
+        return;
+      }
+      _aiWeightsByVenue[targetVenue] = { ...snap.weights };
+      _aiWeights = { ...snap.weights };
+      try { localStorage.setItem(AI_WEIGHTS_STORAGE_KEY, JSON.stringify(_aiWeightsByVenue)); } catch (e) {}
+      _aiScales = JSON.parse(JSON.stringify(snap.scales));
+      saveAiScales();
+      _aiBacktestFilter.venue = targetVenue;
+      _aiBacktestFilter.dayId = "ALL";
+      syncAiWeightSliders();
+      if (typeof syncAiScaleSliders === "function") syncAiScaleSliders();
+      renderAiBacktestPage();
+      const w = snap.weights;
+      const sc = snap.scales;
+      showToast(`📌 已還原【${venueLabel}】已存比例（${snap.savedAt || ""}）：V2 ${sc.v2Pct}%/五維 ${100 - sc.v2Pct}%・速勢${Number(sc.speedProMult).toFixed(1)}×・配備+${Number(sc.gearBonusPts).toFixed(1)}分・時間${w.time}%/檔步${w.speedpro}%/條件${w.cond}%/賽道${w.track}%/跑法${w.style}%`);
     }
 
     const AI_SCALES_STORAGE_KEY = "hkjc_ai_independent_scales_v1";
