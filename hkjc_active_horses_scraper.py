@@ -40,8 +40,14 @@ from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 
 BASE_URL = "https://racing.hkjc.com"
-SELECT_HORSE_URL = "https://racing.hkjc.com/racing/information/Chinese/Horse/SelectHorse.aspx"
-SELECT_BY_CHAR_URL = "https://racing.hkjc.com/racing/information/Chinese/Horse/SelectHorsebyChar.aspx?ordertype={char}"
+SELECT_HORSE_URL = "https://racing.hkjc.com/zh-hk/local/information/selecthorse"
+SELECT_BY_CHAR_URL = "https://racing.hkjc.com/zh-hk/local/information/selecthorsebychar?ordertype={char}"
+CHINESE_BUCKETS = [
+    ("未命名馬匹", "UN"),
+    ("二字馬", "2"),
+    ("三字馬", "3"),
+    ("四字馬", "4"),
+]
 HORSE_PROFILE_URL = "https://racing.hkjc.com/zh-hk/local/information/horse?HorseId={horse_id}"
 HORSE_PROFILE_CLASSIC_URL = "https://racing.hkjc.com/racing/information/Chinese/Horse/Horse.aspx?HorseId={horse_id}"
 
@@ -104,8 +110,8 @@ def extract_horse_id_from_href(href: str) -> str:
     return ""
 
 
-def collect_active_horse_index(page, delay: float = 0.6) -> List[Dict[str, str]]:
-    """Collect all active HorseId + name pairs from SelectHorsebyChar pages."""
+def collect_active_horse_index(page, delay: float = 0.8) -> List[Dict[str, str]]:
+    """Collect all active HorseId + name pairs from the new HKJC zh-hk selecthorse pages."""
     found: Dict[str, Dict[str, str]] = {}
 
     def harvest_from_html(html: str):
@@ -116,12 +122,12 @@ def collect_active_horse_index(page, delay: float = 0.6) -> List[Dict[str, str]]
             if not hid:
                 continue
             name_text = clean_text(a.get_text(" ", strip=True))
-            # Skip non-horse navigation links
             if not name_text or len(name_text) > 40:
                 continue
             brand_m = re.search(r"\(([A-Z]\d{3})\)", name_text)
             brand = brand_m.group(1) if brand_m else hid.split("_")[-1]
-            clean_name = re.sub(r"\s*\([A-Z]\d{3}\)\s*", "", name_text).strip()
+            # Strip trailing brandNo e.g. (H365) or rating e.g. (125)
+            clean_name = re.sub(r"\s*\((?:[A-Z]\d{3}|\d{1,3})\)\s*$", "", name_text).strip()
             if hid not in found:
                 found[hid] = {
                     "horseId": hid,
@@ -129,35 +135,92 @@ def collect_active_horse_index(page, delay: float = 0.6) -> List[Dict[str, str]]
                     "brandNo": brand,
                 }
 
-    # Step 1: Load main SelectHorse index page to discover all index links
+    def harvest_category_links(html: str) -> List[Tuple[str, str]]:
+        soup = BeautifulSoup(html, "html.parser")
+        links: List[Tuple[str, str]] = []
+        seen_urls = set()
+        for a in soup.find_all("a", href=True):
+            href = a["href"]
+            txt = clean_text(a.get_text(" ", strip=True))
+            if "selecthorsebychar" in href.lower() and any(label in txt for label, _ in CHINESE_BUCKETS):
+                full_url = urljoin(BASE_URL, href)
+                if full_url not in seen_urls:
+                    seen_urls.add(full_url)
+                    links.append((txt, full_url))
+        return links
+
+    # Step 1: Load new zh-hk main SelectHorse index page
     print(f"[Index] 讀取索引頁: {SELECT_HORSE_URL}")
+    cat_links: List[Tuple[str, str]] = []
     try:
-        page.goto(SELECT_HORSE_URL, wait_until="domcontentloaded", timeout=30000)
-        page.wait_for_timeout(1200)
-        harvest_from_html(page.content())
+        page.goto(SELECT_HORSE_URL, wait_until="networkidle", timeout=30000)
+        page.wait_for_timeout(1500)
+        html = page.content()
+        harvest_from_html(html)
+        cat_links = harvest_category_links(html)
     except Exception as exc:
         print(f"[Index] 主索引頁讀取警告: {exc}")
 
-    # Step 2: Iterate A-Z (and CH / other char buckets if used)
-    char_buckets = list(string.ascii_uppercase)
-    for ch in char_buckets:
-        url = SELECT_BY_CHAR_URL.format(char=ch)
-        try:
-            page.goto(url, wait_until="domcontentloaded", timeout=30000)
-            page.wait_for_timeout(int(delay * 1000))
+    # Step 2: Visit discovered category links (or fallback to standard Chinese buckets)
+    if cat_links:
+        print(f"[Index] 偵測到 {len(cat_links)} 個中文馬名分類連結")
+        for label, url in cat_links:
+            try:
+                page.goto(url, wait_until="networkidle", timeout=30000)
+                page.wait_for_timeout(int(delay * 1000))
+                before = len(found)
+                harvest_from_html(page.content())
+                added = len(found) - before
+                print(f"  [Index {label}] 新增 {added} 匹 (累計 {len(found)} 匹)")
+            except PlaywrightTimeoutError:
+                print(f"  [Index {label}] 逾時，略過")
+            except Exception as exc:
+                print(f"  [Index {label}] 錯誤: {exc}")
+    else:
+        print("[Index] 未偵測到分類連結，改用點擊 / ordertype 備援模式")
+        for label, code in CHINESE_BUCKETS:
+            added = 0
             before = len(found)
-            harvest_from_html(page.content())
-            added = len(found) - before
-            print(f"  [Index {ch}] 新增 {added} 匹 (累計 {len(found)} 匹)")
-        except PlaywrightTimeoutError:
-            print(f"  [Index {ch}] 逾時，略過")
-        except Exception as exc:
-            print(f"  [Index {ch}] 錯誤: {exc}")
+            try:
+                page.goto(SELECT_HORSE_URL, wait_until="networkidle", timeout=30000)
+                loc = page.get_by_text(label, exact=True).first
+                if loc.count() > 0:
+                    loc.click(timeout=10000)
+                    page.wait_for_load_state("networkidle", timeout=20000)
+                    page.wait_for_timeout(int(delay * 1000))
+                    harvest_from_html(page.content())
+                    added = len(found) - before
+            except Exception:
+                pass
+            if added == 0:
+                try:
+                    url = SELECT_BY_CHAR_URL.format(char=code)
+                    page.goto(url, wait_until="networkidle", timeout=30000)
+                    page.wait_for_timeout(int(delay * 1000))
+                    harvest_from_html(page.content())
+                    added = len(found) - before
+                except Exception as exc:
+                    print(f"  [Index {label}/{code}] 錯誤: {exc}")
+            print(f"  [Index {label}] 新增 {added} 匹 (累計 {len(found)} 匹)")
+
+    # Step 3: Extra fallback - classic selecthorsebychar Chinese buckets if still 0
+    if not found:
+        print("[Index] 嘗試舊版中文分類網址備援...")
+        for label, code in CHINESE_BUCKETS:
+            url = f"https://racing.hkjc.com/racing/information/Chinese/Horse/SelectHorsebyChar.aspx?ordertype={code}"
+            try:
+                page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                page.wait_for_timeout(int(delay * 1000))
+                before = len(found)
+                harvest_from_html(page.content())
+                added = len(found) - before
+                print(f"  [Fallback {label}/{code}] 新增 {added} 匹 (累計 {len(found)} 匹)")
+            except Exception as exc:
+                print(f"  [Fallback {label}/{code}] 錯誤: {exc}")
 
     result = sorted(found.values(), key=lambda x: (x.get("brandNo", ""), x.get("horseId", "")))
     print(f"[Index] 共收集 {len(result)} 匹現存馬匹索引")
     return result
-
 
 def parse_horse_profile(html: str, horse_id: str, fallback_name: str = "", fallback_brand: str = "") -> Dict:
     """Parse HKJC Chinese horse profile HTML into structured dict."""
