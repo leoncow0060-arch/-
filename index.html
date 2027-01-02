@@ -760,7 +760,7 @@
             </div>
             <h2 id="aiPredictPageTitle" class="text-sm sm:text-lg font-bold text-white mt-1">五大專屬數據＋速勢能量 AI 綜合評分與選馬預測</h2>
             <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5 leading-relaxed">
-              採用系統 <strong class="text-sky-300">五維數據</strong>（負磅時間・檔位步速推算・3大條件・賽道檔位・跑法步速）並納入 <strong class="text-yellow-300">⚡ 速勢能量</strong>（能量評估・評估相差・12個月/同程最佳能量・狀態評級與官方預計步速），再結合<strong class="text-orange-300">近績跑近加分</strong>（最高 +24 分）、<strong class="text-lime-300">上仗末段 400m 加分</strong>（最高 +8 分）、<strong class="text-pink-300">騎練加分</strong>與<strong class="text-cyan-300">12 個實證規律</strong>（含改變配備，權重減半）作<strong>單一總分計算</strong>，即時運算當場步速、各馬推算跑法與前 3 名心水組合。
+              採用系統 <strong class="text-sky-300">五維數據</strong>（負磅時間・檔位步速推算・3大條件・賽道檔位・跑法步速）並納入 <strong class="text-yellow-300">⚡ 速勢能量</strong>（能量評估・評估相差・12個月/同程最佳能量・狀態評級與官方預計步速），再結合<strong class="text-orange-300">近績跑近加分</strong>（最高 +24 分）、<strong class="text-lime-300">上仗末段 400m 加分</strong>（最高 +8 分）、<strong class="text-pink-300">騎練加分</strong>與<strong class="text-cyan-300">12 個實證規律</strong>（含改變配備，權重 1.0 不減半・比重 ×3）作<strong>單一總分計算</strong>，即時運算當場步速、各馬推算跑法與前 3 名心水組合。
             </p>
             <div id="aiModelModeBar" class="flex flex-wrap items-center gap-1.5 mt-2">
               <span class="text-[11px] font-bold text-slate-400 mr-1">預測引擎：</span>
@@ -9258,7 +9258,8 @@ jobs:
       { key: "predTZ",   label: "平磅負磅時間 Z 分" },
       { key: "stLead",   label: "放頭／單騎主動權" },
       { key: "stBack",   label: "留後被動懲罰" },
-      { key: "condCnt",  label: "博殺條件命中" }
+      { key: "condCnt",  label: "博殺條件命中" },
+      { key: "gearChg",  label: "改變配備" }
     ];
 
     let _pqMlCacheKey = "";
@@ -9358,6 +9359,8 @@ jobs:
             const stBack = st === "留後" ? 1.0 : 0.0;
             const condEv = evaluateHorseFourConditions(h, d);
             const condCnt = Math.min(3, (condEv && condEv.matchCount) || 0) / 3.0;
+            const _gInfoD = (typeof parseGearChangeInfo === "function") ? parseGearChangeInfo(h.gear) : { hasGearChange: false };
+            const gearChg = (_gInfoD && _gInfoD.hasGearChange) ? 1.0 : 0.0;
             const ratDiff = Math.max(-10, Math.min(10, Number(h.ratingDiff) || 0)) / 5.0;
 
             return {
@@ -9382,7 +9385,8 @@ jobs:
                 predTZ[idx],
                 stLead,
                 stBack,
-                condCnt
+                condCnt,
+                gearChg
               ]
             };
           });
@@ -9417,10 +9421,10 @@ jobs:
       const D = PQ_ML_FEAT_NAMES.length;
       if (!trainRaces || trainRaces.length < 20) {
         return {
-          w: [0.15, 0.04, 0.07, 0.06, 0.09, 0.09, 0.08, 0.08, 0.02, 0.05, 0.02, 0.05, 0.08, 0.05, 0.09, 0.05, 0.15, -0.18, 0.06],
+          w: [0.15, 0.04, 0.07, 0.06, 0.09, 0.09, 0.08, 0.08, 0.02, 0.05, 0.02, 0.05, 0.08, 0.05, 0.09, 0.05, 0.15, -0.18, 0.06, 0.12],
           b: 0,
           mu: new Array(D).fill(0),
-          sd: [0.20, 0.25, 0.19, 0.16, 0.043, 0.048, 0.076, 0.075, 0.069, 0.060, 0.61, 0.23, 0.019, 0.033, 0.83, 0.72, 0.23, 0.44, 0.10],
+          sd: [0.20, 0.25, 0.19, 0.16, 0.043, 0.048, 0.076, 0.075, 0.069, 0.060, 0.61, 0.23, 0.019, 0.033, 0.83, 0.72, 0.23, 0.44, 0.10, 0.28],
           trainRaces: trainRaces ? trainRaces.length : 0
         };
       }
@@ -9497,7 +9501,7 @@ jobs:
       const el = document.getElementById("pqMlSummaryStrip");
       if (!el) return;
       const mod = getPqMlModelForDay(day);
-      el.textContent = `AI預測 v2（位置Q／連贏Q 強化 · 19項特徵 45%獨贏+55%位置 · ${mod.trainRaces || 0} 場無洩漏訓練）`;
+      el.textContent = `AI預測 v2（位置Q／連贏Q 強化 · 20項特徵(含改變配備權重1.0×3) 45%獨贏+55%位置 · ${mod.trainRaces || 0} 場無洩漏訓練）`;
     }
 
     function computePqMlPredictionsForRace(day, race, trackDataset) {
@@ -9598,7 +9602,7 @@ jobs:
         const tPlace = (ts.p + 12 * 0.25) / (ts.s + 12);
 
         const _gInfo = (typeof parseGearChangeInfo === "function") ? parseGearChangeInfo(h.gear) : { hasGearChange: false };
-        const gearChg = (_gInfo && _gInfo.hasGearChange) ? 1 : 0;
+        const gearChg = (_gInfo && _gInfo.hasGearChange) ? 3 : 0;
         const x = [draw3s, rfRec, timeZ[idx], jPlace, jWin, lastPos, rfClose, tPlace, rfTrend, ageOpt, ratZ[idx], gearChg];
         let z = mod.b;
         const contribs = [];
@@ -9632,7 +9636,7 @@ jobs:
           recentFormBonus: Math.round(rfRec * 20 * 10) / 10,
           lastSplitBonus: 0,
           jtSynergyBonus: Math.round((jPlace - 0.25) * 40 * 10) / 10,
-          pattern11Bonus: Math.round((placeProb * 100 - 25) * 0.5 * 10) / 10,
+          pattern11Bonus: Math.round((placeProb * 100 - 25) * 1.0 * 10) / 10,
           p11Prob: Math.round(placeProb * 1000) / 10,
           jtPlacePct: js.s >= 3 ? `${Math.round((js.p / js.s) * 100)}%` : "-",
           closeCount,
@@ -9818,10 +9822,14 @@ jobs:
         const stBack = baseSt === "留後" ? 1.0 : 0.0;
         const ratDiff = Math.max(-10, Math.min(10, Number(h.ratingDiff) || 0)) / 5.0;
 
+        const _gearInfoV2 = (typeof parseGearChangeInfo === "function") ? parseGearChangeInfo(h.gear) : { hasGearChange: false };
+        const hasGearChgV2 = Boolean(_gearInfoV2 && _gearInfoV2.hasGearChange);
+        const gearChgFeat = hasGearChgV2 ? 1.0 : 0.0;
+
         _v2RawX.push([
           rfRec, rfLast1, rfClose, rfTop3, jWinS, jvWinS, jPlcS, jvPlcS, jtPlcS, tPlcS,
           _v2RatZ[hIdx], ratDiff, d3WinS, d3PlcS, _v2LsZ[hIdx], _v2PredTZ[hIdx],
-          stLead, stBack, condMatchCnt / 3.0
+          stLead, stBack, condMatchCnt / 3.0, gearChgFeat
         ]);
 
         const recentFormBonus = formCount > 0 ? Math.round((rfRec - 0.24) * 26 * 10) / 10 : 0;
@@ -9835,7 +9843,7 @@ jobs:
         return {
           h, tm, dp, condEv, zone, dStat, sStat, drawPlaceRate, stylePlaceRate,
           timeScore, spScore, condScore, condBoostPct, condMatchCnt, trackScore, styleScore,
-          fiveDimScore, recentFormBonus, lastSplitBonus, jtSynergyBonus, spMeta,
+          fiveDimScore, recentFormBonus, lastSplitBonus, jtSynergyBonus, spMeta, hasGearChgV2,
           jName, js, nPace, paceBonus, closeCount, formCount, top3Count, allLast3Close
         };
       });
@@ -9850,9 +9858,13 @@ jobs:
           _v2Mu[j] = s / _v2RawX.length;
         }
       }
+      const _gearIdx = _v2D - 1;
       const _v2Logits = _v2RawX.map(row => {
         let z = 0;
-        for (let j = 0; j < _v2D; j++) z += _v2Mod.w[j] * ((row[j] - _v2Mu[j]) / _v2Mod.sd[j]);
+        for (let j = 0; j < _v2D; j++) {
+          const mult = (j === _gearIdx) ? 3.0 : 1.0; // 改變配備：權重 1.0（不減半）且比重加大三倍
+          z += mult * _v2Mod.w[j] * ((row[j] - _v2Mu[j]) / _v2Mod.sd[j]);
+        }
         return Math.max(-15, Math.min(15, z));
       });
       const _v2MaxZ = _v2Logits.length ? Math.max(..._v2Logits) : 0;
@@ -9867,9 +9879,12 @@ jobs:
         const v2CoreScore = Math.round((62 + logitZ * 18) * 10) / 10;
         const pattern11Bonus = Math.round((winProbPct - (100 / Math.max(4, horses.length))) * 0.8 * 10) / 10;
         const speedProBonus = (it.spMeta && typeof it.spMeta.energyBonus === "number") ? it.spMeta.energyBonus : 0;
-        const totalScore = Math.round((v2CoreScore * 0.50 + it.fiveDimScore * 0.50 + speedProBonus) * 10) / 10;
+        // 改變配備：權重由 0.5 改回 1.0（不減半），比重加大三倍（+3.0 分）
+        const gearChangeBonus = it.hasGearChgV2 ? 3.0 : 0;
+        const totalScore = Math.round((v2CoreScore * 0.50 + it.fiveDimScore * 0.50 + speedProBonus + gearChangeBonus) * 10) / 10;
 
         const reasons = [];
+        if (it.hasGearChgV2) reasons.push(`🔧改變配備(+3.0)`);
         if (it.spMeta && it.spMeta.evalRank && it.spMeta.evalRank <= 3 && it.spMeta.energyEval !== null) {
           reasons.push(`速勢能量#${it.spMeta.evalRank}(${it.spMeta.energyEval}${it.spMeta.energyDiff !== null ? (it.spMeta.energyDiff >= 0 ? `,+${it.spMeta.energyDiff}` : `,${it.spMeta.energyDiff}`) : ""})`);
         } else if (it.spMeta && it.spMeta.energyDiff !== null && it.spMeta.energyDiff >= 3) {
@@ -9905,6 +9920,8 @@ jobs:
           jtSynergyBonus: it.jtSynergyBonus,
           speedProBonus,
           speedProEnergy: it.spMeta,
+          gearChangeBonus,
+          hasGearChange: it.hasGearChgV2,
           pattern11Bonus,
           p11Prob: winProbPct,
           jtPlacePct: (it.js.s >= 3 ? Math.round((it.js.p / it.js.s) * 100) + "%" : "-"),
@@ -10118,7 +10135,7 @@ jobs:
               <td class="py-2 px-2.5 whitespace-nowrap">
                 <span class="font-mono font-bold text-amber-300 mr-1">#${p.horse.no}</span>
                 ${renderHkjcHorseLinkHtml(p.horse.name, p.horse, "font-extrabold horse-name-text")}
-                <span class="text-[10px] text-slate-400 ml-1">(${p.horse.draw}檔·${p.baseZone && p.baseZone !== p.zone ? `${p.baseZone}→${p.zone}` : p.zone})</span>
+                <span class="text-[10px] text-slate-400 ml-1">(${p.horse.draw}檔·${p.baseZone && p.baseZone !== p.zone ? `${p.baseZone}→${p.zone}` : p.zone})</span>${p.hasGearChange ? `<span class="ml-1 px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 text-[9px] font-bold">🔧配備+${p.gearChangeBonus}</span>` : ""}
               </td>
               <td class="py-2 px-2.5 text-center font-mono font-extrabold text-purple-300">${p.totalScore}</td>
               <td class="py-2 px-2.5 text-center font-mono font-bold text-emerald-300">${p.winProb}%</td>
@@ -10238,7 +10255,7 @@ jobs:
               cond: p.condScore,
               track: p.trackScore,
               style: p.styleScore,
-              bonus: (p.recentFormBonus || 0) + (p.lastSplitBonus || 0) + (p.jtSynergyBonus || 0) + (p.pattern11Bonus || 0) + (p.speedProBonus || 0),
+              bonus: (p.recentFormBonus || 0) + (p.lastSplitBonus || 0) + (p.jtSynergyBonus || 0) + (p.pattern11Bonus || 0) + (p.speedProBonus || 0) + (p.gearChangeBonus || 0),
               tRank: (p.tm && p.tm.predTimeRank) ? p.tm.predTimeRank : 99
             }))
           });
