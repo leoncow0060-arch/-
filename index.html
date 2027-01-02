@@ -421,6 +421,23 @@
             <span>↗ 新頁</span>
           </button>
         </div>
+        <!-- Page Tab 8: 🏇 賽事模擬（數據驅動 + 側鏡轉播 + 受困標記） -->
+        <div class="flex items-stretch rounded-lg sm:rounded-xl overflow-hidden border transition" id="navWrapRaceSim">
+          <button id="navBtnRaceSim" onclick="switchMainPage('race_sim')" class="flex-1 px-2 py-1.5 sm:px-2.5 sm:py-2 text-left flex items-center justify-between gap-1 transition min-w-0">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-xs sm:text-sm shrink-0">🏇</span>
+              <div class="min-w-0">
+                <div class="font-bold text-[11px] sm:text-xs flex items-center gap-1 truncate">
+                  <span class="truncate">賽事模擬</span>
+                  <span id="navBadgeRaceSim" class="hidden xl:inline-block px-1 py-0.2 rounded text-[10px] font-mono bg-cyan-500/30 text-cyan-200 font-bold shrink-0">第8頁</span>
+                </div>
+              </div>
+            </div>
+          </button>
+          <button onclick="openStandalonePageWindow('race_sim')" title="在瀏覽器獨立新分頁開啟「賽事模擬專頁」" class="hidden sm:flex px-1.5 bg-slate-950/60 hover:bg-cyan-600/30 text-slate-300 hover:text-cyan-200 border-l border-slate-800 text-[10px] font-semibold items-center gap-0.5 transition shrink-0">
+            <span>↗ 新頁</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1212,6 +1229,118 @@
         </div>
       </section>
     </div>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 8: 🏇 數據驅動賽事模擬 (#pageRaceSim)                        -->
+    <!-- ================================================================ -->
+    <div id="pageRaceSim" class="space-y-4 hidden">
+      <section class="bg-slate-900/90 border border-cyan-500/30 rounded-2xl p-3 sm:p-4 shadow-xl space-y-3">
+        <!-- Header -->
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-800 pb-2.5">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-cyan-200 flex items-center gap-2">
+              <span>🏇 數據驅動賽事模擬</span>
+              <span id="rsRaceMetaBadge" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/30">—</span>
+              <span id="rsWidthBadge" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/30">闊度 —</span>
+              <select id="rsRailSelect" onchange="rsSetRailOverride(this.value)" title="選擇移欄（賽道越窄塞車機會越大）" class="text-[11px] font-mono px-1.5 py-0.5 rounded-lg bg-slate-900 text-emerald-200 border border-slate-600 focus:outline-none">
+                <option value="AUTO">移欄：自動</option>
+                <option value="A">A (30.5m)</option>
+                <option value="A+2">A+2 (28.5m)</option>
+                <option value="A+3">A+3</option>
+                <option value="B">B 移欄</option>
+                <option value="B+2">B+2 移欄</option>
+                <option value="B+3">B+3 移欄</option>
+                <option value="C">C 移欄</option>
+                <option value="C+3">C+3 最窄</option>
+              </select>
+            </h2>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">
+              以目前場次真實排位、平磅負磅時間（最近2場／新馬班次標準）、檔位步速與 AI 預測數據即時模擬；能力直接由 <span class="text-purple-300 font-semibold">AI 預測</span> 驅動，步速與沿途走位跟從 <span class="text-amber-300 font-semibold">⚡ 速勢能量</span>；嚴格保持 <span class="text-emerald-300 font-semibold">7行2疊</span> 長蛇陣至最後 <span class="text-amber-300 font-semibold">400m</span> 望空衝刺；轉彎走 <span class="text-sky-300 font-semibold">↗ 3疊</span> 會額外增加體力消耗，並於最後 400m 模擬 <span class="text-amber-300 font-semibold">⚠️ 受困</span>。
+            </p>
+          </div>
+          <div id="rsClockBadge" class="text-xs sm:text-sm font-mono font-bold px-2.5 py-1 rounded-xl bg-slate-950 border border-slate-700 text-emerald-300">
+            ⏱ 0.00s ｜ 剩餘 —m
+          </div>
+        </div>
+
+        <!-- Controls Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-xl p-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="rsBtnStart" onclick="rsStartOrResume()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition">▶ 開始模擬</button>
+            <button id="rsBtnPause" onclick="rsPause()" class="px-3 py-1.5 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-white text-xs font-bold shadow transition">⏸ 暫停</button>
+            <button onclick="rsReset(true)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-bold transition">↻ 重跑模擬</button>
+            <button onclick="rsInstantFinish()" class="px-2.5 py-1.5 rounded-lg bg-cyan-900/60 hover:bg-cyan-800/70 text-cyan-200 border border-cyan-500/40 text-xs font-semibold transition">⏭ 直接衝線</button>
+
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-[11px]">
+            <div class="flex items-center gap-1 bg-slate-900 px-1.5 py-1 rounded-lg border border-slate-800">
+              <span class="text-slate-400">倍速</span>
+              <button data-rs-speed="0.5" onclick="rsSetSpeed(0.5)" class="rs-speed-btn px-1.5 py-0.5 rounded text-slate-300 hover:bg-slate-800">0.5×</button>
+              <button data-rs-speed="1" onclick="rsSetSpeed(1)" class="rs-speed-btn px-1.5 py-0.5 rounded bg-cyan-600 text-white font-bold">1×</button>
+              <button data-rs-speed="1.8" onclick="rsSetSpeed(1.8)" class="rs-speed-btn px-1.5 py-0.5 rounded text-slate-300 hover:bg-slate-800">1.8×</button>
+              <button data-rs-speed="2" onclick="rsSetSpeed(2)" class="rs-speed-btn px-1.5 py-0.5 rounded text-slate-300 hover:bg-slate-800">2×</button>
+              <button data-rs-speed="3" onclick="rsSetSpeed(3)" class="rs-speed-btn px-1.5 py-0.5 rounded text-slate-300 hover:bg-slate-800">3×</button>
+            </div>
+            <div class="flex items-center gap-1 bg-slate-900 px-1.5 py-1 rounded-lg border border-slate-800">
+              <button data-rs-view="both" onclick="rsSetViewMode('both')" class="rs-view-btn px-1.5 py-0.5 rounded bg-cyan-600 text-white font-bold">俯瞰＋側鏡</button>
+              <button data-rs-view="overhead" onclick="rsSetViewMode('overhead')" class="rs-view-btn px-1.5 py-0.5 rounded text-slate-300 hover:bg-slate-800">只看俯瞰</button>
+              <button data-rs-view="patrol" onclick="rsSetViewMode('patrol')" class="rs-view-btn px-1.5 py-0.5 rounded text-slate-300 hover:bg-slate-800">只看側鏡</button>
+            </div>
+            <button id="rsSpeedProBadge" onclick="switchMainPage('speedpro')" title="點擊前往第4頁檢視或更新速勢能量" class="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/35 font-semibold text-[11px]">⚡ 速勢能量連動</button>
+            <button id="rsClearFocusBtn" onclick="rsFocusHorse(null)" class="hidden px-2 py-1 rounded-lg bg-slate-800 text-amber-200 border border-amber-500/40 font-semibold">取消鎖定馬匹</button>
+          </div>
+        </div>
+
+        <!-- Compact Side-by-Side Overhead Track + Stewards' Patrol Film Camera -->
+        <div id="rsCameraGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+          <div id="rsOverheadWrap" class="lg:col-span-7 bg-slate-950 border border-emerald-500/30 rounded-2xl overflow-hidden shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 px-3 py-1.5 bg-slate-900/95 border-b border-slate-800 text-[11px]">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-extrabold text-emerald-300 truncate">🛰️ 真實比例俯瞰走位圖</span>
+                <span id="rsOverheadFocusBadge" class="text-[10px] font-mono text-cyan-300"></span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span id="rsSpPaceStatus" class="hidden sm:inline text-[10px] font-mono text-amber-300">步速・走位：速勢能量</span>
+                <button id="rsOverheadZoomBtn" onclick="rsToggleOverheadZoom()" class="px-2 py-0.5 rounded bg-emerald-600/30 hover:bg-emerald-500/40 text-emerald-100 border border-emerald-400/50 font-mono text-[10px] font-bold">🔍 全景放大</button>
+              </div>
+            </div>
+            <canvas id="rsOverheadCanvas" width="980" height="520" class="w-full h-[270px] sm:h-[330px] lg:h-[365px] block"></canvas>
+          </div>
+
+          <div id="rsPatrolWrap" class="lg:col-span-5 bg-slate-950 border border-rose-500/30 rounded-2xl overflow-hidden shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 px-3 py-1.5 bg-slate-900/95 border-b border-slate-800 text-[11px]">
+              <span class="font-extrabold text-cyan-200 truncate">📺 模擬電視側鏡（含過彎視角）</span>
+              <span class="text-[10px] font-mono text-slate-400">上A外疊・下B內欄｜7行2疊至400m</span>
+            </div>
+            <canvas id="rsPatrolCanvas" width="760" height="440" class="w-full h-[250px] sm:h-[330px] lg:h-[365px] block"></canvas>
+          </div>
+        </div>
+
+        <!-- Live Commentary / Event Ticker -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-1.5 py-0.5 rounded bg-rose-600/80 text-white font-bold text-[10px] shrink-0">直播戰況</span>
+            <span id="rsLiveCommentary" class="text-slate-200 truncate">準備出閘，點擊「▶ 開始模擬」啟動本場數據模擬賽事。</span>
+          </div>
+          <span id="rsWide3CountBadge" class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 font-mono text-[11px] shrink-0">3疊：0 匹 ｜ 400m受困：0 匹</span>
+        </div>
+
+        <!-- Live Running Order Pills -->
+        <div id="rsOrderStrip" class="flex flex-wrap gap-1.5"></div>
+      </section>
+
+      <!-- Post-Race / Live Evaluation Report Table -->
+      <section class="bg-slate-900/90 border border-slate-700/60 rounded-2xl p-3 sm:p-4 shadow-xl space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-100">📋 模擬發揮報告（彎位3疊耗體・最後400m受困）</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">比較每匹馬的「理論基準時間」與「實戰模擬時間」，完整記錄走 3疊／外疊嘅次數、時長與蝕位米數。</p>
+          </div>
+          <div id="rsSummaryChips" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+        </div>
+        <div id="rsReportWrap" class="overflow-x-auto"></div>
+      </section>
+    </div>
   </main>
 
   <!-- Fixed Bottom Mobile Thumb Navigation Bar (Visible on mobile screens <640px) -->
@@ -1237,7 +1366,10 @@
     <button id="mobNavActiveHorses" onclick="switchMainPage('active_horses'); window.scrollTo({top:0,behavior:'smooth'});" class="py-1 rounded-lg text-[10px] font-bold flex items-center justify-center border transition">
       <span>🐴 現存馬</span>
     </button>
-    <button onclick="copyWhatsappShareText()" class="py-1 rounded-lg text-[10px] font-bold flex items-center justify-center bg-emerald-600/25 text-emerald-300 border border-emerald-500/40">
+    <button id="mobNavRaceSim" onclick="switchMainPage('race_sim'); window.scrollTo({top:0,behavior:'smooth'});" class="py-1 rounded-lg text-[10px] font-bold flex items-center justify-center border transition">
+      <span>🏇 模擬</span>
+    </button>
+    <button onclick="copyWhatsappShareText()" class="col-span-4 py-1 rounded-lg text-[10px] font-bold flex items-center justify-center bg-emerald-600/25 text-emerald-300 border border-emerald-500/40">
       <span>📲 傳給朋友</span>
     </button>
   </nav>
@@ -6865,7 +6997,7 @@ jobs:
     }
 
     function switchMainPage(pageKey, updateHash = true) {
-      const validPages = ["racecard", "four_conditions", "track_stats", "speedpro", "ai_predict", "ai_backtest", "active_horses"];
+      const validPages = ["racecard", "four_conditions", "track_stats", "speedpro", "ai_predict", "ai_backtest", "active_horses", "race_sim"];
       const target = validPages.includes(pageKey) ? pageKey : "racecard";
       appState.activePage = target;
 
@@ -6876,6 +7008,7 @@ jobs:
       const pageAiPredict = document.getElementById("pageAiPredict");
       const pageAiBacktest = document.getElementById("pageAiBacktest");
       const pageActiveHorses = document.getElementById("pageActiveHorses");
+      const pageRaceSim = document.getElementById("pageRaceSim");
 
       if (pageRacecard) pageRacecard.classList.toggle("hidden", target !== "racecard");
       if (pageFourConditions) pageFourConditions.classList.toggle("hidden", target !== "four_conditions");
@@ -6884,6 +7017,7 @@ jobs:
       if (pageAiPredict) pageAiPredict.classList.toggle("hidden", target !== "ai_predict");
       if (pageAiBacktest) pageAiBacktest.classList.toggle("hidden", target !== "ai_backtest");
       if (pageActiveHorses) pageActiveHorses.classList.toggle("hidden", target !== "active_horses");
+      if (pageRaceSim) pageRaceSim.classList.toggle("hidden", target !== "race_sim");
 
       const navConfigs = [
         {
@@ -6962,6 +7096,17 @@ jobs:
           inactiveWrap: "border-slate-800 bg-slate-950/70 hover:border-slate-700",
           activeBadge: "bg-sky-500 text-white",
           inactiveBadge: "bg-slate-800 text-slate-400"
+        },
+        {
+          key: "race_sim",
+          wrapId: "navWrapRaceSim",
+          btnId: "navBtnRaceSim",
+          badgeId: "navBadgeRaceSim",
+          pageLabel: "第8頁",
+          activeWrap: "border-cyan-500 bg-cyan-950/40 shadow-lg shadow-cyan-950/50",
+          inactiveWrap: "border-slate-800 bg-slate-950/70 hover:border-slate-700",
+          activeBadge: "bg-cyan-500 text-slate-950",
+          inactiveBadge: "bg-slate-800 text-slate-400"
         }
       ];
 
@@ -6985,7 +7130,8 @@ jobs:
         { key: "speedpro", id: "mobNavSpeedPro", activeCls: "bg-amber-500 text-slate-950 border-amber-300 shadow", inactiveCls: "bg-slate-900 text-slate-300 border-slate-800" },
         { key: "ai_predict", id: "mobNavAiPredict", activeCls: "bg-purple-600 text-white border-purple-400 shadow", inactiveCls: "bg-slate-900 text-slate-300 border-slate-800" },
         { key: "ai_backtest", id: "mobNavAiBacktest", activeCls: "bg-rose-600 text-white border-rose-400 shadow", inactiveCls: "bg-slate-900 text-slate-300 border-slate-800" },
-        { key: "active_horses", id: "mobNavActiveHorses", activeCls: "bg-sky-600 text-white border-sky-400 shadow", inactiveCls: "bg-slate-900 text-slate-300 border-slate-800" }
+        { key: "active_horses", id: "mobNavActiveHorses", activeCls: "bg-sky-600 text-white border-sky-400 shadow", inactiveCls: "bg-slate-900 text-slate-300 border-slate-800" },
+        { key: "race_sim", id: "mobNavRaceSim", activeCls: "bg-cyan-500 text-slate-950 border-cyan-300 shadow", inactiveCls: "bg-slate-900 text-slate-300 border-slate-800" }
       ];
       mobMap.forEach(m => {
         const el = document.getElementById(m.id);
@@ -7012,9 +7158,12 @@ jobs:
       if (target === "active_horses") {
         renderActiveHorsesPage();
       }
+      if (target === "race_sim") {
+        renderRaceSimPage();
+      }
 
       if (updateHash) {
-        const hashMap = { racecard: "#/racecard", four_conditions: "#/four-conditions", track_stats: "#/track-stats", speedpro: "#/speedpro", ai_predict: "#/ai-predict", ai_backtest: "#/ai-backtest", active_horses: "#/active-horses" };
+        const hashMap = { racecard: "#/racecard", four_conditions: "#/four-conditions", track_stats: "#/track-stats", speedpro: "#/speedpro", ai_predict: "#/ai-predict", ai_backtest: "#/ai-backtest", active_horses: "#/active-horses", race_sim: "#/race-sim" };
         try {
           history.replaceState(null, "", hashMap[target] || "#/racecard");
         } catch (e) {}
@@ -7120,7 +7269,7 @@ jobs:
     }
 
     function openStandalonePageWindow(pageKey) {
-      const validPages = ["racecard", "four_conditions", "track_stats", "speedpro", "ai_predict", "ai_backtest", "active_horses"];
+      const validPages = ["racecard", "four_conditions", "track_stats", "speedpro", "ai_predict", "ai_backtest", "active_horses", "race_sim"];
       const target = validPages.includes(pageKey) ? pageKey : "racecard";
       const pageTitles = {
         racecard: "📋 排位表專頁 — 香港賽馬 14日拍跳分析系統",
@@ -7129,7 +7278,8 @@ jobs:
         speedpro: "⚡ 速勢能量與走位圖專頁 — 香港賽馬分析系統",
         ai_predict: "🤖 AI 綜合預測專頁 — 香港賽馬分析系統",
         ai_backtest: "📈 AI 賽果命中率專頁 — 香港賽馬分析系統",
-        active_horses: "🐴 現存馬匹資料庫專頁 — 香港賽馬分析系統"
+        active_horses: "🐴 現存馬匹資料庫專頁 — 香港賽馬分析系統",
+        race_sim: "🏇 數據驅動賽事模擬專頁 — 香港賽馬分析系統"
       };
 
       // Always switch in-app first so user immediately sees the page even if iframe blocks popups
@@ -11113,6 +11263,9 @@ jobs:
       renderFilterButtons();
       renderRaceCard();
       renderSubPageExtras();
+      if (appState.activePage === "race_sim" && typeof renderRaceSimPage === "function") {
+        renderRaceSimPage(false);
+      }
       switchMainPage(appState.activePage || "racecard", false);
     }
 
@@ -11124,7 +11277,7 @@ jobs:
       else if (h === "#/ai-predict") switchMainPage("ai_predict", false);
       else if (h === "#/ai-backtest") switchMainPage("ai_backtest", false);
       else if (h === "#/active-horses") switchMainPage("active_horses", false);
-      else if (h === "#/race-sim") switchMainPage("racecard", false);
+      else if (h === "#/race-sim") switchMainPage("race_sim", false);
       else if (h === "#/racecard") switchMainPage("racecard", false);
     });
 
@@ -11883,6 +12036,2406 @@ jobs:
       if (!activeHorsesState.hasAttemptedSync) {
         syncActiveHorsesFromCloud(false);
       }
+    }
+
+
+    // =========================================================================
+    // PAGE 8: DATA-DRIVEN HKJC HORSE RACE SIMULATOR (BEAUTIFIED SIDE + OVERHEAD)
+    // =========================================================================
+    const _rs = {
+      raceKey: "",
+      distance: 1200,
+      venue: "ST",
+      surface: "草地",
+      expectedPace: "中等",
+      horses: [],
+      running: false,
+      finished: false,
+      elapsed: 0,
+      speedMult: 1,
+      camMode: "both",
+      viewMode: "both", // "both" | "overhead" | "patrol"
+      overheadZoom: "full", // "full" | "pack"
+      rail: "A",
+      railOverride: "AUTO",
+      camCurveSmooth: 0,
+      camHeading: 0,
+      camBgPan: 0,
+      dtAccum: 0,
+      focusNo: null,
+      rafId: null,
+      lastTs: 0,
+      particles: [],
+      commentary: "準備出閘，點擊「▶ 開始模擬」啟動本場數據模擬賽事。",
+      clouds: [
+        { x: 0.08, y: 0.14, s: 1.0, v: 0.004 },
+        { x: 0.34, y: 0.10, s: 1.25, v: 0.0028 },
+        { x: 0.62, y: 0.17, s: 0.85, v: 0.005 },
+        { x: 0.85, y: 0.11, s: 1.1, v: 0.0033 }
+      ]
+    };
+
+    const RS_SILKS = [
+      ["#ef4444", "#fde047"], ["#2563eb", "#f8fafc"], ["#10b981", "#facc15"],
+      ["#f97316", "#1e293b"], ["#a855f7", "#fde68a"], ["#ec4899", "#f8fafc"],
+      ["#06b6d4", "#0f172a"], ["#eab308", "#991b1b"], ["#14b8a6", "#ffffff"],
+      ["#6366f1", "#fbbf24"], ["#f43f5e", "#e2e8f0"], ["#84cc16", "#14532d"],
+      ["#fb923c", "#ffffff"], ["#38bdf8", "#0c4a6e"]
+    ];
+    const RS_COATS = ["#5c3317", "#6f3c1b", "#4a2511", "#7c4a21", "#3b2214", "#8a5a36", "#2f1b10", "#653818"];
+
+    function rsParseDist(race) {
+      const m = String((race && race.distance) || "").match(/\d{3,4}/);
+      return m ? Number(m[0]) : 1200;
+    }
+
+    function rsParseStyle(raw) {
+      const s = String(raw || "");
+      if (/放頭|領放|front|lead/i.test(s)) return { code: "front", label: "放頭", targetLane: 0.35, kick: 0.96, early: 1.07 };
+      if (/前領|前置|跟前|貼欄|on-pace|handy/i.test(s)) return { code: "handy", label: "前領", targetLane: 0.85, kick: 1.00, early: 1.03 };
+      if (/留後|後上|大後|closer|back/i.test(s)) return { code: "closer", label: "留後", targetLane: 1.95, kick: 1.08, early: 0.93 };
+      return { code: "mid", label: "居中", targetLane: 1.35, kick: 1.03, early: 0.99 };
+    }
+
+    function rsToggleOverheadZoom() {
+      _rs.overheadZoom = (_rs.overheadZoom === "full") ? "pack" : "full";
+      const btn = document.getElementById("rsOverheadZoomBtn");
+      if (btn) {
+        btn.textContent = _rs.overheadZoom === "pack" ? "🔎 跟隨馬群" : "🔍 全景放大";
+        btn.className = _rs.overheadZoom === "pack"
+          ? "px-2 py-0.5 rounded bg-cyan-600/80 hover:bg-cyan-500 text-white border border-cyan-300/60 font-mono text-[10px] font-bold shrink-0"
+          : "px-2 py-0.5 rounded bg-emerald-600/30 hover:bg-emerald-500/40 text-emerald-200 border border-emerald-400/40 font-mono text-[10px] font-bold shrink-0";
+      }
+      rsRenderCanvases();
+    }
+
+    function rsSetViewMode(mode) {
+      _rs.viewMode = mode;
+      document.querySelectorAll(".rs-view-btn").forEach(btn => {
+        const active = btn.getAttribute("data-rs-view") === mode;
+        btn.className = `rs-view-btn px-1.5 py-0.5 rounded ${active ? "bg-cyan-600 text-white font-bold" : "text-slate-300 hover:bg-slate-800"}`;
+      });
+      const ovW = document.getElementById("rsOverheadWrap");
+      const ptW = document.getElementById("rsPatrolWrap");
+      const ovC = document.getElementById("rsOverheadCanvas");
+      const ptC = document.getElementById("rsPatrolCanvas");
+      if (!ovW || !ptW) return;
+      if (mode === "both") {
+        ovW.className = "lg:col-span-7 bg-slate-950 border border-emerald-500/30 rounded-2xl overflow-hidden shadow-xl";
+        ptW.className = "lg:col-span-5 bg-slate-950 border border-rose-500/30 rounded-2xl overflow-hidden shadow-xl";
+        if (ovC) ovC.className = "w-full h-[270px] sm:h-[330px] lg:h-[365px] block";
+        if (ptC) ptC.className = "w-full h-[250px] sm:h-[330px] lg:h-[365px] block";
+      } else if (mode === "overhead") {
+        ovW.className = "lg:col-span-12 bg-slate-950 border border-emerald-500/30 rounded-2xl overflow-hidden shadow-xl";
+        ptW.className = "hidden";
+        if (ovC) ovC.className = "w-full h-[340px] sm:h-[480px] lg:h-[520px] block";
+      } else {
+        ovW.className = "hidden";
+        ptW.className = "lg:col-span-12 bg-slate-950 border border-rose-500/30 rounded-2xl overflow-hidden shadow-xl";
+        if (ptC) ptC.className = "w-full h-[300px] sm:h-[440px] lg:h-[480px] block";
+      }
+      rsRenderCanvases();
+    }
+
+    function rsBuildSimulation(autoStart = false) {
+      if (_rs.rafId) { cancelAnimationFrame(_rs.rafId); _rs.rafId = null; }
+      const day = (typeof getCurrentDay === "function") ? getCurrentDay() : null;
+      const race = (typeof getCurrentRace === "function") ? getCurrentRace() : null;
+      if (!day || !race) {
+        _rs.horses = [];
+        rsRenderAll();
+        return;
+      }
+
+      const dist = rsParseDist(race);
+      const venue = /HV|跑馬地|Happy Valley/i.test(String(day.venue || day.course || "")) ? "HV" : "ST";
+      const surface = String(race.surface || day.surface || "草地");
+      _rs.raceKey = `${day.id || day.date}_R${race.raceNo}`;
+      _rs.distance = dist;
+      _rs.venue = venue;
+      _rs.surface = surface;
+      const railRaw = String(race.rail || race.course || day.rail || day.course || surface || "");
+      const rm = railRaw.match(/\b(A\+3|A\+2|B\+3|B\+2|C\+3|A|B|C)\b/i);
+      const detectedRail = rm ? rm[1].toUpperCase() : "A";
+      _rs.rail = (_rs.railOverride && _rs.railOverride !== "AUTO") ? _rs.railOverride : detectedRail;
+      const wInfo = rsGetTrackWidthInfo(venue, surface, _rs.rail);
+      const wb = document.getElementById("rsWidthBadge");
+      if (wb) {
+        wb.textContent = `${wInfo.label} · 闊${wInfo.widthM}m · 直路${wInfo.straightM}m · 塞車${wInfo.narrowFactor.toFixed(2)}×`;
+      }
+      _rs.elapsed = 0;
+      _rs.running = false;
+      _rs.finished = false;
+      _rs.particles = [];
+      _rs.focusNo = null;
+      _rs.camCurveSmooth = 0;
+      _rs.camHeading = 0;
+      _rs.camBgPan = 0;
+      _rs.dtAccum = 0;
+
+      let timeByNo = {};
+      try { timeByNo = computeHorseRaceTimeMetrics(race) || {}; } catch (e) {}
+      let aiPack = { predictions: [], expectedPace: "中等" };
+      try {
+        const td = (typeof appState !== "undefined" && appState.trackStatsDataset) ? appState.trackStatsDataset : null;
+        aiPack = computeAiPredictionsForRace(day, race, td) || aiPack;
+      } catch (e) {}
+      // 步速與預測走位：直接讀取速勢能量 (SpeedPRO)
+      let spData = null;
+      try {
+        if (typeof getActiveSpeedProDataForRace === "function") {
+          spData = getActiveSpeedProDataForRace(day, race);
+        }
+      } catch (e) {}
+      _rs.speedProSource = (spData && spData.source === "hkjc_live") ? "hkjc_live" : "local";
+      _rs.expectedPace = (spData && spData.expectedPace) ? spData.expectedPace : (aiPack.expectedPace || "中等");
+      const spRunnerMap = {};
+      if (spData && Array.isArray(spData.runners)) {
+        spData.runners.forEach(r => {
+          if (r && r.no != null) spRunnerMap[Number(r.no)] = r;
+        });
+      }
+
+      const aiMap = {};
+      const aiScoreList = [];
+      (aiPack.predictions || []).forEach(p => {
+        const keyNo = Number((p.horse && p.horse.no) ?? p.no);
+        if (keyNo > 0) {
+          aiMap[keyNo] = p;
+          if (typeof p.totalScore === "number" && isFinite(p.totalScore)) aiScoreList.push(p.totalScore);
+        }
+      });
+      const aiMean = aiScoreList.length ? (aiScoreList.reduce((a, b) => a + b, 0) / aiScoreList.length) : 60;
+      const aiStd = aiScoreList.length > 1
+        ? Math.max(2.5, Math.sqrt(aiScoreList.reduce((a, b) => a + (b - aiMean) ** 2, 0) / aiScoreList.length))
+        : 6.0;
+
+      const activeHorses = (race.horses || []).filter(h => h.officialFinishLabel !== "WV" && h.officialFinishLabel !== "WX");
+      const baseStdSec = (dist / 1200) * (venue === "HV" ? 70.4 : 69.6);
+      const validPredTimes = activeHorses
+        .map(h => Number((timeByNo[h.no] || {}).predFinishSec || 0))
+        .filter(t => t > dist / 22 && t < dist / 11);
+      const raceAnchorSec = validPredTimes.length
+        ? (validPredTimes.reduce((a, b) => a + b, 0) / validPredTimes.length)
+        : baseStdSec;
+
+      // Build simulation runners driven directly by user's live AI predictions & active preset weights
+      const runners = activeHorses.map((h, idx) => {
+        const no = Number(h.no) || (idx + 1);
+        const draw = Number(h.draw) || (idx + 1);
+        const ai = aiMap[no] || {};
+        const tm = ai.tm || timeByNo[no] || timeByNo[h.no] || {};
+        const aiScore = Number(ai.totalScore ?? ai.v2CoreScore ?? aiMean);
+        const aiZ = Math.max(-2.4, Math.min(2.4, (aiScore - aiMean) / aiStd)); // normalized ability from AI model
+        const winProbPct = Number(ai.winProbPct ?? (100 / Math.max(4, activeHorses.length)));
+        const spRec = spRunnerMap[no] || null;
+        const spZoneRaw = (spRec && spRec.zone) ? spRec.zone : (ai.zone || ai.baseZone || h.runningStyle || "");
+        const styleInfo = rsParseStyle(spZoneRaw);
+        const silk = RS_SILKS[(no - 1) % RS_SILKS.length];
+        const coat = RS_COATS[(no * 3) % RS_COATS.length];
+
+        // Jockey & trainer clean strings (h.jockey is an object in racecard data)
+        const jName = (h.jockey && typeof h.jockey === "object") ? (h.jockey.name || "—") : (h.jockey || "—");
+        const tName = (h.trainer && typeof h.trainer === "object") ? (h.trainer.name || "—") : (h.trainer || "—");
+
+        // Ideal unobstructed finish time governed by AI totalScore (with subtle real-time blend & tiny race-day noise)
+        const rawPred = Number(tm.predFinishSec || tm.adjFinishSec || tm.avgFinishSec || 0);
+        const timeDelta = (rawPred > dist / 22 && rawPred < dist / 11)
+          ? Math.max(-0.45, Math.min(0.45, rawPred - raceAnchorSec)) * 0.30
+          : 0;
+        const aiDeltaSec = -aiZ * (0.48 * (dist / 1200)); // higher AI score => genuinely faster ability
+        const microVar = (Math.random() - 0.5) * 0.16;     // subtle rerun variation without overriding AI ability
+        const idealTimeSec = Math.max(dist / 20.5, raceAnchorSec + aiDeltaSec + timeDelta + microVar);
+        const baseSpeed = dist / idealTimeSec;
+
+        // Early speed & final-400m sprint kick powered by AI sub-scores
+        const spBias = (Number(ai.spScore || 60) - 60) / 400; // early/draw pace advantage
+        const splitKickBias = Math.max(-0.02, Math.min(0.05, Number(ai.lastSplitBonus || 0) * 0.008));
+
+        const laneStart = Math.max(0.25, Math.min(5.2, 0.25 + (draw - 1) * 0.36));
+        return {
+          no,
+          name: h.name || `馬號${no}`,
+          jockey: jName,
+          trainer: tName,
+          draw,
+          wt: h.wt || h.weight || "—",
+          officialPos: h.officialFinishLabel || h.officialPos || "",
+          aiScore: Math.round(aiScore * 10) / 10,
+          winProbPct: Math.round(winProbPct * 10) / 10,
+          timeSourceLabel: (tm.isStdFallback || tm.isClassStdFallback) ? "班標" : "近2場",
+          styleCode: styleInfo.code,
+          styleLabel: styleInfo.label,
+          targetLaneBase: styleInfo.targetLane,
+          earlyFactor: styleInfo.early + spBias,
+          kickFactor: styleInfo.kick + splitKickBias,
+          idealTimeSec,
+          baseSpeed,
+          distM: 0,
+          speed: baseSpeed * 0.55,
+          lane: laneStart,
+          silkPrimary: silk[0],
+          silkSecondary: silk[1],
+          coat,
+          phase: Math.random() * Math.PI * 2,
+          boxedTimer: 0,
+          boxedCount: 0,
+          currentlyBoxed: false,
+          boxedPeakMs: 0,
+          wide3Timer: 0,
+          wide3Count: 0,
+          currentlyWide3: false,
+          wide3MaxLane: 1,
+          bend3WideSec: 0,
+          wideMeters: 0,
+          extraMeters: 0,
+          actualDistCovered: 0,
+          stamina: 1.0,
+          tAt400m: null,
+          last400Sec: null,
+          hasCover: false,
+          finished: false,
+          finishTime: null,
+          maxBoxedAt: null,
+          statusText: "出閘"
+        };
+      });
+
+      // 依速勢能量走位分組（放頭→前領→居中→留後）與檔位分配預測早中段理想跑線與前後距離
+      const zoneRankMap = { front: 0, handy: 1, mid: 2, closer: 3 };
+      const sortedForSp = [...runners].sort((a, b) => {
+        const za = zoneRankMap[a.styleCode] ?? 2;
+        const zb = zoneRankMap[b.styleCode] ?? 2;
+        if (za !== zb) return za - zb;
+        return a.draw - b.draw;
+      });
+      // 標準港式「7行2疊」陣形（依速勢能量走位分組排序）：
+      // 每行 2 匹（偶數 index = 內欄 B位 1疊；奇數 index = 二疊），共 7 行前後拉開約 42–48m
+      sortedForSp.forEach((r, sIdx) => {
+        const rowIdx = Math.floor(sIdx / 2); // 0..6 (第 1–7 行)
+        const colIdx = sIdx % 2;             // 0 = 內欄 1疊 (B位), 1 = 二疊
+        r.spRowIdx = rowIdx;
+        r.spColIdx = colIdx;
+        r.targetLaneBase = (colIdx === 0) ? 0.35 : 1.28; // 嚴格 1疊 / 2疊
+        r.spPackGapM = rowIdx * 7.2 + (colIdx === 1 ? 0.9 : 0); // 每行拉開 ~7.2m，7行全長 ~44m
+        r.spRankOrder = sIdx + 1;
+      });
+
+      _rs.horses = runners;
+      const spLbl = _rs.speedProSource === "hkjc_live" ? "馬會實時速勢能量" : "本地推算速勢能量";
+      const spBadge = document.getElementById("rsSpeedProBadge");
+      if (spBadge) {
+        spBadge.textContent = _rs.speedProSource === "hkjc_live" ? "⚡ 實時速勢能量" : "⚡ 本地速勢能量";
+      }
+      const spPaceEl = document.getElementById("rsSpPaceStatus");
+      if (spPaceEl) spPaceEl.textContent = `步速：${_rs.expectedPace}（${spLbl}）`;
+      _rs.commentary = `${venue === "HV" ? "跑馬地" : "沙田"} 第${race.raceNo}場 ${dist}米（${surface}｜${spLbl}步速：${_rs.expectedPace}）共 ${runners.length} 匹馬已入閘。`;
+
+      const metaBadge = document.getElementById("rsRaceMetaBadge");
+      if (metaBadge) {
+        metaBadge.textContent = `${day.date || ""} ${venue === "HV" ? "跑馬地" : "沙田"} R${race.raceNo} · ${dist}m ${surface} · ${runners.length}匹`;
+      }
+      const clearBtn = document.getElementById("rsClearFocusBtn");
+      if (clearBtn) clearBtn.classList.add("hidden");
+
+      rsRenderAll();
+      if (autoStart) rsStartOrResume();
+    }
+
+    function renderRaceSimPage(forceRebuild = false) {
+      const day = (typeof getCurrentDay === "function") ? getCurrentDay() : null;
+      const race = (typeof getCurrentRace === "function") ? getCurrentRace() : null;
+      const key = (day && race) ? `${day.id || day.date}_R${race.raceNo}` : "";
+      if (forceRebuild || !_rs.horses.length || _rs.raceKey !== key) {
+        rsBuildSimulation(false);
+      } else {
+        rsRenderAll();
+      }
+    }
+
+    function rsStartOrResume() {
+      if (!_rs.horses.length) rsBuildSimulation(false);
+      if (_rs.finished) rsBuildSimulation(false);
+      if (_rs.running) return;
+      _rs.running = true;
+      _rs.lastTs = performance.now();
+      _rs.rafId = requestAnimationFrame(rsLoop);
+    }
+
+    function rsPause() {
+      _rs.running = false;
+      if (_rs.rafId) { cancelAnimationFrame(_rs.rafId); _rs.rafId = null; }
+    }
+
+    function rsReset(autoStart = false) {
+      rsBuildSimulation(autoStart);
+    }
+
+    function rsSetSpeed(mult) {
+      _rs.speedMult = mult;
+      document.querySelectorAll(".rs-speed-btn").forEach(btn => {
+        const active = Number(btn.getAttribute("data-rs-speed")) === mult;
+        btn.className = `rs-speed-btn px-1.5 py-0.5 rounded ${active ? "bg-cyan-600 text-white font-bold" : "text-slate-300 hover:bg-slate-800"}`;
+      });
+    }
+
+    function rsSetCamMode(mode) {
+      _rs.camMode = mode;
+      document.querySelectorAll(".rs-cam-btn").forEach(btn => {
+        const active = btn.getAttribute("data-rs-cam") === mode;
+        btn.className = `rs-cam-btn px-1.5 py-0.5 rounded ${active ? "bg-cyan-600 text-white font-bold" : "text-slate-300 hover:bg-slate-800"}`;
+      });
+      const sideW = document.getElementById("rsSideWrap");
+      const overW = document.getElementById("rsOverheadWrap");
+      if (!sideW || !overW) return;
+      if (mode === "both") {
+        sideW.className = "lg:col-span-7 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden shadow-inner";
+        overW.className = "lg:col-span-5 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden shadow-inner";
+      } else if (mode === "side") {
+        sideW.className = "lg:col-span-12 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden shadow-inner";
+        overW.className = "hidden";
+      } else {
+        sideW.className = "hidden";
+        overW.className = "lg:col-span-12 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden shadow-inner";
+      }
+      rsRenderCanvases();
+    }
+
+    function rsFocusHorse(no) {
+      _rs.focusNo = (_rs.focusNo === no) ? null : no;
+      const clearBtn = document.getElementById("rsClearFocusBtn");
+      if (clearBtn) clearBtn.classList.toggle("hidden", _rs.focusNo == null);
+      const st = document.getElementById("rsOverheadFocusBadge");
+      if (st) {
+        if (_rs.focusNo != null) {
+          const h = _rs.horses.find(x => x.no === _rs.focusNo);
+          st.textContent = h ? `｜🔒 鎖定 #${h.no} ${h.name}` : "";
+        } else {
+          st.textContent = "";
+        }
+      }
+      rsRenderCanvases();
+    }
+
+    // Official HKJC track widths & home straight lengths (Sha Tin + Happy Valley)
+    // Source: Official HKJC diagrams supplied by user (image_f2885c.jpg & image_f0327d.png)
+    function rsGetTrackWidthInfo(venue, surface, rail) {
+      const isAwt = /泥|AWT|All Weather/i.test(String(surface || ""));
+      if (venue === "ST" && isAwt) {
+        const widthM = 22.8;
+        return { label: "AWT全天候", rail: "AWT", widthM, straightM: 365, narrowFactor: Math.max(1.0, 30.5 / widthM) };
+      }
+      const key = String(rail || "A").toUpperCase();
+      if (venue === "HV") {
+        const hvTable = {
+          "A":   { widthM: 30.5, straightM: 312 },
+          "A+2": { widthM: 28.5, straightM: 310 },
+          "A+3": { widthM: 27.5, straightM: 310 },
+          "B":   { widthM: 26.5, straightM: 338 },
+          "B+2": { widthM: 24.5, straightM: 338 },
+          "B+3": { widthM: 23.5, straightM: 338 },
+          "C":   { widthM: 22.5, straightM: 334 },
+          "C+3": { widthM: 19.5, straightM: 335 }
+        };
+        const row = hvTable[key] || hvTable["A"];
+        return { label: `谷草 ${key}賽道`, rail: key, widthM: row.widthM, straightM: row.straightM, narrowFactor: Math.max(1.0, 30.5 / row.widthM) };
+      }
+      const stTable = {
+        "A":   { widthM: 30.5, straightM: 430 },
+        "A+2": { widthM: 28.5, straightM: 430 },
+        "A+3": { widthM: 27.5, straightM: 430 },
+        "B":   { widthM: 26.0, straightM: 430 },
+        "B+2": { widthM: 24.0, straightM: 430 },
+        "B+3": { widthM: 23.0, straightM: 430 },
+        "C":   { widthM: 21.3, straightM: 430 },
+        "C+3": { widthM: 18.3, straightM: 430 }
+      };
+      const row = stTable[key] || stTable["A"];
+      return { label: `沙田 ${key}賽道`, rail: key, widthM: row.widthM, straightM: row.straightM, narrowFactor: Math.max(1.0, 30.5 / row.widthM) };
+    }
+
+    function rsSetRailOverride(val) {
+      _rs.railOverride = val || "AUTO";
+      rsBuildSimulation(false);
+    }
+
+    // Official Happy Valley Turf layout matching image_f0327d.png (clockwise ↻)
+    // Tilted irregular pear-shaped track:
+    //   Top back straight (→): 1000M, 2400M (near top-left), 2200M (mid)
+    //   Right bend -> tilted home straight (↙): 1800M, 1650M -> Winning post W (left-center)
+    //   Left bend (↗): 1200M gate on lower-left curve heading up-right into back straight
+    function rsGetHvTurfLayout() {
+      const topY = -88;
+      const topL = -112, topR = 82;
+      const homeR = { x: 158, y: 24 };
+      const homeL = { x: -46, y: 88 };
+      const leftCorner = { x: -162, y: 22 };
+      // Parametric clockwise segments (matching visual shape of image_f0327d.png)
+      const backPts = [];
+      for (let i = 0; i <= 24; i++) {
+        const t = i / 24;
+        backPts.push({ x: topL + (topR - topL) * t, y: topY });
+      }
+      const rightPts = [];
+      for (let i = 1; i <= 28; i++) {
+        const t = i / 28;
+        const p0 = { x: topR, y: topY };
+        const c1 = { x: 176, y: topY };
+        const c2 = { x: 204, y: -12 };
+        const p1 = homeR;
+        const u = 1 - t;
+        rightPts.push({
+          x: u*u*u*p0.x + 3*u*u*t*c1.x + 3*u*t*t*c2.x + t*t*t*p1.x,
+          y: u*u*u*p0.y + 3*u*u*t*c1.y + 3*u*t*t*c2.y + t*t*t*p1.y
+        });
+      }
+      const homePts = [];
+      for (let i = 1; i <= 28; i++) {
+        const t = i / 28;
+        homePts.push({ x: homeR.x + (homeL.x - homeR.x) * t, y: homeR.y + (homeL.y - homeR.y) * t });
+      }
+      const leftBendPts = [];
+      for (let i = 1; i <= 26; i++) {
+        const t = i / 26;
+        const p0 = homeL;
+        const c1 = { x: -118, y: 112 };
+        const c2 = { x: -166, y: 68 };
+        const p1 = leftCorner;
+        const u = 1 - t;
+        leftBendPts.push({
+          x: u*u*u*p0.x + 3*u*u*t*c1.x + 3*u*t*t*c2.x + t*t*t*p1.x,
+          y: u*u*u*p0.y + 3*u*u*t*c1.y + 3*u*t*t*c2.y + t*t*t*p1.y
+        });
+      }
+      const westStraightPts = [];
+      for (let i = 1; i <= 18; i++) {
+        const t = i / 18;
+        westStraightPts.push({ x: leftCorner.x + (topL - leftCorner.x) * t, y: leftCorner.y + (topY - leftCorner.y) * t });
+      }
+      const loop = [...backPts, ...rightPts, ...homePts, ...leftBendPts, ...westStraightPts];
+      // Exact start index positions matching image_f0327d.png
+      const winIdx = backPts.length + rightPts.length + Math.round(homePts.length * 0.72); // W on left-center of home straight
+      const starts = {
+        1000: { idx: 0, label: "1000M", dir: "→" },
+        2400: { idx: 4, label: "2400M", dir: "→" },
+        2200: { idx: 13, label: "2200M", dir: "→" },
+        1800: { idx: backPts.length + rightPts.length + Math.round(homePts.length * 0.14), label: "1800M", dir: "↙" },
+        1650: { idx: backPts.length + rightPts.length + Math.round(homePts.length * 0.34), label: "1650M", dir: "↙" },
+        1200: { idx: backPts.length + rightPts.length + homePts.length + Math.round(leftBendPts.length * 0.76), label: "1200M", dir: "↗" }
+      };
+      return { loop, winIdx, starts };
+    }
+
+    function rsBuildOfficialHvPath(dist) {
+      const L = rsGetHvTurfLayout();
+      const loop = L.loop;
+      const N = loop.length;
+      const stInfo = L.starts[dist] || L.starts[1200];
+      const pts = [];
+      // Trace clockwise from start gate to winning post W (with extra full lap for 1650/1800/2200/2400)
+      const laps = (dist >= 1650) ? 1 : 0;
+      let idx = stInfo.idx;
+      let steps = 0;
+      let crossedWin = 0;
+      pts.push({ x: loop[idx].x, y: loop[idx].y });
+      while (steps < N * 3) {
+        idx = (idx + 1) % N;
+        steps++;
+        pts.push({ x: loop[idx].x, y: loop[idx].y });
+        if (idx === L.winIdx) {
+          crossedWin++;
+          if (crossedWin > laps) break;
+        }
+      }
+      return rsFinalizePath(pts);
+    }
+
+    // Instantaneous track curvature kappa (rad/m) at remaining distance remM
+    // Locked 1:1 to the EXACT same geometry drawn in the overhead diagram (ST official chutes / HV polyline).
+    function rsGetTrackCurvature(spec, poly, remM, officialPath, raceDist) {
+      if (spec.isStraight1000) return { kappa: 0, signedTurn: 0, heading: 0 };
+      if (officialPath && raceDist > 0) {
+        const prog = Math.max(0, Math.min(1, 1 - remM / raceDist));
+        const dProg = Math.min(0.025, Math.max(0.008, 18 / raceDist));
+        const p0 = Math.max(0, Math.min(1 - dProg, prog - dProg * 0.35));
+        const p1 = Math.min(1, p0 + dProg);
+        const s0 = rsSampleOfficialPath(officialPath, p0);
+        const s1 = rsSampleOfficialPath(officialPath, p1);
+        const a0 = Math.atan2(s0.ty, s0.tx);
+        const a1 = Math.atan2(s1.ty, s1.tx);
+        let dAng = a1 - a0;
+        while (dAng > Math.PI) dAng -= Math.PI * 2;
+        while (dAng < -Math.PI) dAng += Math.PI * 2;
+        const metersPerStep = Math.max(1, (p1 - p0) * raceDist);
+        return {
+          kappa: Math.abs(dAng) / metersPerStep,
+          signedTurn: dAng / metersPerStep, // >0 clockwise right turn
+          heading: a0
+        };
+      }
+      if (!poly) return { kappa: 0, signedTurn: 0, heading: 0 };
+      const step = 30;
+      const s0 = rsSampleTrackByRemM(poly, remM);
+      const s1 = rsSampleTrackByRemM(poly, Math.max(0, remM - step));
+      const a0 = Math.atan2(s0.ty, s0.tx);
+      const a1 = Math.atan2(s1.ty, s1.tx);
+      let dAng = a1 - a0;
+      while (dAng > Math.PI) dAng -= Math.PI * 2;
+      while (dAng < -Math.PI) dAng += Math.PI * 2;
+      const worldMetersPerStep = (spec.circM / poly.circM) * step;
+      return {
+        kappa: Math.abs(dAng) / Math.max(1, worldMetersPerStep),
+        signedTurn: dAng / Math.max(1, worldMetersPerStep), // >0 clockwise right turn
+        heading: a0
+      };
+    }
+
+    function rsStepPhysics(dt) {
+      if (_rs.finished || !_rs.horses.length) return;
+      _rs.elapsed += dt;
+      const dist = _rs.distance;
+      const spec = rsGetRealTrackSpec(_rs.venue, _rs.surface, dist);
+      const isAwtTrack = /泥|AWT|All Weather/i.test(_rs.surface);
+      const widthInfo = rsGetTrackWidthInfo(_rs.venue, _rs.surface, _rs.rail);
+      const narrowFactor = widthInfo.narrowFactor; // 1.00 (A 30.5m) -> 1.56 (HV C+3 19.5m) -> 1.67 (ST C+3 18.3m)
+      const officialPath = spec.isStraight1000 ? null : (spec.venue === "ST" ? rsBuildOfficialStPath(isAwtTrack, dist) : rsBuildOfficialHvPath(dist));
+      const poly = (spec.isStraight1000 || officialPath) ? null : rsBuildRealTrackPolyline(spec);
+      const paceBoost = /快/.test(_rs.expectedPace) ? 1.022 : (/慢/.test(_rs.expectedPace) ? 0.982 : 1.0);
+      const sortedByDist = [..._rs.horses].sort((a, b) => b.distM - a.distM);
+      const leadNow = sortedByDist[0] ? sortedByDist[0].distM : 0;
+
+      // Update smoothed patrol camera heading & curvature from leader/focus horse (1:1 locked to overhead path)
+      const focusH = (_rs.focusNo != null) ? _rs.horses.find(x => x.no === _rs.focusNo) : null;
+      const camTargetH = focusH || sortedByDist[0];
+      if (camTargetH) {
+        const cRem = Math.max(0, dist - camTargetH.distM);
+        const kInfo = rsGetTrackCurvature(spec, poly, cRem, officialPath, dist);
+        const bendGain = spec.venue === "HV" ? 280 : 220;
+        const targetCurve = spec.isStraight1000 ? 0 : Math.max(-1.0, Math.min(1.0, kInfo.signedTurn * bendGain));
+        _rs.camCurveSmooth += (targetCurve - _rs.camCurveSmooth) * Math.min(1, dt * 6.5);
+        // Track continuous heading delta for sweeping sky/grandstand panorama pan
+        let dH = kInfo.heading - _rs.camHeading;
+        while (dH > Math.PI) dH -= Math.PI * 2;
+        while (dH < -Math.PI) dH += Math.PI * 2;
+        _rs.camBgPan += dH * 2.65;
+        _rs.camHeading = kInfo.heading;
+      }
+
+      const wide3Now = [];
+      let allFinished = true;
+
+      for (let i = 0; i < _rs.horses.length; i++) {
+        const h = _rs.horses[i];
+        if (h.finished) continue;
+        allFinished = false;
+
+        const prog = Math.min(1, h.distM / dist);
+        const remM = Math.max(0, dist - h.distM);
+        const rankIdx = sortedByDist.indexOf(h);
+        const kInfo = rsGetTrackCurvature(spec, poly, remM, officialPath, dist);
+
+        // Traffic & cover detection
+        let blockedFront = false;
+        let blockedOutside = false;
+        let blockedInside = false;
+        let hasCover = false;
+        // Narrower track (e.g. C / C+3) compresses lateral room => higher traffic jam & boxed-in risk!
+        const frontGapLim = 4.5 + (narrowFactor - 1.0) * 2.8;
+        const latFrontLim = 0.72 + (narrowFactor - 1.0) * 0.28;
+        const sideBlockLim = 1.25 + (narrowFactor - 1.0) * 0.45;
+        for (let j = 0; j < _rs.horses.length; j++) {
+          if (i === j) continue;
+          const o = _rs.horses[j];
+          const gapD = o.distM - h.distM;
+          const gapL = o.lane - h.lane;
+          if (gapD > 0.7 && gapD < frontGapLim && Math.abs(gapL) < latFrontLim) {
+            blockedFront = true;
+            hasCover = true; // Drafting behind another horse saves energy!
+          }
+          if (gapD > -2.6 && gapD < 3.8 && gapL >= 0.32 && gapL < sideBlockLim) blockedOutside = true;
+          if (gapD > -2.6 && gapD < 3.8 && gapL <= -0.32 && gapL > -sideBlockLim) blockedInside = true;
+        }
+        h.hasCover = hasCover;
+
+        // Realistic lateral lane steering & anti-overlap collision separation
+        const wantLane = prog < 0.14
+          ? (h.lane * 0.88 + h.targetLaneBase * 0.12)
+          : (remM <= 420
+              ? Math.max(0.28, h.targetLaneBase * 0.65 + (blockedFront ? 0.95 : 0))
+              : h.targetLaneBase);
+
+        // 嚴格保持「7行2疊」陣形直到最後 400m；進入最後 400m 先至主動拉出外疊望空衝刺！
+        let goalLane = h.targetLaneBase;
+        if (remM <= 400) {
+          // 最後 400m 望空衝刺：二疊馬或前方有擋的馬向 A位外疊拉出 2疊/3疊望空
+          if (blockedFront) {
+            goalLane = Math.min(2.65, h.lane + 0.95);
+          } else if (h.spColIdx === 1 && h.spRowIdx >= 1) {
+            goalLane = Math.min(2.35, 1.35 + (h.spRowIdx % 3) * 0.35);
+          }
+        }
+        const maxTrackLane = Math.max(2.15, 2.85 - (narrowFactor - 1.0) * 0.75);
+        const laneRate = ((remM <= 400) ? 1.85 : 2.85) / (1.0 + (narrowFactor - 1.0) * 0.55);
+        h.lane = Math.max(0.28, Math.min(maxTrackLane, h.lane + (goalLane - h.lane) * Math.min(1, dt * laneRate)));
+
+        // Classify lane (1疊貼欄 / 2疊 / 3疊 / 4疊)
+        const wasWide3 = h.currentlyWide3;
+        const laneEst = h.lane >= 3.05 ? 4 : (h.lane >= 2.05 ? 3 : (h.lane >= 1.1 ? 2 : 1));
+        if (laneEst > h.wide3MaxLane) h.wide3MaxLane = laneEst;
+        h.currentlyWide3 = (laneEst >= 3 && prog > 0.10 && remM > 20);
+
+        if (h.currentlyWide3) {
+          h.wide3Timer += dt;
+          if (!wasWide3) h.wide3Count += 1;
+        }
+
+        // Authentic 3-phase HKJC sectional ground speed (m/s)
+        // Phase 1: Break & Accelerate (0–120m)
+        // Phase 2: Cruising / SpeedPRO formation (120m to last 450m)
+        // Phase 3: Home straight surge (last 450m -> Finish) driven by stamina + AI ability
+        let targetGroundSpeed = h.baseSpeed;
+        if (h.distM < 120) {
+          const accT = Math.min(1, h.distM / 120);
+          const breakBoost = (h.styleCode === "front" ? 1.06 : (h.styleCode === "handy" ? 1.02 : (h.styleCode === "closer" ? 0.93 : 0.98)));
+          const drawEdge = (h.draw <= 4 ? 1.015 : (h.draw >= 11 ? 0.988 : 1.0));
+          targetGroundSpeed = h.baseSpeed * (0.48 + 0.56 * Math.pow(accT, 0.55)) * breakBoost * drawEdge;
+        } else if (remM > 400) {
+          // Cruise smoothly into SpeedPRO predicted pack spacing
+          const curGapBehind = leadNow - h.distM;
+          const desiredGap = Number(h.spPackGapM || 5);
+          const gapErr = curGapBehind - desiredGap;
+          const formAdjust = Math.max(-0.085, Math.min(0.085, gapErr * 0.016));
+          targetGroundSpeed = h.baseSpeed * (0.985 + formAdjust) * paceBoost;
+        } else {
+          // Final 450m kick: stamina reserve + AI ability + lastSplitBonus
+          const kickProg = Math.min(1, (400 - remM) / 400);
+          const staminaEff = 0.91 + 0.14 * h.stamina; // tired horses fade slightly in final 200m
+          const rawKick = 1.01 + kickProg * (h.kickFactor - 0.95) * 1.15;
+          targetGroundSpeed = h.baseSpeed * rawKick * staminaEff;
+        }
+
+        // 最後 400m 衝刺「受困」模擬：前方有馬擋路＋外側被夾（或內欄 B位 被封死無法望空）
+        const inFinal400 = (remM <= 400 && remM > 10);
+        const railBoxZone = 0.95 + (narrowFactor - 1.0) * 0.25;
+        const isRailBox400 = (inFinal400 && h.lane < railBoxZone && blockedFront && blockedOutside);
+        const isPocketBox400 = (inFinal400 && blockedFront && (blockedOutside || (narrowFactor >= 1.28 && blockedInside)) && h.styleCode !== "front");
+        const wasBoxed = h.currentlyBoxed;
+        h.currentlyBoxed = isRailBox400 || isPocketBox400;
+        if (h.currentlyBoxed) {
+          h.boxedTimer += dt;
+          if (!wasBoxed) h.boxedCount += 1;
+          targetGroundSpeed *= Math.max(0.84, 0.885 - (narrowFactor - 1.0) * 0.035); // 窄跑道塞車減速更明顯
+        }
+
+        // 真實體力消耗模型：有遮擋最省力；轉彎走 3疊/4疊 會額外大幅增加體力消耗！
+        const onRealBend = kInfo.kappa > 0.0005;
+        const speedRatio = targetGroundSpeed / Math.max(10, h.baseSpeed);
+        let aeroDrain = h.hasCover ? 0.72 : 1.0;
+        if (h.currentlyWide3) {
+          if (onRealBend) {
+            h.bend3WideSec += dt;
+            aeroDrain = (laneEst >= 4 ? 1.85 : 1.55); // 彎位 3疊/4疊 離心力＋外圈多跑雙重耗體
+          } else {
+            aeroDrain = (laneEst >= 4 ? 1.38 : 1.22); // 直路無遮擋略增消耗
+          }
+        }
+        const baseDrainRate = (1 / Math.max(40, h.idealTimeSec)) * 0.72;
+        h.stamina = Math.max(0.06, h.stamina - baseDrainRate * Math.pow(speedRatio, 1.8) * aeroDrain * dt);
+
+        // Smooth acceleration/deceleration inertia
+        h.speed += (targetGroundSpeed - h.speed) * Math.min(1, dt * 3.8);
+
+        // TRUE pure geometric bend arc-length physics: Δs = Δr × Δθ
+        // On a bend (kappa > 0), outer lane horses physically run LONGER ground distance (1.15m per lane).
+        const laneOffsetMetres = Math.max(0, (h.lane - 0.35) * 1.15); // 0m at inner rail (B位1疊)
+        const curveScale = 1 + (laneOffsetMetres * kInfo.kappa); // Pure Δs = Δr × Δθ (no artificial multiplier)
+        const actualGroundStep = h.speed * dt;
+        const trackProgressStep = actualGroundStep / curveScale;
+        const stepExtraM = Math.max(0, actualGroundStep - trackProgressStep);
+
+        h.extraMeters += stepExtraM; // Total extra metres outside inner rail (2疊 + 3疊 + 4疊)
+        h.actualDistCovered += actualGroundStep;
+        h.distM += trackProgressStep;
+        h.phase += dt * (9.2 + h.speed * 0.56);
+
+        // Record extra metres specifically run in 3疊 / 4疊
+        if (h.currentlyWide3) {
+          const straightDrift = kInfo.kappa < 0.0005 ? actualGroundStep * 0.004 : 0;
+          h.wideMeters += stepExtraM + straightDrift;
+          h.statusText = onRealBend ? `彎${laneEst}疊耗體` : `${laneEst}疊外望`;
+          wide3Now.push(h);
+        } else if (h.currentlyBoxed) {
+          h.statusText = "⚠️400m受困";
+        } else if (remM <= 400) {
+          h.statusText = rankIdx === 0 ? "衝刺領先" : "末段衝刺";
+        } else {
+          h.statusText = rankIdx === 0 ? "領放" : (laneEst === 1 ? "貼欄好位" : (h.hasCover ? "二疊有遮" : "跟跑"));
+        }
+
+        // Capture exact last-400m split timing
+        if (h.tAt400m == null && (dist - h.distM) <= 400) {
+          h.tAt400m = _rs.elapsed;
+        }
+
+        if (h.distM >= dist) {
+          h.distM = dist;
+          h.finished = true;
+          h.finishTime = _rs.elapsed;
+          if (h.tAt400m != null) h.last400Sec = h.finishTime - h.tAt400m;
+          h.currentlyWide3 = false;
+          h.statusText = "已衝線";
+        }
+      }
+
+      // Solid lateral collision resolution (prevent horses from stacking/clipping through each other)
+      for (let i = 0; i < _rs.horses.length; i++) {
+        for (let j = i + 1; j < _rs.horses.length; j++) {
+          const a = _rs.horses[i];
+          const b = _rs.horses[j];
+          if (a.finished || b.finished) continue;
+          const dDiff = Math.abs(a.distM - b.distM);
+          const lDiff = b.lane - a.lane;
+          if (dDiff < 2.0 && Math.abs(lDiff) < 0.64) {
+            const push = (0.64 - Math.abs(lDiff)) * 0.25;
+            const sign = lDiff >= 0 ? 1 : -1;
+            a.lane = Math.max(0.26, Math.min(2.85, a.lane - sign * push));
+            b.lane = Math.max(0.26, Math.min(2.85, b.lane + sign * push));
+          }
+        }
+      }
+
+      const lead = sortedByDist[0];
+      const rem = lead ? Math.max(0, Math.round(dist - lead.distM)) : 0;
+      if (allFinished) {
+        _rs.running = false;
+        _rs.finished = true;
+        const win = [..._rs.horses].sort((a, b) => (a.finishTime || 999) - (b.finishTime || 999))[0];
+        const w3Count = _rs.horses.filter(x => x.wide3Timer >= 1.2 || x.wideMeters >= 2.5).length;
+        const bxCount = _rs.horses.filter(x => x.boxedTimer >= 0.4).length;
+        _rs.commentary = `🏁 衝線！冠軍 #${win.no} ${win.name}（${win.finishTime.toFixed(2)}s）｜ 3疊耗體：${w3Count}匹 ｜ 末400m受困：${bxCount}匹。`;
+      } else if (_rs.horses.some(x => x.currentlyBoxed)) {
+        const bxList = _rs.horses.filter(x => x.currentlyBoxed);
+        _rs.commentary = `⚠️ 餘 ${rem}m 最後直路衝刺：${bxList.slice(0, 2).map(x => `#${x.no} ${x.name}`).join("、")} 受困未能望空！`;
+      } else if (wide3Now.length) {
+        _rs.commentary = `↗ 餘 ${rem}m：${wide3Now.slice(0, 3).map(x => `#${x.no}`).join("、")} 正走 3疊／外疊耗體蝕位。`;
+      } else if (lead) {
+        _rs.commentary = `尚餘 ${rem}m：#${lead.no} ${lead.name} 暫時領先，整體步速${_rs.expectedPace}。`;
+      }
+    }
+
+    function rsInstantFinish() {
+      if (!_rs.horses.length) rsBuildSimulation(false);
+      rsPause();
+      const FIXED_DT = 1 / 60;
+      let guard = 0;
+      while (!_rs.finished && guard < 12000) {
+        rsStepPhysics(FIXED_DT);
+        guard++;
+      }
+      rsRenderAll();
+    }
+
+    function rsLoop(ts) {
+      if (!_rs.running) return;
+      const rawDt = Math.min(0.05, Math.max(0.001, (ts - _rs.lastTs) / 1000));
+      _rs.lastTs = ts;
+      const FIXED_DT = 1 / 60;
+      _rs.dtAccum += rawDt * _rs.speedMult;
+      let steps = 0;
+      while (_rs.dtAccum >= FIXED_DT && steps < 18) {
+        rsStepPhysics(FIXED_DT);
+        _rs.dtAccum -= FIXED_DT;
+        steps++;
+      }
+      rsRenderAll();
+      if (_rs.running) {
+        _rs.rafId = requestAnimationFrame(rsLoop);
+      }
+    }
+
+    function rsRenderAll() {
+      const lead = _rs.horses.length ? [..._rs.horses].sort((a, b) => b.distM - a.distM)[0] : null;
+      const rem = lead ? Math.max(0, Math.round(_rs.distance - lead.distM)) : _rs.distance;
+      const clk = document.getElementById("rsClockBadge");
+      if (clk) clk.textContent = `⏱ ${_rs.elapsed.toFixed(2)}s ｜ 剩餘 ${rem}m`;
+
+      const comm = document.getElementById("rsLiveCommentary");
+      if (comm) comm.textContent = _rs.commentary;
+
+      const w3Count = _rs.horses.filter(x => x.currentlyWide3 || x.wide3Timer >= 1.2).length;
+      const bxCount = _rs.horses.filter(x => x.currentlyBoxed || x.boxedTimer >= 0.4).length;
+      const w3Badge = document.getElementById("rsWide3CountBadge");
+      if (w3Badge) w3Badge.textContent = `3疊：${w3Count} 匹 ｜ 400m受困：${bxCount} 匹`;
+
+      rsRenderOrderStrip();
+      rsRenderCanvases();
+      rsRenderReportTable();
+    }
+
+    function rsRenderOrderStrip() {
+      const el = document.getElementById("rsOrderStrip");
+      if (!el) return;
+      const sorted = [..._rs.horses].sort((a, b) => {
+        if (a.finished && b.finished) return a.finishTime - b.finishTime;
+        if (a.finished) return -1;
+        if (b.finished) return 1;
+        return b.distM - a.distM;
+      });
+      el.innerHTML = sorted.map((h, i) => {
+        const isFocus = _rs.focusNo === h.no;
+        const isW3 = h.currentlyWide3 || h.wide3Timer >= 1.5;
+        const cls = isFocus
+          ? "border-cyan-400 bg-cyan-950/80 text-cyan-100 ring-1 ring-cyan-400"
+          : (isW3 ? "border-sky-500/60 bg-sky-950/45 text-sky-200" : "border-slate-700/80 bg-slate-950/70 text-slate-200 hover:border-slate-500");
+        return `<button onclick="rsFocusHorse(${h.no})" class="px-2 py-1 rounded-lg border text-[11px] flex items-center gap-1 transition ${cls}">
+          <span class="font-mono font-bold text-slate-400">${i + 1}.</span>
+          <span class="inline-block w-2.5 h-2.5 rounded-full border border-white/40" style="background:${h.silkPrimary}"></span>
+          <span class="font-bold">#${h.no} ${h.name}</span>
+          ${h.currentlyWide3 ? `<span class="text-sky-300 font-bold">↗${h.lane >= 3.05 ? 4 : 3}疊</span>` : ''}
+        </button>`;
+      }).join("");
+    }
+
+    function rsRenderCanvases() {
+      if (_rs.viewMode !== "patrol") rsDrawOverheadCanvas();
+      if (_rs.viewMode !== "overhead") rsDrawPatrolCanvas();
+    }
+
+    // =========================================================================
+    // REAL-WORLD HKJC TRACK GEOMETRY ENGINE (ARC-LENGTH PARAMETERIZED, CLOCKWISE)
+    // =========================================================================
+    // Verified HKJC specs:
+    // - Sha Tin Turf: 1,899m circumference, 430m home straight, 1,000m straight chute
+    // - Sha Tin AWT (Dirt): 1,560m circumference, 380m home straight (inside turf)
+    // - Happy Valley Turf: 1,455m irregular elongated oval, 312m home straight, tight bends
+    function rsGetRealTrackSpec(venue, surface, dist) {
+      const isAwt = /泥|AWT|All Weather/i.test(String(surface || ""));
+      if (venue === "HV") {
+        return {
+          venue: "HV",
+          isAwt: false,
+          name: "跑馬地草地",
+          circM: 1455,
+          straightM: 312,
+          isStraight1000: false,
+          dirLabel: "右轉 ↻"
+        };
+      }
+      if (isAwt) {
+        return {
+          venue: "ST",
+          isAwt: true,
+          name: "沙田全天候泥地",
+          circM: 1560,
+          straightM: 365,
+          isStraight1000: false,
+          dirLabel: "右轉 ↻"
+        };
+      }
+      return {
+        venue: "ST",
+        isAwt: false,
+        name: "沙田草地",
+        circM: 1899,
+        straightM: 430,
+        isStraight1000: (dist === 1000),
+        dirLabel: dist === 1000 ? "1000m直路" : "右轉 ↻"
+      };
+    }
+
+    // Build closed clockwise track polyline with EXACT HKJC per-segment metre calibration!
+    // Grandstand is at the BOTTOM (y > 0). Horses run CLOCKWISE: bottom straight goes RIGHT → LEFT.
+    // Index 0 is ALWAYS the exact FINISH LINE on the bottom home straight.
+    // Every segment carries its exact real-world metre length (`segM`) so EVERY distance's
+    // START gate (1200m, 1400m, 1600m, 1650m, 1800m, 2000m, 2200m, 2400m) lands in the TRUE HKJC spot!
+    function rsBuildRealTrackPolyline(spec) {
+      const segs = []; // { pts: [{x,y}...], meters: number }
+
+      if (spec.venue === "HV") {
+        // Happy Valley Turf (1,455m clockwise):
+        // Finish -> West Bend: 93m | West Hairpin: 340m | Back Straight: 380m | East Bend: 330m | Home Straight: 312m
+        const s1 = [], s2 = [], s3 = [], s4 = [], s5 = [];
+        // 1) Post-finish run-out to west bend entry (93m)
+        for (let i = 0; i <= 12; i++) {
+          const t = i / 12;
+          s1.push({ x: -75 + (-160 - (-75)) * t, y: 118 });
+        }
+        // 2) Tight west hairpin bend (340m)
+        for (let i = 0; i <= 36; i++) {
+          const a = Math.PI * 0.5 + Math.PI * (i / 36);
+          s2.push({ x: -160 + Math.cos(a) * 112, y: -2 + Math.sin(a) * 120 });
+        }
+        // 3) Back straight heading east (Wong Nai Chung Rd side, slightly kinked, 380m)
+        for (let i = 0; i <= 36; i++) {
+          const t = i / 36;
+          s3.push({ x: -160 + t * 340, y: -122 + Math.sin(t * Math.PI) * (-16) });
+        }
+        // 4) Tight east bend heading down to home straight (330m)
+        for (let i = 0; i <= 36; i++) {
+          const a = -Math.PI * 0.5 + Math.PI * (i / 36);
+          s4.push({ x: 180 + Math.cos(a) * 120, y: -2 + Math.sin(a) * 120 });
+        }
+        // 5) Home straight (East bend exit -> Finish Line, 312m)
+        for (let i = 0; i <= 28; i++) {
+          const t = i / 28;
+          s5.push({ x: 180 + (-75 - 180) * t, y: 118 });
+        }
+        segs.push({ pts: s1, meters: 93 }, { pts: s2, meters: 340 }, { pts: s3, meters: 380 }, { pts: s4, meters: 330 }, { pts: s5, meters: 312 });
+      } else if (spec.isAwt) {
+        // Sha Tin AWT / Dirt (1,560m clockwise):
+        // Finish -> West Bend: 110m | West Bend: 330m | Back Straight: 410m | East Bend: 330m | Home Straight: 380m
+        const s1 = [], s2 = [], s3 = [], s4 = [], s5 = [];
+        for (let i = 0; i <= 14; i++) {
+          const t = i / 14;
+          s1.push({ x: -85 + (-190 - (-85)) * t, y: 112 });
+        }
+        for (let i = 0; i <= 36; i++) {
+          const a = Math.PI * 0.5 + Math.PI * (i / 36);
+          s2.push({ x: -190 + Math.cos(a) * 130, y: Math.sin(a) * 112 });
+        }
+        for (let i = 0; i <= 38; i++) {
+          const t = i / 38;
+          s3.push({ x: -190 + 380 * t, y: -112 });
+        }
+        for (let i = 0; i <= 36; i++) {
+          const a = -Math.PI * 0.5 + Math.PI * (i / 36);
+          s4.push({ x: 190 + Math.cos(a) * 130, y: Math.sin(a) * 112 });
+        }
+        for (let i = 0; i <= 34; i++) {
+          const t = i / 34;
+          s5.push({ x: 190 + (-85 - 190) * t, y: 112 });
+        }
+        segs.push({ pts: s1, meters: 110 }, { pts: s2, meters: 330 }, { pts: s3, meters: 410 }, { pts: s4, meters: 330 }, { pts: s5, meters: 380 });
+      } else {
+        // Sha Tin Turf (1,899m clockwise):
+        // Finish -> West Bend: 139m | West Bend: 380m | Back Straight: 560m | East Bend: 390m | Home Straight: 430m
+        const s1 = [], s2 = [], s3 = [], s4 = [], s5 = [];
+        const finX = -102;
+        for (let i = 0; i <= 16; i++) {
+          const t = i / 16;
+          s1.push({ x: finX + (-220 - finX) * t, y: 136 });
+        }
+        for (let i = 0; i <= 40; i++) {
+          const a = Math.PI * 0.5 + Math.PI * (i / 40);
+          s2.push({ x: -220 + Math.cos(a) * 158, y: Math.sin(a) * 136 });
+        }
+        for (let i = 0; i <= 48; i++) {
+          const t = i / 48;
+          s3.push({ x: -220 + 440 * t, y: -136 });
+        }
+        for (let i = 0; i <= 40; i++) {
+          const a = -Math.PI * 0.5 + Math.PI * (i / 40);
+          s4.push({ x: 220 + Math.cos(a) * 158, y: Math.sin(a) * 136 });
+        }
+        for (let i = 0; i <= 38; i++) {
+          const t = i / 38;
+          s5.push({ x: 220 + (finX - 220) * t, y: 136 });
+        }
+        segs.push({ pts: s1, meters: 139 }, { pts: s2, meters: 380 }, { pts: s3, meters: 560 }, { pts: s4, meters: 390 }, { pts: s5, meters: 430 });
+      }
+
+      // Flatten into calibrated polyline with exact real-world cumulative metres `cumM`
+      const pts = [];
+      const cumM = [];
+      let totalM = 0;
+      segs.forEach(seg => {
+        const sp = seg.pts;
+        let segPx = 0;
+        const localCum = [0];
+        for (let i = 1; i < sp.length; i++) {
+          segPx += Math.hypot(sp[i].x - sp[i - 1].x, sp[i].y - sp[i - 1].y);
+          localCum.push(segPx);
+        }
+        for (let i = 0; i < sp.length - 1; i++) {
+          const mAtPt = totalM + (segPx > 0 ? (localCum[i] / segPx) * seg.meters : 0);
+          pts.push(sp[i]);
+          cumM.push(mAtPt);
+        }
+        totalM += seg.meters;
+      });
+      return { pts, cumM, totalM, finishIdx: 0, circM: totalM, isStraight: false };
+    }
+
+    // Sample position + outward normal by EXACT remaining HKJC metres before finish (remM >= 0)
+    function rsSampleTrackByRemM(poly, remM) {
+      const circM = poly.totalM || poly.circM;
+      // Moving backwards from finish line (0m) along forward clockwise loop
+      const targetM = (((-remM) % circM) + circM) % circM;
+      const pts = poly.pts;
+      const cumM = poly.cumM;
+      let idx = 0;
+      while (idx < cumM.length - 1 && cumM[idx + 1] < targetM) idx++;
+      const nextIdx = (idx + 1) % pts.length;
+      const segM = (nextIdx === 0) ? (circM - cumM[idx]) : (cumM[nextIdx] - cumM[idx]);
+      const localT = segM > 1e-6 ? Math.max(0, Math.min(1, (targetM - cumM[idx]) / segM)) : 0;
+      const x = pts[idx].x + (pts[nextIdx].x - pts[idx].x) * localT;
+      const y = pts[idx].y + (pts[nextIdx].y - pts[idx].y) * localT;
+      const tx = pts[nextIdx].x - pts[idx].x;
+      const ty = pts[nextIdx].y - pts[idx].y;
+      const tlen = Math.hypot(tx, ty) || 1;
+      // Outward normal for clockwise loop (x right, y down)
+      const nx = ty / tlen;
+      const ny = -tx / tlen;
+      return { x, y, nx, ny, tx: tx / tlen, ty: ty / tlen };
+    }
+
+    // =========================================================================
+    // SIMULATED TV LIVE BROADCAST SIDE CAMERA (HKJC DAY / HV FLOODLIT NIGHT)
+    // =========================================================================
+    function rsFormatTvClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec - m * 60;
+      return `${m}:${s < 10 ? "0" : ""}${s.toFixed(1)}`;
+    }
+
+    function rsDrawSideCanvas() {
+      const c = document.getElementById("rsSideCanvas");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const W = c.width, H = c.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const isNight = (_rs.venue === "HV");
+      const isAwt = /泥|AWT|All Weather/i.test(_rs.surface);
+      const lead = _rs.horses.length ? [..._rs.horses].sort((a, b) => b.distM - a.distM)[0] : null;
+      const focusH = (_rs.focusNo != null) ? _rs.horses.find(x => x.no === _rs.focusNo) : null;
+      const camDist = (focusH || lead) ? (focusH || lead).distM : 0;
+      const remM = lead ? Math.max(0, Math.round(_rs.distance - lead.distM)) : _rs.distance;
+      const viewMeters = (remM < 400 && _rs.running) ? 54 : 62; // subtle TV camera zoom in final 400m sprint!
+      const pxPerM = W / viewMeters;
+      const camLeftM = camDist - viewMeters * 0.62;
+
+      // 1. Sky / Night Broadcast backdrop
+      const sky = ctx.createLinearGradient(0, 0, 0, H * 0.56);
+      if (isNight) {
+        sky.addColorStop(0, "#050b1f");
+        sky.addColorStop(0.55, "#0d1f40");
+        sky.addColorStop(1, "#1e3a5f");
+      } else {
+        sky.addColorStop(0, "#176298");
+        sky.addColorStop(0.55, "#4fa2db");
+        sky.addColorStop(1, "#cde8f8");
+      }
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H * 0.58);
+
+      if (isNight) {
+        // Iconic Happy Valley city skyline silhouettes & glowing tower windows
+        const cityShift = -(camDist * 1.4) % W;
+        for (let bx = cityShift - 180; bx < W + 180; bx += 46) {
+          const bh = 38 + Math.abs(Math.sin(bx * 0.047)) * 68;
+          ctx.fillStyle = "#0a152e";
+          ctx.fillRect(bx, H * 0.48 - bh, 36, bh + 30);
+          ctx.fillStyle = "rgba(253,224,71,0.38)";
+          for (let wy = 0; wy < Math.floor(bh / 10); wy++) {
+            if ((Math.round(bx) + wy * 7) % 3 !== 0) {
+              ctx.fillRect(bx + 6, H * 0.48 - bh + 8 + wy * 9, 5, 4);
+              ctx.fillRect(bx + 20, H * 0.48 - bh + 8 + wy * 9, 5, 4);
+            }
+          }
+        }
+        // Stadium floodlight towers with radial glow
+        const towerShift = -(camDist * 3.0) % 320;
+        for (let tx = towerShift - 320; tx < W + 320; tx += 320) {
+          ctx.fillStyle = "#475569";
+          ctx.fillRect(tx, H * 0.10, 5, H * 0.36);
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillRect(tx - 16, H * 0.08, 37, 11);
+          const lg = ctx.createRadialGradient(tx + 2, H * 0.10, 5, tx + 2, H * 0.10, 125);
+          lg.addColorStop(0, "rgba(255,252,235,0.52)");
+          lg.addColorStop(0.35, "rgba(220,240,255,0.16)");
+          lg.addColorStop(1, "rgba(220,240,255,0)");
+          ctx.fillStyle = lg;
+          ctx.beginPath();
+          ctx.arc(tx + 2, H * 0.10, 125, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        // Sunny Sha Tin glow & drifting fluffy clouds
+        const sunX = W * 0.82, sunY = H * 0.12;
+        const sunG = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, 130);
+        sunG.addColorStop(0, "rgba(255,252,225,0.92)");
+        sunG.addColorStop(0.3, "rgba(255,244,195,0.34)");
+        sunG.addColorStop(1, "rgba(255,244,195,0)");
+        ctx.fillStyle = sunG;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, 130, 0, Math.PI * 2);
+        ctx.fill();
+
+        _rs.clouds.forEach(cl => {
+          const cx = cl.x * W, cy = cl.y * H;
+          ctx.fillStyle = "rgba(255,255,255,0.78)";
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, 38 * cl.s, 13 * cl.s, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx - 22 * cl.s, cy + 4 * cl.s, 24 * cl.s, 10 * cl.s, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx + 24 * cl.s, cy + 3 * cl.s, 26 * cl.s, 10 * cl.s, 0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Distant Lion Rock / Tai Mo Shan parallax
+        const hillShift1 = (camDist * 0.55) % W;
+        ctx.fillStyle = "#5b8291";
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.42);
+        for (let x = -40; x <= W + 60; x += 60) {
+          const t = (x + hillShift1) * 0.008;
+          ctx.lineTo(x, H * 0.30 - Math.sin(t) * 28 - Math.cos(t * 2.1) * 14);
+        }
+        ctx.lineTo(W, H * 0.52);
+        ctx.lineTo(0, H * 0.52);
+        ctx.closePath();
+        ctx.fill();
+
+        const hillShift2 = (camDist * 1.1) % W;
+        ctx.fillStyle = "#3f6f58";
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.46);
+        for (let x = -40; x <= W + 60; x += 45) {
+          const t = (x + hillShift2) * 0.013;
+          ctx.lineTo(x, H * 0.36 - Math.sin(t) * 16 - Math.cos(t * 1.8) * 9);
+        }
+        ctx.lineTo(W, H * 0.54);
+        ctx.lineTo(0, H * 0.54);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // 2. Multi-tier HKJC Grandstand facade
+      const standTop = H * 0.31, standBot = H * 0.53;
+      const gsScroll = -(camDist * 4.5) % 240;
+      ctx.fillStyle = isNight ? "#1e293b" : "#dce3ea";
+      ctx.fillRect(0, standTop + 18, W, standBot - standTop - 18);
+      ctx.fillStyle = isNight ? "#0f172a" : "#1e293b";
+      ctx.fillRect(0, standTop, W, 18);
+      ctx.fillStyle = isNight ? "#f59e0b" : "#0ea5e9";
+      ctx.fillRect(0, standTop + 15, W, 3);
+      ctx.fillStyle = isNight ? "#0b1120" : "#334155";
+      ctx.fillRect(0, standTop + 25, W, 16);
+      ctx.fillRect(0, standTop + 48, W, 14);
+      for (let gx = gsScroll; gx < W + 240; gx += 60) {
+        ctx.fillStyle = isNight ? "#334155" : "#b9c6d4";
+        ctx.fillRect(gx, standTop + 18, 6, standBot - standTop - 18);
+        for (let d = 0; d < 6; d++) {
+          ctx.fillStyle = ["#ef4444", "#eab308", "#38bdf8", "#f8fafc", "#10b981"][(d + Math.round(Math.abs(gx))) % 5];
+          ctx.fillRect(gx + 10 + d * 7, standTop + 31 + (d % 2) * 3, 4, 5);
+        }
+      }
+
+      // Giant Diamond Vision scoreboard
+      const boardX = ((_rs.distance * 0.52 - camDist) * 1.8) + W * 0.14;
+      if (boardX > -220 && boardX < W + 80) {
+        ctx.fillStyle = "#090f1d";
+        ctx.strokeStyle = isNight ? "#fbbf24" : "#94a3b8";
+        ctx.lineWidth = 3;
+        ctx.fillRect(boardX, H * 0.19, 175, 68);
+        ctx.strokeRect(boardX, H * 0.19, 175, 68);
+        ctx.fillStyle = "#06b6d4";
+        ctx.font = "bold 11px monospace";
+        ctx.fillText(`HKJC LIVE · ${_rs.venue} ${_rs.distance}m`, boardX + 10, H * 0.19 + 18);
+        ctx.fillStyle = "#fde047";
+        ctx.font = "bold 14px monospace";
+        ctx.fillText(`TIME ${_rs.elapsed.toFixed(2)}s`, boardX + 10, H * 0.19 + 38);
+        const top3 = [..._rs.horses].sort((a, b) => b.distM - a.distM).slice(0, 3).map(h => `#${h.no}`).join(" ");
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "bold 12px monospace";
+        ctx.fillText(`TOP3: ${top3}`, boardX + 10, H * 0.19 + 57);
+      }
+
+      // 3. LED sponsor rail strip
+      const turfTop = H * 0.53;
+      const ledH = 14;
+      ctx.fillStyle = isNight ? "#111827" : "#0b2545";
+      ctx.fillRect(0, turfTop - ledH, W, ledH);
+      const ledScroll = -(camDist * pxPerM) % 220;
+      for (let lx = ledScroll - 220; lx < W + 220; lx += 220) {
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "bold 9px sans-serif";
+        ctx.fillText(`勝慾強 HD 直播  •  ${_rs.venue === "HV" ? "HAPPY VALLEY" : "SHA TIN"}`, lx + 14, turfTop - 4);
+      }
+
+      // 4. Turf / AWT surface with mowed stripes (leaving space for bottom TV ribbon)
+      const trackBot = H;
+      const turfGrad = ctx.createLinearGradient(0, turfTop, 0, trackBot);
+      if (isAwt) {
+        turfGrad.addColorStop(0, "#b08b63");
+        turfGrad.addColorStop(1, "#7c5b37");
+      } else if (isNight) {
+        turfGrad.addColorStop(0, "#1d6e35");
+        turfGrad.addColorStop(0.5, "#19602e");
+        turfGrad.addColorStop(1, "#124722");
+      } else {
+        turfGrad.addColorStop(0, "#2f8a42");
+        turfGrad.addColorStop(0.5, "#287939");
+        turfGrad.addColorStop(1, "#1e612d");
+      }
+      ctx.fillStyle = turfGrad;
+      ctx.fillRect(0, turfTop, W, trackBot - turfTop);
+
+      const stripeM = 8;
+      const firstStripe = Math.floor(camLeftM / stripeM) * stripeM;
+      for (let m = firstStripe; m < camLeftM + viewMeters + stripeM; m += stripeM) {
+        if ((Math.floor(m / stripeM) & 1) === 0) {
+          const sx = (m - camLeftM) * pxPerM;
+          ctx.fillStyle = isAwt ? "rgba(255,235,205,0.06)" : "rgba(255,255,255,0.055)";
+          ctx.fillRect(sx, turfTop, stripeM * pxPerM, trackBot - turfTop);
+        }
+      }
+
+      // Subtle white running rail & lane lines
+      for (let ln = 0; ln <= 5; ln++) {
+        const ly = turfTop + 20 + ln * 20;
+        ctx.strokeStyle = "rgba(255,255,255,0.08)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, ly);
+        ctx.lineTo(W, ly);
+        ctx.stroke();
+      }
+      ctx.fillStyle = "rgba(0,0,0,0.25)";
+      ctx.fillRect(0, turfTop + 5, W, 4);
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(0, turfTop - 1, W, 4);
+      const firstPost = Math.floor(camLeftM / 4) * 4;
+      for (let p = firstPost; p < camLeftM + viewMeters + 4; p += 4) {
+        const px = (p - camLeftM) * pxPerM;
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillRect(px - 1, turfTop - 1, 3, 13);
+      }
+
+      // Distance poles (every 200m)
+      for (let dm = 200; dm < _rs.distance; dm += 200) {
+        const rem = _rs.distance - dm;
+        const px = (dm - camLeftM) * pxPerM;
+        if (px > -30 && px < W + 30) {
+          ctx.fillStyle = "#f59e0b";
+          ctx.fillRect(px - 2, turfTop - 28, 4, 30);
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(px, turfTop - 32, 11, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "bold 9px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(String(rem), px, turfTop - 29);
+          ctx.textAlign = "left";
+        }
+      }
+
+      // Starting gate structure
+      const gateX = (0 - camLeftM) * pxPerM;
+      if (gateX > -80 && gateX < W + 80) {
+        ctx.fillStyle = "rgba(15,23,42,0.85)";
+        ctx.fillRect(gateX - 18, turfTop - 24, 24, trackBot - turfTop - 12);
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(gateX - 18, turfTop - 24, 24, trackBot - turfTop - 12);
+        ctx.fillStyle = "#fde047";
+        ctx.font = "bold 10px sans-serif";
+        ctx.fillText("START", gateX - 24, turfTop - 30);
+      }
+
+      // Finish Line Gantry Tower
+      const finX = (_rs.distance - camLeftM) * pxPerM;
+      if (finX > -80 && finX < W + 80) {
+        for (let fy = turfTop; fy < trackBot; fy += 10) {
+          ctx.fillStyle = ((fy / 10) % 2 === 0) ? "#ffffff" : "#0f172a";
+          ctx.fillRect(finX - 3, fy, 6, 10);
+        }
+        ctx.fillStyle = "#e11d48";
+        ctx.fillRect(finX - 3, turfTop - 68, 6, 70);
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#e11d48";
+        ctx.lineWidth = 2;
+        ctx.fillRect(finX - 28, turfTop - 86, 56, 22);
+        ctx.strokeRect(finX - 28, turfTop - 86, 56, 22);
+        ctx.fillStyle = "#be123c";
+        ctx.font = "bold 10px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("終點 FINISH", finX, turfTop - 71);
+        ctx.textAlign = "left";
+      }
+
+      // Dust particles
+      _rs.particles.forEach(p => {
+        const px = (p.distM - camLeftM) * pxPerM;
+        const py = turfTop + 26 + p.lane * 19;
+        if (px < -10 || px > W + 10) return;
+        const alpha = Math.max(0, (p.life / p.maxLife) * 0.45);
+        ctx.fillStyle = isAwt ? `rgba(210,175,130,${alpha})` : `rgba(175,145,105,${alpha})`;
+        ctx.beginPath();
+        ctx.arc(px, py, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Horses (sorted far-to-near so nearer horses overlap properly)
+      const drawOrder = [..._rs.horses].sort((a, b) => a.lane - b.lane);
+      drawOrder.forEach(h => {
+        const hx = (h.distM - camLeftM) * pxPerM;
+        const hy = turfTop + 22 + h.lane * 19.5;
+        if (hx < -60 || hx > W + 60) return;
+        rsDrawRealisticHorse(ctx, hx, hy, h, h.no === _rs.focusNo);
+      });
+
+      // 5. Final 400m Sprint broadcast motion speed lines
+      if (remM <= 400 && _rs.running && !_rs.finished) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        ctx.lineWidth = 1.5;
+        for (let i = 0; i < 8; i++) {
+          const sx = ((i * 157 - _rs.elapsed * 900) % W + W) % W;
+          const sy = turfTop + 14 + i * 17;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(sx - 55, sy);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 6. AUTHENTIC TV LIVE BROADCAST HUD OVERLAY
+      // Top-left TV Scorebug (● LIVE | Venue/Race | Clock | Remaining)
+      const bugX = 12, bugY = 10;
+      ctx.fillStyle = "rgba(9,15,29,0.88)";
+      ctx.strokeStyle = "rgba(148,163,184,0.35)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(bugX, bugY, 322, 30, 6) : ctx.rect(bugX, bugY, 322, 30);
+      ctx.fill();
+      ctx.stroke();
+
+      // Pulsing red LIVE badge
+      const pulse = 0.55 + 0.45 * Math.sin(performance.now() * 0.008);
+      ctx.fillStyle = `rgba(225,29,72,${_rs.running ? (0.75 + pulse * 0.25) : 0.7})`;
+      ctx.fillRect(bugX + 6, bugY + 6, 52, 18);
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(bugX + 15, bugY + 15, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = "bold 10px monospace";
+      ctx.fillText(_rs.finished ? "FIN" : "LIVE", bugX + 22, bugY + 18.5);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 11.5px sans-serif";
+      const curRaceObj = (typeof getCurrentRace === "function") ? getCurrentRace() : null;
+      const rNoLbl = curRaceObj ? `R${curRaceObj.raceNo}` : "";
+      ctx.fillText(`${_rs.venue === "HV" ? "跑馬地" : "沙田"} ${rNoLbl} · ${_rs.distance}m`, bugX + 66, bugY + 19);
+
+      // Clock
+      ctx.fillStyle = "#fde047";
+      ctx.font = "bold 12px monospace";
+      ctx.fillText(rsFormatTvClock(_rs.elapsed), bugX + 186, bugY + 19);
+
+      // Remaining distance pill
+      ctx.fillStyle = remM <= 400 ? "#e11d48" : "#0ea5e9";
+      ctx.fillRect(bugX + 242, bugY + 5, 72, 20);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 10.5px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(_rs.finished ? "已衝線" : `餘 ${remM}m`, bugX + 278, bugY + 18.5);
+      ctx.textAlign = "left";
+
+      // Top-right Channel Watermark
+      ctx.fillStyle = "rgba(9,15,29,0.72)";
+      ctx.fillRect(W - 146, 10, 134, 24);
+      ctx.fillStyle = "#22d3ee";
+      ctx.font = "bold 10.5px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`勝慾強 HD · 步速${_rs.expectedPace}`, W - 79, 26);
+      ctx.textAlign = "left";
+
+      // Sectional flash pill at 800m / 400m
+      if (_rs.running && ((remM <= 810 && remM >= 775) || (remM <= 410 && remM >= 375))) {
+        const secLbl = remM >= 600 ? `最後 800m 分段 · ${rsFormatTvClock(_rs.elapsed)}` : `進入最後直路 400m · ${rsFormatTvClock(_rs.elapsed)}`;
+        ctx.fillStyle = "rgba(245,158,11,0.92)";
+        ctx.fillRect(W * 0.5 - 108, 48, 216, 22);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(secLbl, W * 0.5, 63);
+        ctx.textAlign = "left";
+      }
+
+      // Bottom TV Running Order Ribbon (Top 6 live runners + gap in lengths + ⚠️受困 flash)
+      const ribH = 30;
+      const ribY = H - ribH;
+      ctx.fillStyle = "rgba(6,12,24,0.92)";
+      ctx.fillRect(0, ribY, W, ribH);
+      ctx.fillStyle = "#06b6d4";
+      ctx.fillRect(0, ribY, W, 2);
+
+      const liveOrder = [..._rs.horses].sort((a, b) => {
+        if (a.finished && b.finished) return a.finishTime - b.finishTime;
+        if (a.finished) return -1;
+        if (b.finished) return 1;
+        return b.distM - a.distM;
+      }).slice(0, 6);
+
+      const slotW = W / Math.max(1, liveOrder.length);
+      const leadD = liveOrder[0] ? liveOrder[0].distM : 0;
+      liveOrder.forEach((h, idx) => {
+        const sx = idx * slotW;
+        if (idx > 0) {
+          ctx.fillStyle = "rgba(148,163,184,0.22)";
+          ctx.fillRect(sx, ribY + 5, 1, ribH - 10);
+        }
+        // Highlight silk bar
+        ctx.fillStyle = h.silkPrimary;
+        ctx.fillRect(sx + 6, ribY + 6, 4, 18);
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "bold 10px monospace";
+        ctx.fillText(`${idx + 1}`, sx + 14, ribY + 19);
+        ctx.fillStyle = h.currentlyBoxed ? "#fcd34d" : "#f8fafc";
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillText(`#${h.no} ${String(h.name).slice(0, 4)}`, sx + 26, ribY + 19);
+        const gapL = Math.max(0, (leadD - h.distM) / 2.4);
+        ctx.fillStyle = h.currentlyBoxed ? "#f59e0b" : (idx === 0 ? "#34d399" : "#94a3b8");
+        ctx.font = "bold 9.5px monospace";
+        ctx.textAlign = "right";
+        ctx.fillText(h.currentlyBoxed ? "⚠️受困" : (idx === 0 ? "領先" : `+${gapL.toFixed(1)}L`), sx + slotW - 8, ribY + 19);
+        ctx.textAlign = "left";
+      });
+    }
+
+    function rsDrawRealisticHorse(ctx, x, y, h, isFocus) {
+      const stride = Math.sin(h.phase);
+      const stride2 = Math.cos(h.phase);
+      const bob = Math.abs(stride) * 3.5;
+
+      ctx.save();
+      ctx.translate(x, y - bob);
+
+      if (isFocus) {
+        ctx.strokeStyle = "rgba(34,211,238,0.92)";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.ellipse(0, 12 + bob, 26, 8, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "rgba(0,0,0,0.34)";
+      ctx.beginPath();
+      ctx.ellipse(-1, 16 + bob, 19, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#24130a";
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      const backA = stride * 12;
+      const frontA = -stride2 * 13;
+      ctx.beginPath();
+      ctx.moveTo(-12, 2); ctx.lineTo(-16 + backA * 0.6, 14);
+      ctx.moveTo(-8, 2); ctx.lineTo(-10 - backA * 0.5, 14);
+      ctx.moveTo(10, 1); ctx.lineTo(14 + frontA * 0.6, 14);
+      ctx.moveTo(7, 1); ctx.lineTo(10 - frontA * 0.5, 14);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#1c120d";
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(-15, -3);
+      ctx.quadraticCurveTo(-24, -1 + stride2 * 4, -27, 4 + stride * 3);
+      ctx.stroke();
+
+      ctx.fillStyle = h.coat;
+      ctx.beginPath();
+      ctx.ellipse(0, -1, 17, 7.5, -0.05, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(10, -4);
+      ctx.lineTo(19, -15 + bob * 0.25);
+      ctx.lineTo(23, -12 + bob * 0.25);
+      ctx.lineTo(16, 1);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(22, -13 + bob * 0.25, 6, 3.2, 0.35, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.strokeStyle = h.silkPrimary;
+      ctx.lineWidth = 1.2;
+      ctx.fillRect(-7, -7, 12, 9);
+      ctx.strokeRect(-7, -7, 12, 9);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 7.5px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(String(h.no), -1, 0);
+
+      ctx.fillStyle = h.silkPrimary;
+      ctx.beginPath();
+      ctx.ellipse(2, -12, 6, 4.2, 0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = h.silkSecondary;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(5, -12); ctx.lineTo(12, -10);
+      ctx.stroke();
+      if (_rs.distance - h.distM < 300 && !h.finished) {
+        ctx.strokeStyle = "#f8fafc";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, -13); ctx.lineTo(-9, -18 + stride * 5);
+        ctx.stroke();
+      }
+      ctx.fillStyle = h.silkSecondary;
+      ctx.beginPath();
+      ctx.arc(8, -16, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (h.currentlyBoxed) {
+        ctx.fillStyle = "rgba(245,158,11,0.95)";
+        ctx.strokeStyle = "#78350f";
+        ctx.lineWidth = 1;
+        ctx.fillRect(-16, -34, 32, 12);
+        ctx.strokeRect(-16, -34, 32, 12);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 8px sans-serif";
+        ctx.fillText("⚠️受困", 0, -25);
+      }
+
+      ctx.textAlign = "left";
+      ctx.restore();
+    }
+
+    // ---- OFFICIAL HKJC TRACK DIAGRAM GEOMETRY (MATCHES USER DIAGRAM EXACTLY) ----
+    // Sha Tin Turf: 1,899m oval, 430m straight, W at left-west of bottom straight,
+    //               TOP-LEFT chute (1800M, 1600M), back straight (1400M, 1200M),
+    //               bottom home straight (2000M, 2200M, 2400M), BOTTOM-RIGHT chute (1000M).
+    // Sha Tin AWT:  1,560m oval, 365m straight, 22.8m width, W at left-west of bottom straight,
+    //               back straight (1200M, 2400M), bottom home straight (1650M, 1800M, 2000M).
+    function rsGetStTurfLayout() {
+      // Shared coordinate space matching official diagram (clockwise, bottom straight right→left)
+      return {
+        yTop: -115, yBot: 115,
+        xLeft: -175, xRight: 175,
+        rx: 122, ry: 115,
+        xWin: -158,          // Red "W" winning post near west exit of bottom straight
+        chute1800X: -328,    // Far left tip of top-left chute
+        chute1600X: -242,    // Mid of top-left chute
+        chute1000X: 342,     // Far right tip of bottom-right chute
+        // Reference start positions matching official HKJC diagram
+        starts: {
+          1800: { x: -322, y: -115, dir: "→" },
+          1600: { x: -236, y: -115, dir: "→" },
+          1400: { x: -135, y: -115, dir: "→" },
+          1200: { x: -22,  y: -115, dir: "→" },
+          2000: { x: -45,  y:  115, dir: "←" },
+          2200: { x:  55,  y:  115, dir: "←" },
+          2400: { x: 152,  y:  115, dir: "←" },
+          1000: { x: 335,  y:  115, dir: "←" }
+        }
+      };
+    }
+
+    function rsGetStAwtLayout() {
+      return {
+        yTop: -112, yBot: 112,
+        xLeft: -182, xRight: 182,
+        rx: 125, ry: 112,
+        xWin: -162,
+        starts: {
+          1200: { x: -145, y: -112, dir: "→" },
+          2400: { x:  125, y: -112, dir: "→" },
+          1650: { x:  -48, y:  112, dir: "←" },
+          1800: { x:   58, y:  112, dir: "←" },
+          2000: { x:  155, y:  112, dir: "←" }
+        }
+      };
+    }
+
+    // Build exact horse path for a given Sha Tin race distance (including chutes!)
+    function rsBuildOfficialStPath(isAwt, dist) {
+      const L = isAwt ? rsGetStAwtLayout() : rsGetStTurfLayout();
+      const pts = [];
+      const addLine = (x1, y1, x2, y2, n) => {
+        for (let i = 0; i < n; i++) {
+          const t = i / n;
+          pts.push({ x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t });
+        }
+      };
+      const addArc = (cx, cy, rx, ry, a0, a1, n) => {
+        for (let i = 0; i < n; i++) {
+          const t = i / n;
+          const a = a0 + (a1 - a0) * t;
+          pts.push({ x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry });
+        }
+      };
+
+      // Special 1000m Turf pure straight chute
+      if (!isAwt && dist === 1000) {
+        addLine(L.starts[1000].x, L.yBot, L.xWin, L.yBot, 60);
+        pts.push({ x: L.xWin, y: L.yBot });
+        return rsFinalizePath(pts);
+      }
+
+      const st = L.starts[dist];
+      if (!isAwt && (dist === 1800 || dist === 1600)) {
+        // Starts on top-left chute -> straight along back straight -> east bend -> home straight -> W
+        addLine(st.x, L.yTop, L.xRight, L.yTop, 56);
+        addArc(L.xRight, 0, L.rx, L.ry, -Math.PI * 0.5, Math.PI * 0.5, 44);
+        addLine(L.xRight, L.yBot, L.xWin, L.yBot, 48);
+        pts.push({ x: L.xWin, y: L.yBot });
+        return rsFinalizePath(pts);
+      }
+      if (dist === 1400 || dist === 1200) {
+        // Starts on top back straight -> east bend -> home straight -> W
+        const sx = st ? st.x : (isAwt ? -145 : -22);
+        addLine(sx, L.yTop, L.xRight, L.yTop, 40);
+        addArc(L.xRight, 0, L.rx, L.ry, -Math.PI * 0.5, Math.PI * 0.5, 44);
+        addLine(L.xRight, L.yBot, L.xWin, L.yBot, 48);
+        pts.push({ x: L.xWin, y: L.yBot });
+        return rsFinalizePath(pts);
+      }
+      if (dist >= 1650 && (isAwt || dist >= 2000) && !(isAwt && dist === 2400)) {
+        // Starts on bottom home straight (passes W twice!): st -> W -> west bend -> back straight -> east bend -> W
+        const sx = st ? st.x : -45;
+        addLine(sx, L.yBot, L.xLeft, L.yBot, 16);
+        addArc(L.xLeft, 0, L.rx, L.ry, Math.PI * 0.5, Math.PI * 1.5, 40);
+        addLine(L.xLeft, L.yTop, L.xRight, L.yTop, 44);
+        addArc(L.xRight, 0, L.rx, L.ry, -Math.PI * 0.5, Math.PI * 0.5, 44);
+        addLine(L.xRight, L.yBot, L.xWin, L.yBot, 48);
+        pts.push({ x: L.xWin, y: L.yBot });
+        return rsFinalizePath(pts);
+      }
+      if (isAwt && dist === 2400) {
+        // AWT 2400m starts on right side of back straight -> full lap+ -> W
+        addLine(L.starts[2400].x, L.yTop, L.xRight, L.yTop, 16);
+        addArc(L.xRight, 0, L.rx, L.ry, -Math.PI * 0.5, Math.PI * 0.5, 40);
+        addLine(L.xRight, L.yBot, L.xLeft, L.yBot, 44);
+        addArc(L.xLeft, 0, L.rx, L.ry, Math.PI * 0.5, Math.PI * 1.5, 40);
+        addLine(L.xLeft, L.yTop, L.xRight, L.yTop, 44);
+        addArc(L.xRight, 0, L.rx, L.ry, -Math.PI * 0.5, Math.PI * 0.5, 44);
+        addLine(L.xRight, L.yBot, L.xWin, L.yBot, 48);
+        pts.push({ x: L.xWin, y: L.yBot });
+        return rsFinalizePath(pts);
+      }
+
+      // Fallback loop
+      addLine(L.xLeft, L.yTop, L.xRight, L.yTop, 40);
+      addArc(L.xRight, 0, L.rx, L.ry, -Math.PI * 0.5, Math.PI * 0.5, 40);
+      addLine(L.xRight, L.yBot, L.xWin, L.yBot, 40);
+      pts.push({ x: L.xWin, y: L.yBot });
+      return rsFinalizePath(pts);
+    }
+
+    function rsFinalizePath(pts) {
+      const cum = [0];
+      for (let i = 1; i < pts.length; i++) {
+        cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+      }
+      return { pts, cum, totalPx: cum[cum.length - 1] || 1 };
+    }
+
+    function rsSampleOfficialPath(path, prog) {
+      const targetS = Math.max(0, Math.min(1, prog)) * path.totalPx;
+      const pts = path.pts, cum = path.cum;
+      let idx = 0;
+      while (idx < cum.length - 2 && cum[idx + 1] < targetS) idx++;
+      const seg = cum[idx + 1] - cum[idx];
+      const t = seg > 1e-6 ? Math.max(0, Math.min(1, (targetS - cum[idx]) / seg)) : 0;
+      const x = pts[idx].x + (pts[idx + 1].x - pts[idx].x) * t;
+      const y = pts[idx].y + (pts[idx + 1].y - pts[idx].y) * t;
+      const tx = pts[idx + 1].x - pts[idx].x;
+      const ty = pts[idx + 1].y - pts[idx].y;
+      const tlen = Math.hypot(tx, ty) || 1;
+      return { x, y, nx: ty / tlen, ny: -tx / tlen, tx: tx / tlen, ty: ty / tlen };
+    }
+
+    function rsDrawOverheadCanvas() {
+      const c = document.getElementById("rsOverheadCanvas");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const W = c.width, H = c.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const spec = rsGetRealTrackSpec(_rs.venue, _rs.surface, _rs.distance);
+      const isNight = (spec.venue === "HV");
+      const isST = (spec.venue === "ST");
+
+      // Background infield tone
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.5, 24, W * 0.5, H * 0.5, W * 0.72);
+      if (isNight) {
+        bg.addColorStop(0, "#0f3d28"); bg.addColorStop(1, "#04140d");
+      } else if (spec.isAwt) {
+        bg.addColorStop(0, "#1c2430"); bg.addColorStop(1, "#0b111a");
+      } else {
+        bg.addColorStop(0, "#153d29"); bg.addColorStop(1, "#071f14");
+      }
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Header spec pill inside map
+      ctx.fillStyle = "rgba(9,15,29,0.86)";
+      ctx.fillRect(14, 10, W - 28, 28);
+      ctx.fillStyle = spec.isAwt ? "#fcd34d" : "#86efac";
+      ctx.font = "bold 12.5px monospace";
+      ctx.textAlign = "center";
+      const leadNowHdr = _rs.horses.length ? [..._rs.horses].sort((a, b) => b.distM - a.distM)[0] : null;
+      const remHdr = leadNowHdr ? Math.max(0, Math.round(_rs.distance - leadNowHdr.distM)) : _rs.distance;
+      ctx.fillText(`${spec.name} · 周長${spec.circM}m · 直路${spec.straightM}m · ${spec.dirLabel} ｜ 計時 ${_rs.elapsed.toFixed(1)}s · 餘 ${remHdr}m`, W * 0.5, 29);
+
+      if (isST) {
+        const L = spec.isAwt ? rsGetStAwtLayout() : rsGetStTurfLayout();
+        const racePath = rsBuildOfficialStPath(spec.isAwt, _rs.distance);
+
+        // Fit official diagram bounds including chutes!
+        const minX = spec.isAwt ? -335 : -352;
+        const maxX = spec.isAwt ?  335 :  365;
+        const minY = -155, maxY = 165;
+        const baseSc = Math.min((W - 44) / (maxX - minX), (H - 108) / (maxY - minY));
+        let sc = baseSc;
+        let focusX = (minX + maxX) * 0.5;
+        let focusY = (minY + maxY) * 0.5;
+        if (_rs.overheadZoom === "pack" && _rs.horses.length) {
+          const focusH = (_rs.focusNo != null) ? _rs.horses.find(x => x.no === _rs.focusNo) : null;
+          const leadH = [..._rs.horses].sort((a, b) => b.distM - a.distM)[0];
+          const tH = focusH || leadH;
+          const sPt = rsSampleOfficialPath(racePath, Math.min(1, tH.distM / _rs.distance));
+          sc = baseSc * 2.15;
+          focusX = sPt.x; focusY = sPt.y;
+        }
+        const offX = W * 0.5 - focusX * sc;
+        const offY = H * 0.49 - focusY * sc;
+        const tx = p => ({ x: offX + p.x * sc, y: offY + p.y * sc });
+        const bandW = (_rs.overheadZoom === "pack" ? 66 : 36);
+
+        // Draw creamy infield center matching official diagram
+        ctx.fillStyle = spec.isAwt ? "rgba(245,240,224,0.92)" : "rgba(240,242,218,0.92)";
+        ctx.beginPath();
+        const pTL = tx({ x: L.xLeft, y: L.yTop }), pTR = tx({ x: L.xRight, y: L.yTop });
+        ctx.moveTo(pTL.x, pTL.y);
+        ctx.lineTo(pTR.x, pTR.y);
+        for (let i = 0; i <= 24; i++) {
+          const a = -Math.PI * 0.5 + Math.PI * (i / 24);
+          const tp = tx({ x: L.xRight + Math.cos(a) * L.rx, y: Math.sin(a) * L.ry });
+          ctx.lineTo(tp.x, tp.y);
+        }
+        const pBL = tx({ x: L.xLeft, y: L.yBot });
+        ctx.lineTo(pBL.x, pBL.y);
+        for (let i = 0; i <= 24; i++) {
+          const a = Math.PI * 0.5 + Math.PI * (i / 24);
+          const tp = tx({ x: L.xLeft + Math.cos(a) * L.rx, y: Math.sin(a) * L.ry });
+          ctx.lineTo(tp.x, tp.y);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        // Draw main oval track ribbon
+        ctx.strokeStyle = spec.isAwt ? "#8c5e34" : "#2e9c58";
+        ctx.lineWidth = bandW;
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        const oTL = tx({ x: L.xLeft, y: L.yTop }), oTR = tx({ x: L.xRight, y: L.yTop });
+        ctx.moveTo(oTL.x, oTL.y);
+        ctx.lineTo(oTR.x, oTR.y);
+        for (let i = 0; i <= 28; i++) {
+          const a = -Math.PI * 0.5 + Math.PI * (i / 28);
+          const tp = tx({ x: L.xRight + Math.cos(a) * L.rx, y: Math.sin(a) * L.ry });
+          ctx.lineTo(tp.x, tp.y);
+        }
+        const oBL = tx({ x: L.xLeft, y: L.yBot });
+        ctx.lineTo(oBL.x, oBL.y);
+        for (let i = 0; i <= 28; i++) {
+          const a = Math.PI * 0.5 + Math.PI * (i / 28);
+          const tp = tx({ x: L.xLeft + Math.cos(a) * L.rx, y: Math.sin(a) * L.ry });
+          ctx.lineTo(tp.x, tp.y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+
+        // Draw official Sha Tin Turf CHUTES (1800/1600 top-left + 1000 bottom-right)!
+        if (!spec.isAwt) {
+          ctx.strokeStyle = "#2e9c58";
+          ctx.lineWidth = bandW * 0.72;
+          ctx.lineCap = "butt";
+          const c18 = tx({ x: L.chute1800X, y: L.yTop });
+          const cJ1 = tx({ x: L.xLeft + 10, y: L.yTop });
+          ctx.beginPath(); ctx.moveTo(c18.x, c18.y); ctx.lineTo(cJ1.x, cJ1.y); ctx.stroke();
+
+          const c10 = tx({ x: L.chute1000X, y: L.yBot });
+          const cJ2 = tx({ x: L.xRight - 10, y: L.yBot });
+          ctx.beginPath(); ctx.moveTo(c10.x, c10.y); ctx.lineTo(cJ2.x, cJ2.y); ctx.stroke();
+        }
+
+        // Center official track label
+        const midPt = tx({ x: 0, y: 0 });
+        ctx.fillStyle = spec.isAwt ? "#7c4a1e" : "#1b6b3a";
+        ctx.font = `bold ${Math.round(16 * Math.min(1.3, sc / baseSc))}px sans-serif`;
+        ctx.fillText(spec.isAwt ? "全天候跑道" : "草地跑道", midPt.x, midPt.y + 4);
+        ctx.font = "bold 11px monospace";
+        ctx.fillStyle = "#334155";
+        ctx.fillText(`本場 ${_rs.distance}M · 順時針 ↻`, midPt.x, midPt.y + 24);
+
+        // Draw EVERY official distance start gate tick from HKJC diagram (highlight active distance in GOLD!)
+        Object.entries(L.starts).forEach(([dKey, sInfo]) => {
+          const isCur = Number(dKey) === _rs.distance;
+          const isTop = sInfo.y < 0;
+          const pIn = tx({ x: sInfo.x, y: sInfo.y + (isTop ? -14 : -14) });
+          const pOut = tx({ x: sInfo.x, y: sInfo.y + (isTop ? 14 : 14) });
+          ctx.strokeStyle = isCur ? "#fde047" : "rgba(15,23,42,0.75)";
+          ctx.lineWidth = isCur ? 4 : 2;
+          ctx.beginPath(); ctx.moveTo(pIn.x, pIn.y); ctx.lineTo(pOut.x, pOut.y); ctx.stroke();
+
+          const lblPt = tx({ x: sInfo.x, y: sInfo.y + (isTop ? -26 : 30) });
+          ctx.fillStyle = isCur ? "#fde047" : "rgba(226,232,240,0.85)";
+          ctx.font = isCur ? "bold 11.5px monospace" : "bold 9.5px monospace";
+          ctx.fillText(`${dKey}M`, lblPt.x, lblPt.y);
+
+          if (isCur) {
+            ctx.fillStyle = "#fde047";
+            ctx.font = "bold 10px sans-serif";
+            ctx.fillText(`▼閘箱`, lblPt.x, lblPt.y + (isTop ? -11 : 11));
+          }
+        });
+
+        // Draw iconic red "W" Winning Post marker
+        const wBase = tx({ x: L.xWin, y: L.yBot + 14 });
+        const wTop = tx({ x: L.xWin, y: L.yBot - 44 });
+        ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(wBase.x, wBase.y); ctx.lineTo(wTop.x, wTop.y); ctx.stroke();
+        ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(wTop.x, wTop.y, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#dc2626"; ctx.font = "bold 12px sans-serif";
+        ctx.fillText("W", wTop.x, wTop.y + 4.5);
+
+        // Plot live horses along exact official racePath (including chutes!)
+        _rs.horses.forEach(h => {
+          const prog = Math.min(1, h.distM / _rs.distance);
+          const s = rsSampleOfficialPath(racePath, prog);
+          // Match Side Cam A/B convention: 1疊 (0.3) = inside/infield, 3疊 (2.5) = outside
+          const laneOff = -12 + h.lane * 8.2;
+          const tp = tx({ x: s.x - s.nx * laneOff, y: s.y - s.ny * laneOff });
+          const dotR = _rs.overheadZoom === "pack" ? 13 : 9.8;
+
+          if (h.currentlyBoxed) {
+            ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(tp.x, tp.y, dotR + 4, 0, Math.PI * 2); ctx.stroke();
+          } else if (h.currentlyWide3) {
+            ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.8;
+            ctx.beginPath(); ctx.arc(tp.x, tp.y, dotR + 4, 0, Math.PI * 2); ctx.stroke();
+          } else if (h.no === _rs.focusNo) {
+            ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2.8;
+            ctx.beginPath(); ctx.arc(tp.x, tp.y, dotR + 4, 0, Math.PI * 2); ctx.stroke();
+          }
+
+          ctx.fillStyle = h.silkPrimary; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(tp.x, tp.y, dotR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = _rs.overheadZoom === "pack" ? "bold 11.5px monospace" : "bold 9.5px monospace";
+          ctx.fillText(String(h.no), tp.x, tp.y + 3.5);
+          if (h.currentlyBoxed) {
+            ctx.fillStyle = "#fbbf24"; ctx.font = "bold 9.5px sans-serif";
+            ctx.fillText("⚠️受困", tp.x, tp.y - dotR - 5);
+          } else if (h.currentlyWide3) {
+            ctx.fillStyle = "#7dd3fc"; ctx.font = "bold 9.5px sans-serif";
+            ctx.fillText(`↗${h.lane >= 3.05 ? 4 : 3}疊`, tp.x, tp.y - dotR - 5);
+          }
+        });
+      } else {
+        // Official Happy Valley Turf diagram (matching image_f0327d.png, clockwise ↻)
+        const hvL = rsGetHvTurfLayout();
+        const hvWInfo = rsGetTrackWidthInfo("HV", "草地", _rs.rail);
+        const racePath = rsBuildOfficialHvPath(_rs.distance);
+        let minX = -205, maxX = 215, minY = -128, maxY = 128;
+        const baseSc = Math.min((W - 36) / (maxX - minX), (H - 96) / (maxY - minY));
+        let sc = baseSc;
+        let focusX = (minX + maxX) * 0.5, focusY = (minY + maxY) * 0.5;
+        if (_rs.overheadZoom === "pack" && _rs.horses.length) {
+          const focusH = (_rs.focusNo != null) ? _rs.horses.find(x => x.no === _rs.focusNo) : null;
+          const leadH = [..._rs.horses].sort((a, b) => b.distM - a.distM)[0];
+          const prog = Math.max(0, Math.min(1, (focusH || leadH).distM / Math.max(1, _rs.distance)));
+          const tS = rsSampleOfficialPath(racePath, prog);
+          sc = baseSc * 2.15; focusX = tS.x; focusY = tS.y;
+        }
+        const offX = W * 0.5 - focusX * sc, offY = H * 0.48 - focusY * sc;
+        const tx = p => ({ x: offX + p.x * sc, y: offY + p.y * sc });
+
+        // Draw track band scaled visually by actual rail width (19.5m C+3 narrower than 30.5m A)
+        const bandPx = Math.max(14, (hvWInfo.widthM / 30.5) * 28 * (sc / baseSc));
+        ctx.beginPath();
+        hvL.loop.forEach((p, idx) => { const tp = tx(p); if (idx === 0) ctx.moveTo(tp.x, tp.y); else ctx.lineTo(tp.x, tp.y); });
+        ctx.closePath();
+        ctx.fillStyle = "rgba(241,238,214,0.92)";
+        ctx.fill();
+        ctx.strokeStyle = "#15803d";
+        ctx.lineWidth = bandPx + 6;
+        ctx.lineJoin = "round";
+        ctx.stroke();
+        ctx.strokeStyle = "#22c55e";
+        ctx.lineWidth = bandPx;
+        ctx.stroke();
+
+        // Draw active race path highlight
+        ctx.beginPath();
+        racePath.pts.forEach((p, idx) => { const tp = tx(p); if (idx === 0) ctx.moveTo(tp.x, tp.y); else ctx.lineTo(tp.x, tp.y); });
+        ctx.strokeStyle = "rgba(253,224,71,0.55)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Winning post W (red circle with black stem perpendicular to straight)
+        const wp = hvL.loop[hvL.winIdx];
+        const wpNext = hvL.loop[(hvL.winIdx + 1) % hvL.loop.length];
+        const wdx = wpNext.x - wp.x, wdy = wpNext.y - wp.y;
+        const wlen = Math.hypot(wdx, wdy) || 1;
+        const wnx = wdy / wlen, wny = -wdx / wlen;
+        const wIn = tx({ x: wp.x + wnx * 32, y: wp.y + wny * 32 });
+        const wOut = tx({ x: wp.x - wnx * 16, y: wp.y - wny * 16 });
+        ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.moveTo(wOut.x, wOut.y); ctx.lineTo(wIn.x, wIn.y); ctx.stroke();
+        ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(wIn.x, wIn.y, 11.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#dc2626"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("W", wIn.x, wIn.y + 4);
+
+        // Mark all official HV start gates (1000M, 1200M, 1650M, 1800M, 2200M, 2400M)
+        Object.entries(hvL.starts).forEach(([dStr, info]) => {
+          const isAct = Number(dStr) === _rs.distance;
+          const p = hvL.loop[info.idx];
+          const pN = hvL.loop[(info.idx + 1) % hvL.loop.length];
+          const dx = pN.x - p.x, dy = pN.y - p.y;
+          const ln = Math.hypot(dx, dy) || 1;
+          const nx = dy / ln, ny = -dx / ln; // points inward
+          const p1 = tx({ x: p.x - nx * 16, y: p.y - ny * 16 });
+          const p2 = tx({ x: p.x + nx * 16, y: p.y + ny * 16 });
+          ctx.strokeStyle = isAct ? "#fde047" : "#0f172a";
+          ctx.lineWidth = isAct ? 4 : 2.2;
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+          const pLbl = tx({ x: p.x - nx * 32, y: p.y - ny * 32 });
+          ctx.fillStyle = isAct ? "#fde047" : "#e2e8f0";
+          ctx.font = isAct ? "bold 11.5px monospace" : "bold 9.5px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(isAct ? `▼${info.label}閘箱` : `${info.label}${info.dir}`, pLbl.x, pLbl.y + 3);
+        });
+
+        // Center label showing official width, straight length & congestion factor
+        const ctr = tx({ x: 0, y: -2 });
+        ctx.fillStyle = "#14532d"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(`跑馬地草地 ${hvWInfo.rail}賽道 · ${_rs.distance}m`, ctr.x, ctr.y - 6);
+        ctx.font = "bold 10.5px monospace"; ctx.fillStyle = "#166534";
+        ctx.fillText(`直路 ${hvWInfo.straightM}m · 闊度 ${hvWInfo.widthM}m · 塞車 ${hvWInfo.narrowFactor.toFixed(2)}×`, ctr.x, ctr.y + 12);
+
+        // Draw horses running along official HV path
+        _rs.horses.forEach(h => {
+          const prog = Math.max(0, Math.min(1, h.distM / Math.max(1, _rs.distance)));
+          const s = rsSampleOfficialPath(racePath, prog);
+          const laneOff = -8 + h.lane * 5.8;
+          const tp = tx({ x: s.x - s.nx * laneOff, y: s.y - s.ny * laneOff });
+          const dotR = _rs.overheadZoom === "pack" ? 13 : 9.8;
+          if (h.currentlyBoxed) {
+            ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(tp.x, tp.y, dotR + 4, 0, Math.PI * 2); ctx.stroke();
+          } else if (h.currentlyWide3) {
+            ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.8;
+            ctx.beginPath(); ctx.arc(tp.x, tp.y, dotR + 4, 0, Math.PI * 2); ctx.stroke();
+          } else if (h.no === _rs.focusNo) {
+            ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2.8;
+            ctx.beginPath(); ctx.arc(tp.x, tp.y, dotR + 4, 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.fillStyle = h.silkPrimary; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(tp.x, tp.y, dotR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = _rs.overheadZoom === "pack" ? "bold 11.5px monospace" : "bold 9px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(String(h.no), tp.x, tp.y + 3.2);
+          if (h.currentlyBoxed) {
+            ctx.fillStyle = "#fbbf24"; ctx.font = "bold 9.5px sans-serif";
+            ctx.fillText("⚠️受困", tp.x, tp.y - dotR - 5);
+          } else if (h.currentlyWide3) {
+            ctx.fillStyle = "#7dd3fc"; ctx.font = "bold 9.5px sans-serif";
+            ctx.fillText(`↗${h.lane >= 3.05 ? 4 : 3}疊`, tp.x, tp.y - dotR - 5);
+          }
+        });
+      }
+
+      // Bottom live running-order ribbon (Top 6)
+      const ribH = 34, ribY = H - ribH;
+      ctx.fillStyle = "rgba(6,12,24,0.93)";
+      ctx.fillRect(0, ribY, W, ribH);
+      ctx.fillStyle = "#10b981";
+      ctx.fillRect(0, ribY, W, 2);
+      const liveOrd = [..._rs.horses].sort((a, b) => (a.finished && b.finished) ? a.finishTime - b.finishTime : (a.finished ? -1 : (b.finished ? 1 : b.distM - a.distM))).slice(0, 6);
+      const slotW = W / Math.max(1, liveOrd.length);
+      const leadD = liveOrd[0] ? liveOrd[0].distM : 0;
+      ctx.textAlign = "left";
+      liveOrd.forEach((h, idx) => {
+        const sx = idx * slotW;
+        if (idx > 0) { ctx.fillStyle = "rgba(148,163,184,0.22)"; ctx.fillRect(sx, ribY + 6, 1, ribH - 12); }
+        ctx.fillStyle = h.silkPrimary; ctx.fillRect(sx + 8, ribY + 7, 5, 20);
+        ctx.fillStyle = "#94a3b8"; ctx.font = "bold 11px monospace";
+        ctx.fillText(`${idx + 1}`, sx + 18, ribY + 21);
+        ctx.fillStyle = h.currentlyBoxed ? "#fcd34d" : (h.currentlyWide3 ? "#7dd3fc" : "#f8fafc");
+        ctx.font = "bold 12px sans-serif";
+        ctx.fillText(`#${h.no} ${String(h.name).slice(0, 4)}`, sx + 32, ribY + 21);
+        const gapL = Math.max(0, (leadD - h.distM) / 2.4);
+        ctx.fillStyle = h.currentlyBoxed ? "#f59e0b" : (h.currentlyWide3 ? "#38bdf8" : (idx === 0 ? "#34d399" : "#94a3b8"));
+        ctx.font = "bold 11px monospace"; ctx.textAlign = "right";
+        ctx.fillText(h.currentlyBoxed ? "⚠️受困" : (h.currentlyWide3 ? `↗${h.lane >= 3.05 ? 4 : 3}疊` : (idx === 0 ? "領先" : `+${gapL.toFixed(1)}L`)), sx + slotW - 10, ribY + 21);
+        ctx.textAlign = "left";
+      });
+    }
+
+    function rsDrawPatrolCanvas() {
+      const c = document.getElementById("rsPatrolCanvas");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const W = c.width, H = c.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const isNight = (_rs.venue === "HV");
+      const isAwt = /泥|AWT|All Weather/i.test(_rs.surface);
+      const spec = rsGetRealTrackSpec(_rs.venue, _rs.surface, _rs.distance);
+      const curveAmt = spec.isStraight1000 ? 0 : (_rs.camCurveSmooth || 0);
+      const inTurn = Math.abs(curveAmt) > 0.12;
+      const lead = _rs.horses.length ? [..._rs.horses].sort((a, b) => b.distM - a.distM)[0] : null;
+      const focusH = (_rs.focusNo != null) ? _rs.horses.find(x => x.no === _rs.focusNo) : null;
+      const camDist = (focusH || lead) ? (focusH || lead).distM : 0;
+      const remM = lead ? Math.max(0, Math.round(_rs.distance - lead.distM)) : _rs.distance;
+      const viewMeters = (remM < 400 && _rs.running) ? 66 : 82;
+      const pxPerM = W / viewMeters;
+      const camLeftM = camDist - viewMeters * 0.62;
+
+      // Sweeping parallax pan boosted during bends
+      const panShift = (_rs.camBgPan || 0) * 140;
+
+      // Helper: directional curve matching REAL HKJC clockwise RIGHT-hand turn!
+      // When rounding a right-hand bend clockwise (running left→right into home straight/back straight):
+      // right-side exit curves away/down into the turn while left entry rises smoothly from the bend!
+      const railYBase = H * 0.50;
+      const curveDropAtX = (x) => {
+        if (!inTurn) return 0;
+        const u = x / W; // 0 (left) -> 1 (right)
+        // Smooth directional S/arc matching right-hand clockwise bend (positive curveAmt = right turn)
+        return curveAmt * ((u - 0.25) * 42 + Math.pow(Math.max(0, u - 0.15), 2) * 58);
+      };
+
+      // 1. Sky / Night Floodlit Backdrop
+      const sky = ctx.createLinearGradient(0, 0, 0, H * 0.55);
+      if (isNight) {
+        sky.addColorStop(0, "#050b1f");
+        sky.addColorStop(0.55, "#0d1f40");
+        sky.addColorStop(1, "#1e3a5f");
+      } else {
+        sky.addColorStop(0, "#176298");
+        sky.addColorStop(0.55, "#4fa2db");
+        sky.addColorStop(1, "#cde8f8");
+      }
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H * 0.58);
+
+      if (isNight) {
+        const cityShift = -((camDist * 1.4) + panShift) % W;
+        for (let bx = cityShift - 180; bx < W + 180; bx += 46) {
+          const bh = 36 + Math.abs(Math.sin(bx * 0.047)) * 66;
+          ctx.fillStyle = "#0a152e";
+          ctx.fillRect(bx, H * 0.48 - bh, 36, bh + 30);
+          ctx.fillStyle = "rgba(253,224,71,0.38)";
+          for (let wy = 0; wy < Math.floor(bh / 10); wy++) {
+            if ((Math.round(bx) + wy * 7) % 3 !== 0) {
+              ctx.fillRect(bx + 6, H * 0.48 - bh + 8 + wy * 9, 5, 4);
+              ctx.fillRect(bx + 20, H * 0.48 - bh + 8 + wy * 9, 5, 4);
+            }
+          }
+        }
+        const towerShift = -((camDist * 3.0) + panShift * 1.4) % 280;
+        for (let tx = towerShift - 280; tx < W + 280; tx += 280) {
+          ctx.fillStyle = "#475569";
+          ctx.fillRect(tx, H * 0.10, 5, H * 0.36);
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillRect(tx - 15, H * 0.08, 35, 10);
+          const lg = ctx.createRadialGradient(tx + 2, H * 0.10, 5, tx + 2, H * 0.10, 110);
+          lg.addColorStop(0, "rgba(255,252,235,0.48)");
+          lg.addColorStop(1, "rgba(220,240,255,0)");
+          ctx.fillStyle = lg;
+          ctx.beginPath(); ctx.arc(tx + 2, H * 0.10, 110, 0, Math.PI * 2); ctx.fill();
+        }
+      } else {
+        _rs.clouds.forEach(cl => {
+          const cx = ((cl.x * W - panShift * 0.25) % W + W) % W;
+          const cy = cl.y * H;
+          ctx.fillStyle = "rgba(255,255,255,0.78)";
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, 34 * cl.s, 11 * cl.s, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx + 22 * cl.s, cy + 3 * cl.s, 22 * cl.s, 8 * cl.s, 0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        const hillShift = ((camDist * 0.7) + panShift * 0.5) % W;
+        ctx.fillStyle = "#4e7c74";
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.48);
+        for (let x = -40; x <= W + 60; x += 48) {
+          const t = (x + hillShift) * 0.011;
+          ctx.lineTo(x, H * 0.30 - Math.sin(t) * 26 - Math.cos(t * 1.9) * 12);
+        }
+        ctx.lineTo(W, H * 0.56); ctx.lineTo(0, H * 0.56); ctx.closePath(); ctx.fill();
+      }
+
+      // 2. Curved Grandstand facade (extend cleanly down behind turf so zero white gap ever shows!)
+      ctx.fillStyle = isNight ? "#1e293b" : "#dce3ea";
+      ctx.beginPath();
+      ctx.moveTo(0, H * 0.34 + curveDropAtX(0));
+      for (let x = 0; x <= W; x += 40) ctx.lineTo(x, H * 0.34 + curveDropAtX(x));
+      ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+
+      // Grandstand roof strip
+      ctx.strokeStyle = isNight ? "#f59e0b" : "#0ea5e9";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 32) {
+        const y = H * 0.34 + curveDropAtX(x);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // 3. Curved Turf / AWT Surface
+      const turfGrad = ctx.createLinearGradient(0, railYBase, 0, H);
+      if (isAwt) {
+        turfGrad.addColorStop(0, "#b08b63"); turfGrad.addColorStop(1, "#7c5b37");
+      } else if (isNight) {
+        turfGrad.addColorStop(0, "#1d6e35"); turfGrad.addColorStop(1, "#124722");
+      } else {
+        turfGrad.addColorStop(0, "#2f8a42"); turfGrad.addColorStop(1, "#1e612d");
+      }
+      ctx.fillStyle = turfGrad;
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 28) {
+        const y = railYBase + curveDropAtX(x);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+
+      // Moving mowed turf stripes following bend
+      const stripeM = 8;
+      const firstStripe = Math.floor(camLeftM / stripeM) * stripeM;
+      for (let m = firstStripe; m < camLeftM + viewMeters + stripeM; m += stripeM) {
+        if ((Math.floor(m / stripeM) & 1) === 0) {
+          const sx = (m - camLeftM) * pxPerM;
+          ctx.fillStyle = isAwt ? "rgba(255,235,205,0.06)" : "rgba(255,255,255,0.055)";
+          ctx.fillRect(sx, railYBase + curveDropAtX(sx), stripeM * pxPerM, H - railYBase);
+        }
+      }
+
+      // Curved white inner running rail + posts
+      ctx.strokeStyle = "#f8fafc";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 24) {
+        const y = railYBase + curveDropAtX(x);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      const firstPost = Math.floor(camLeftM / 4) * 4;
+      for (let p = firstPost; p < camLeftM + viewMeters + 4; p += 4) {
+        const px = (p - camLeftM) * pxPerM;
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillRect(px - 1, railYBase + curveDropAtX(px), 2.5, 13);
+      }
+
+      // Foreground white inner rail line (B位 = 內欄)
+      ctx.strokeStyle = "rgba(248,250,252,0.85)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, H - 28); ctx.lineTo(W, H - 28);
+      ctx.stroke();
+
+      // Subtle lane lines (top A位外疊 -> bottom B位內欄)
+      for (let ln = 1; ln <= 3; ln++) {
+        ctx.strokeStyle = ln === 2 ? "rgba(56,189,248,0.28)" : "rgba(255,255,255,0.12)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 32) {
+          const y = railYBase + curveDropAtX(x) + 18 + ln * 34;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      // Distance poles (200m)
+      for (let dm = 200; dm < _rs.distance; dm += 200) {
+        const remP = _rs.distance - dm;
+        const px = (dm - camLeftM) * pxPerM;
+        if (px > -30 && px < W + 30) {
+          const py = railYBase + curveDropAtX(px);
+          ctx.fillStyle = "#f59e0b"; ctx.fillRect(px - 2, py - 28, 4, 30);
+          ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(px, py - 32, 11, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#0f172a"; ctx.font = "bold 9px monospace"; ctx.textAlign = "center";
+          ctx.fillText(String(remP), px, py - 29); ctx.textAlign = "left";
+        }
+      }
+
+      // Finish Line Gantry
+      const finX = (_rs.distance - camLeftM) * pxPerM;
+      if (finX > -60 && finX < W + 60) {
+        const fTop = railYBase + curveDropAtX(finX);
+        for (let fy = fTop; fy < H - 30; fy += 10) {
+          ctx.fillStyle = ((fy / 10) % 2 === 0) ? "#ffffff" : "#0f172a";
+          ctx.fillRect(finX - 3, fy, 6, 10);
+        }
+        ctx.fillStyle = "#e11d48"; ctx.fillRect(finX - 3, fTop - 62, 6, 62);
+        ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 2;
+        ctx.fillRect(finX - 24, fTop - 80, 48, 20); ctx.strokeRect(finX - 24, fTop - 80, 48, 20);
+        ctx.fillStyle = "#be123c"; ctx.font = "bold 9.5px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("終點", finX, fTop - 66); ctx.textAlign = "left";
+      }
+
+      // Subtle A/B orientation labels on track edges matching real broadcast:
+      // A位 (top/far near grandstand) = 外疊 (3/4疊) ｜ B位 (bottom/near camera) = 內欄 (1疊)
+      ctx.fillStyle = "rgba(125,211,252,0.8)";
+      ctx.font = "bold 10.5px sans-serif";
+      ctx.fillText("A位 · 外疊 (3疊/4疊)", 12, railYBase + curveDropAtX(12) + 18);
+      ctx.fillStyle = "rgba(253,224,71,0.9)";
+      ctx.fillText("B位 · 內欄 (1疊貼欄)", 12, H - 34);
+
+      // Draw horses far-to-near: DESCENDING by lane so A位(外疊/far) draws behind, B位(內欄/near) draws in front!
+      const drawOrder = [..._rs.horses].sort((a, b) => b.lane - a.lane);
+      drawOrder.forEach(h => {
+        const hx = (h.distM - camLeftM) * pxPerM;
+        if (hx < -55 || hx > W + 55) return;
+        // Map lane 0.3 (內欄 B位) -> bottom foreground; lane 2.8 (外疊 A位) -> top near far fence
+        const trackBottomOffset = 152;
+        const hy = railYBase + curveDropAtX(hx) + Math.max(26, trackBottomOffset - h.lane * 42);
+        rsDrawRealisticHorse(ctx, hx, hy, h, h.no === _rs.focusNo);
+        if (h.currentlyWide3) {
+          ctx.fillStyle = "rgba(14,165,233,0.92)";
+          ctx.fillRect(hx - 15, hy - 34, 30, 12);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 8.5px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(`${h.lane >= 3.05 ? 4 : 3}疊`, hx, hy - 25);
+          ctx.textAlign = "left";
+        }
+      });
+
+      // TV Live Broadcast HUD Overlay
+      ctx.fillStyle = "rgba(9,15,29,0.86)";
+      ctx.fillRect(10, 10, 270, 26);
+      const pulse = 0.55 + 0.45 * Math.sin(performance.now() * 0.008);
+      ctx.fillStyle = `rgba(225,29,72,${_rs.running ? pulse : 0.7})`;
+      ctx.beginPath(); ctx.arc(22, 23, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#f8fafc"; ctx.font = "bold 10.5px monospace";
+      ctx.fillText(`LIVE · ${_rs.venue} ${_rs.distance}m · ${rsFormatTvClock(_rs.elapsed)} · 餘${remM}m`, 32, 27);
+
+      const turnPct = Math.round(Math.min(100, Math.abs(curveAmt) * 100));
+      ctx.fillStyle = inTurn ? "rgba(245,158,11,0.92)" : "rgba(16,185,129,0.85)";
+      ctx.fillRect(10, 42, inTurn ? 124 : 92, 19);
+      ctx.fillStyle = "#0f172a"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(inTurn ? (spec.venue === "HV" ? `↻ 右急彎 ${turnPct}%` : `↻ 右轉彎 ${turnPct}%`) : "→ 直路段", inTurn ? 72 : 56, 55);
+      ctx.textAlign = "left";
+
+      // Bottom slim TV ribbon (Top 4 runners)
+      const ribH = 26, ribY = H - ribH;
+      ctx.fillStyle = "rgba(6,12,24,0.92)";
+      ctx.fillRect(0, ribY, W, ribH);
+      ctx.fillStyle = "#06b6d4"; ctx.fillRect(0, ribY, W, 2);
+      const liveTop = [..._rs.horses].sort((a, b) => (a.finished && b.finished) ? a.finishTime - b.finishTime : (a.finished ? -1 : (b.finished ? 1 : b.distM - a.distM))).slice(0, 4);
+      const slotW = W / Math.max(1, liveTop.length);
+      const leadD = liveTop[0] ? liveTop[0].distM : 0;
+      liveTop.forEach((h, idx) => {
+        const sx = idx * slotW;
+        if (idx > 0) { ctx.fillStyle = "rgba(148,163,184,0.2)"; ctx.fillRect(sx, ribY + 5, 1, ribH - 10); }
+        ctx.fillStyle = h.silkPrimary; ctx.fillRect(sx + 6, ribY + 5, 4, 16);
+        ctx.fillStyle = "#f8fafc"; ctx.font = "bold 10.5px sans-serif";
+        ctx.fillText(`${idx + 1}. #${h.no} ${String(h.name).slice(0, 3)}`, sx + 14, ribY + 17);
+        const gapL = Math.max(0, (leadD - h.distM) / 2.4);
+        ctx.fillStyle = h.currentlyBoxed ? "#f59e0b" : (h.currentlyWide3 ? "#38bdf8" : (idx === 0 ? "#34d399" : "#94a3b8"));
+        ctx.font = "bold 9.5px monospace"; ctx.textAlign = "right";
+        const extraTxt = (h.extraMeters >= 0.3) ? ` +${h.extraMeters.toFixed(1)}m` : "";
+        ctx.fillText(h.currentlyBoxed ? "⚠️受困" : (h.currentlyWide3 ? `↗${h.lane >= 3.05 ? 4 : 3}疊${extraTxt}` : (idx === 0 ? `領先${extraTxt}` : `+${gapL.toFixed(1)}L${extraTxt}`)), sx + slotW - 6, ribY + 17);
+        ctx.textAlign = "left";
+      });
+    }
+
+    function rsRenderReportTable() {
+      const wrap = document.getElementById("rsReportWrap");
+      const chips = document.getElementById("rsSummaryChips");
+      if (!wrap) return;
+      if (!_rs.horses.length) {
+        wrap.innerHTML = '<div class="text-xs text-slate-400 py-4 text-center">尚未載入當前場次馬匹資料。</div>';
+        return;
+      }
+
+      const sorted = [..._rs.horses].sort((a, b) => {
+        if (a.finished && b.finished) return a.finishTime - b.finishTime;
+        if (a.finished) return -1;
+        if (b.finished) return 1;
+        return b.distM - a.distM;
+      });
+
+      const win = sorted[0];
+      const w3BendList = sorted.filter(h => h.bend3WideSec >= 0.8 || h.wideMeters >= 2.5);
+      const bxList = sorted.filter(h => h.boxedTimer >= 0.4);
+      if (chips) {
+        chips.innerHTML = `
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono">冠軍：#${win.no} ${win.name}</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">⚠️ 400m受困：${bxList.length}匹</span>
+          <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30 font-mono">↗ 彎位3疊耗體：${w3BendList.length}匹</span>
+        `;
+      }
+
+      let rowsHtml = sorted.map((h, idx) => {
+        const simT = h.finished ? h.finishTime : (_rs.elapsed > 0 ? (_rs.elapsed * (_rs.distance / Math.max(10, h.distM))) : h.idealTimeSec);
+        const lossSec = simT - h.idealTimeSec;
+        const isBoxed400 = h.boxedTimer >= 0.4;
+        const isW3Heavy = h.bend3WideSec >= 0.8 || h.wideMeters >= 2.5;
+        const isW3Light = h.wide3Timer >= 0.6;
+        const stamPct = Math.round(Math.max(0, Math.min(100, (h.stamina || 0) * 100)));
+
+        let tag = '<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">✓ 順暢發揮</span>';
+        if (isBoxed400) {
+          tag = `<span class="px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/50 text-[10px] font-bold">⚠️ 400m受困 (${h.boxedTimer.toFixed(1)}s)</span>`;
+        } else if (isW3Heavy) {
+          tag = `<span class="px-2 py-0.5 rounded-full bg-sky-500/25 text-sky-200 border border-sky-400/50 text-[10px] font-bold">↗ 彎位${h.wide3MaxLane >= 4 ? '4疊' : '3疊'}耗體</span>`;
+        } else if (isW3Light) {
+          tag = '<span class="px-2 py-0.5 rounded-full bg-sky-900/50 text-sky-300 border border-sky-500/30 text-[10px] font-bold">↗ 略走3疊</span>';
+        } else if (lossSec < -0.15) {
+          tag = '<span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/40 text-[10px] font-bold">🔥 超額發揮</span>';
+        }
+
+        return `<tr class="border-b border-slate-800/70 hover:bg-slate-800/40 cursor-pointer ${isBoxed400 ? 'bg-amber-950/15' : (isW3Heavy ? 'bg-sky-950/15' : '')}" onclick="rsFocusHorse(${h.no})">
+          <td class="py-1.5 px-2 font-mono font-bold text-slate-300">${idx + 1}</td>
+          <td class="py-1.5 px-2 whitespace-nowrap">
+            <span class="inline-block w-2.5 h-2.5 rounded-full mr-1 align-middle" style="background:${h.silkPrimary}"></span>
+            <span class="font-bold text-slate-100">#${h.no} ${h.name}</span>
+            <span class="text-[10px] text-slate-400 ml-1">${h.jockey}</span>
+          </td>
+          <td class="py-1.5 px-2 font-mono text-center text-slate-300">${h.draw}</td>
+          <td class="py-1.5 px-2 text-center text-[11px] text-slate-300">${h.styleLabel}</td>
+          <td class="py-1.5 px-2 font-mono text-right text-purple-300">${h.aiScore.toFixed(1)}</td>
+          <td class="py-1.5 px-2 font-mono text-right text-slate-300">${h.idealTimeSec.toFixed(2)}s <span class="text-[9px] text-slate-500">${h.timeSourceLabel}</span></td>
+          <td class="py-1.5 px-2 font-mono text-right font-bold text-cyan-200">${simT.toFixed(2)}s</td>
+          <td class="py-1.5 px-2 font-mono text-right text-emerald-300">${h.last400Sec != null ? h.last400Sec.toFixed(2) + "s" : "—"}</td>
+          <td class="py-1.5 px-2 font-mono text-right ${lossSec > 0.25 ? 'text-sky-300 font-bold' : 'text-slate-400'}">${lossSec >= 0 ? '+' : ''}${lossSec.toFixed(2)}s</td>
+          <td class="py-1.5 px-2 font-mono text-right ${h.extraMeters >= 3.0 ? 'text-amber-300 font-bold' : (h.extraMeters >= 0.8 ? 'text-cyan-300' : 'text-emerald-300')}">${h.extraMeters > 0.05 ? '+' : ''}${h.extraMeters.toFixed(1)}m</td>
+          <td class="py-1.5 px-2 font-mono text-right ${h.wideMeters >= 4.0 ? 'text-sky-300 font-bold' : 'text-slate-400'}">${h.wideMeters.toFixed(1)}m</td>
+          <td class="py-1.5 px-2 font-mono text-center ${stamPct < 28 ? 'text-rose-300 font-bold' : 'text-emerald-300'}">${stamPct}%</td>
+          <td class="py-1.5 px-2 whitespace-nowrap">${tag}</td>
+          <td class="py-1.5 px-2 font-mono text-center text-slate-300">${h.officialPos || '—'}</td>
+        </tr>`;
+      }).join("");
+
+      wrap.innerHTML = `<table class="w-full text-xs text-left border-collapse">
+        <thead>
+          <tr class="text-[11px] text-slate-400 bg-slate-950/90 border-b border-slate-700">
+            <th class="py-1.5 px-2">名次</th>
+            <th class="py-1.5 px-2">馬匹 / 騎師</th>
+            <th class="py-1.5 px-2 text-center">檔位</th>
+            <th class="py-1.5 px-2 text-center">速勢走位</th>
+            <th class="py-1.5 px-2 text-right">AI分</th>
+            <th class="py-1.5 px-2 text-right">理論時間</th>
+            <th class="py-1.5 px-2 text-right">實戰模擬</th>
+            <th class="py-1.5 px-2 text-right">末400m</th>
+            <th class="py-1.5 px-2 text-right">損耗</th>
+            <th class="py-1.5 px-2 text-right">多跑距離</th>
+            <th class="py-1.5 px-2 text-right">3疊蝕位</th>
+            <th class="py-1.5 px-2 text-center">餘體力</th>
+            <th class="py-1.5 px-2">發揮評估標記</th>
+            <th class="py-1.5 px-2 text-center">官方</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>`;
     }
 
   </script>
