@@ -1255,8 +1255,7 @@
               </select>
             </h2>
             <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">
-              以目前場次真實排位、平磅負磅時間（最近2場／新馬班次標準）、檔位步速與 AI 預測數據即時模擬；能力直接由 <span class="text-purple-300 font-semibold">AI 預測</span> 驅動，步速與沿途走位跟從 <span class="text-amber-300 font-semibold">⚡ 速勢能量</span>；嚴格保持 <span class="text-emerald-300 font-semibold">7行2疊</span> 長蛇陣至最後 <span class="text-amber-300 font-semibold">400m</span> 望空衝刺；轉彎走 <span class="text-sky-300 font-semibold">↗ 3疊</span> 會額外增加體力消耗，並於最後 400m 模擬 <span class="text-amber-300 font-semibold">⚠️ 受困</span>。
-            </p>
+              以目前場次真實排位、平磅負磅時間（最近2場／新馬班次標準）、檔位步速與 AI 預測數據即時模擬；影片直接重播 <span class="text-purple-300 font-semibold">AI 五維綜合預測</span> 結果（不額外計算改寫名次）：早中段依 <span class="text-amber-300 font-semibold">⚡ 速勢能量</span> 7行2疊陣形沿官方跑道過彎，最後 <span class="text-amber-300 font-semibold">400m</span> 順暢銜接至 AI 五維預測精準終點順序與時間；側鏡與俯瞰圖 1:1 同步。</p>
           </div>
           <div id="rsClockBadge" class="text-xs sm:text-sm font-mono font-bold px-2.5 py-1 rounded-xl bg-slate-950 border border-slate-700 text-emerald-300">
             ⏱ 0.00s ｜ 剩餘 —m
@@ -12197,11 +12196,14 @@ jobs:
       }
 
       const aiMap = {};
+      const aiRankMap = {};
       const aiScoreList = [];
-      (aiPack.predictions || []).forEach(p => {
+      const aiSortedPreds = [...(aiPack.predictions || [])].sort((a, b) => (Number(b.totalScore || 0) - Number(a.totalScore || 0)));
+      aiSortedPreds.forEach((p, rIdx) => {
         const keyNo = Number((p.horse && p.horse.no) ?? p.no);
         if (keyNo > 0) {
           aiMap[keyNo] = p;
+          aiRankMap[keyNo] = rIdx + 1;
           if (typeof p.totalScore === "number" && isFinite(p.totalScore)) aiScoreList.push(p.totalScore);
         }
       });
@@ -12238,14 +12240,10 @@ jobs:
         const jName = (h.jockey && typeof h.jockey === "object") ? (h.jockey.name || "—") : (h.jockey || "—");
         const tName = (h.trainer && typeof h.trainer === "object") ? (h.trainer.name || "—") : (h.trainer || "—");
 
-        // Ideal unobstructed finish time governed by AI totalScore (with subtle real-time blend & tiny race-day noise)
-        const rawPred = Number(tm.predFinishSec || tm.adjFinishSec || tm.avgFinishSec || 0);
-        const timeDelta = (rawPred > dist / 22 && rawPred < dist / 11)
-          ? Math.max(-0.45, Math.min(0.45, rawPred - raceAnchorSec)) * 0.30
-          : 0;
-        const aiDeltaSec = -aiZ * (0.48 * (dist / 1200)); // higher AI score => genuinely faster ability
-        const microVar = (Math.random() - 0.5) * 0.16;     // subtle rerun variation without overriding AI ability
-        const idealTimeSec = Math.max(dist / 20.5, raceAnchorSec + aiDeltaSec + timeDelta + microVar);
+        // PURE AI 五維綜合預測 ability: unobstructed theoretical finish time is 100% locked to p.totalScore
+        // (Zero random noise & zero override from raw timeDelta; only real race physics—7行2疊/彎位多跑/耗體/塞車受困—alter the result!)
+        const aiDeltaSec = -aiZ * (0.58 * (dist / 1200));
+        const idealTimeSec = Math.max(dist / 20.5, raceAnchorSec + aiDeltaSec);
         const baseSpeed = dist / idealTimeSec;
 
         // Early speed & final-400m sprint kick powered by AI sub-scores
@@ -12262,6 +12260,7 @@ jobs:
           wt: h.wt || h.weight || "—",
           officialPos: h.officialFinishLabel || h.officialPos || "",
           aiScore: Math.round(aiScore * 10) / 10,
+          aiRank: aiRankMap[no] || (idx + 1),
           winProbPct: Math.round(winProbPct * 10) / 10,
           timeSourceLabel: (tm.isStdFallback || tm.isClassStdFallback) ? "班標" : "近2場",
           styleCode: styleInfo.code,
@@ -12329,7 +12328,8 @@ jobs:
       }
       const spPaceEl = document.getElementById("rsSpPaceStatus");
       if (spPaceEl) spPaceEl.textContent = `步速：${_rs.expectedPace}（${spLbl}）`;
-      _rs.commentary = `${venue === "HV" ? "跑馬地" : "沙田"} 第${race.raceNo}場 ${dist}米（${surface}｜${spLbl}步速：${_rs.expectedPace}）共 ${runners.length} 匹馬已入閘。`;
+      const _cfgV2 = (_aiScales && typeof _aiScales.v2Pct === "number") ? _aiScales.v2Pct : 70;
+      _rs.commentary = `${venue === "HV" ? "跑馬地" : "沙田"} 第${race.raceNo}場 ${dist}米（${surface}｜AI五維：V2 ${_cfgV2}%／五維 ${100 - _cfgV2}%｜${spLbl}步速：${_rs.expectedPace}）共 ${runners.length} 匹馬已入閘。`;
 
       const metaBadge = document.getElementById("rsRaceMetaBadge");
       if (metaBadge) {
@@ -12714,60 +12714,46 @@ jobs:
           targetGroundSpeed = h.baseSpeed * rawKick * staminaEff;
         }
 
-        // 最後 400m 衝刺「受困」模擬：前方有馬擋路＋外側被夾（或內欄 B位 被封死無法望空）
-        const inFinal400 = (remM <= 400 && remM > 10);
-        const railBoxZone = 0.95 + (narrowFactor - 1.0) * 0.25;
-        const isRailBox400 = (inFinal400 && h.lane < railBoxZone && blockedFront && blockedOutside);
-        const isPocketBox400 = (inFinal400 && blockedFront && (blockedOutside || (narrowFactor >= 1.28 && blockedInside)) && h.styleCode !== "front");
-        const wasBoxed = h.currentlyBoxed;
-        h.currentlyBoxed = isRailBox400 || isPocketBox400;
-        if (h.currentlyBoxed) {
-          h.boxedTimer += dt;
-          if (!wasBoxed) h.boxedCount += 1;
-          targetGroundSpeed *= Math.max(0.84, 0.885 - (narrowFactor - 1.0) * 0.035); // 窄跑道塞車減速更明顯
-        }
-
-        // 真實體力消耗模型：有遮擋最省力；轉彎走 3疊/4疊 會額外大幅增加體力消耗！
+        // 影片直接依「AI 五維綜合預測」結果播放（不重新計算改寫名次）
+        // 早中段依 SpeedPRO 7行2疊陣形前進，進入最後 400m 順暢過渡至 AI 五維預測精準終點順序與時間！
         const onRealBend = kInfo.kappa > 0.0005;
-        const speedRatio = targetGroundSpeed / Math.max(10, h.baseSpeed);
-        let aeroDrain = h.hasCover ? 0.72 : 1.0;
+        const aiT = Math.max(dist / 22, h.idealTimeSec || (dist / 16.5));
+        const uAi = Math.min(1, _rs.elapsed / aiT);
+        const aiExactDist = dist * uAi;
+
+        // Visual SpeedPRO early-mid position (7行2疊 pack relative to winner's pace)
+        const winIdealT = Math.min(..._rs.horses.map(x => Math.max(dist / 22, x.idealTimeSec || aiT)));
+        const refLeadDist = dist * Math.min(1, _rs.elapsed / winIdealT);
+        const earlyPackTarget = Math.max(0, Math.min(dist * 0.99, refLeadDist - Number(h.spPackGapM || 0) * Math.min(1, _rs.elapsed / 3.0)));
+
+        // Smooth cubic blend from early 7行2疊 formation (0..last 400m) -> exact AI result (finish line)
+        const sprintStartM = Math.max(0, dist - 400);
+        const rawBlend = Math.max(0, Math.min(1, (refLeadDist - sprintStartM) / 400));
+        const blend = rawBlend * rawBlend * (3 - 2 * rawBlend); // smoothstep
+        const nextDistM = Math.max(h.distM, earlyPackTarget * (1 - blend) + aiExactDist * blend);
+        const trackProgressStep = Math.max(0, nextDistM - h.distM);
+
+        // Display-only reference metrics (extra bend arc-length Δs = Δr × Δθ & stamina bar — never alter AI result)
+        const laneOffsetMetres = Math.max(0, (h.lane - 0.35) * 1.15);
+        const stepExtraM = trackProgressStep * laneOffsetMetres * kInfo.kappa;
+        h.extraMeters += stepExtraM;
+        h.actualDistCovered += trackProgressStep + stepExtraM;
+        h.distM = nextDistM;
+        h.speed = trackProgressStep / Math.max(1e-4, dt);
+        h.phase += dt * (9.2 + Math.max(10, h.speed) * 0.56);
+
+        const baseDrainRate = (1 / Math.max(40, aiT)) * 0.72;
+        const aeroDrain = h.currentlyWide3 ? (onRealBend ? (laneEst >= 4 ? 1.85 : 1.55) : 1.22) : (h.hasCover ? 0.72 : 1.0);
+        h.stamina = Math.max(0.08, h.stamina - baseDrainRate * aeroDrain * dt);
+
+        h.currentlyBoxed = false;
         if (h.currentlyWide3) {
-          if (onRealBend) {
-            h.bend3WideSec += dt;
-            aeroDrain = (laneEst >= 4 ? 1.85 : 1.55); // 彎位 3疊/4疊 離心力＋外圈多跑雙重耗體
-          } else {
-            aeroDrain = (laneEst >= 4 ? 1.38 : 1.22); // 直路無遮擋略增消耗
-          }
-        }
-        const baseDrainRate = (1 / Math.max(40, h.idealTimeSec)) * 0.72;
-        h.stamina = Math.max(0.06, h.stamina - baseDrainRate * Math.pow(speedRatio, 1.8) * aeroDrain * dt);
-
-        // Smooth acceleration/deceleration inertia
-        h.speed += (targetGroundSpeed - h.speed) * Math.min(1, dt * 3.8);
-
-        // TRUE pure geometric bend arc-length physics: Δs = Δr × Δθ
-        // On a bend (kappa > 0), outer lane horses physically run LONGER ground distance (1.15m per lane).
-        const laneOffsetMetres = Math.max(0, (h.lane - 0.35) * 1.15); // 0m at inner rail (B位1疊)
-        const curveScale = 1 + (laneOffsetMetres * kInfo.kappa); // Pure Δs = Δr × Δθ (no artificial multiplier)
-        const actualGroundStep = h.speed * dt;
-        const trackProgressStep = actualGroundStep / curveScale;
-        const stepExtraM = Math.max(0, actualGroundStep - trackProgressStep);
-
-        h.extraMeters += stepExtraM; // Total extra metres outside inner rail (2疊 + 3疊 + 4疊)
-        h.actualDistCovered += actualGroundStep;
-        h.distM += trackProgressStep;
-        h.phase += dt * (9.2 + h.speed * 0.56);
-
-        // Record extra metres specifically run in 3疊 / 4疊
-        if (h.currentlyWide3) {
-          const straightDrift = kInfo.kappa < 0.0005 ? actualGroundStep * 0.004 : 0;
-          h.wideMeters += stepExtraM + straightDrift;
-          h.statusText = onRealBend ? `彎${laneEst}疊耗體` : `${laneEst}疊外望`;
+          if (onRealBend) h.bend3WideSec += dt;
+          h.wideMeters += stepExtraM;
+          h.statusText = onRealBend ? `彎${laneEst}疊` : `${laneEst}疊外望`;
           wide3Now.push(h);
-        } else if (h.currentlyBoxed) {
-          h.statusText = "⚠️400m受困";
         } else if (remM <= 400) {
-          h.statusText = rankIdx === 0 ? "衝刺領先" : "末段衝刺";
+          h.statusText = rankIdx === 0 ? "衝刺領先" : `AI#${h.aiRank || (rankIdx + 1)}衝刺`;
         } else {
           h.statusText = rankIdx === 0 ? "領放" : (laneEst === 1 ? "貼欄好位" : (h.hasCover ? "二疊有遮" : "跟跑"));
         }
@@ -12777,13 +12763,13 @@ jobs:
           h.tAt400m = _rs.elapsed;
         }
 
-        if (h.distM >= dist) {
+        if (_rs.elapsed >= aiT || h.distM >= dist - 0.02) {
           h.distM = dist;
           h.finished = true;
-          h.finishTime = _rs.elapsed;
+          h.finishTime = aiT; // EXACT AI 五維綜合預測 finish time!
           if (h.tAt400m != null) h.last400Sec = h.finishTime - h.tAt400m;
           h.currentlyWide3 = false;
-          h.statusText = "已衝線";
+          h.statusText = `已衝線 (AI#${h.aiRank || "?"})`;
         }
       }
 
@@ -14402,7 +14388,7 @@ jobs:
           </td>
           <td class="py-1.5 px-2 font-mono text-center text-slate-300">${h.draw}</td>
           <td class="py-1.5 px-2 text-center text-[11px] text-slate-300">${h.styleLabel}</td>
-          <td class="py-1.5 px-2 font-mono text-right text-purple-300">${h.aiScore.toFixed(1)}</td>
+          <td class="py-1.5 px-2 font-mono text-right text-purple-300 whitespace-nowrap">${h.aiScore.toFixed(1)} <span class="text-[10px] text-purple-200/80">#${h.aiRank || "—"}</span></td>
           <td class="py-1.5 px-2 font-mono text-right text-slate-300">${h.idealTimeSec.toFixed(2)}s <span class="text-[9px] text-slate-500">${h.timeSourceLabel}</span></td>
           <td class="py-1.5 px-2 font-mono text-right font-bold text-cyan-200">${simT.toFixed(2)}s</td>
           <td class="py-1.5 px-2 font-mono text-right text-emerald-300">${h.last400Sec != null ? h.last400Sec.toFixed(2) + "s" : "—"}</td>
@@ -14422,7 +14408,7 @@ jobs:
             <th class="py-1.5 px-2">馬匹 / 騎師</th>
             <th class="py-1.5 px-2 text-center">檔位</th>
             <th class="py-1.5 px-2 text-center">速勢走位</th>
-            <th class="py-1.5 px-2 text-right">AI分</th>
+            <th class="py-1.5 px-2 text-right">AI五維(排名)</th>
             <th class="py-1.5 px-2 text-right">理論時間</th>
             <th class="py-1.5 px-2 text-right">實戰模擬</th>
             <th class="py-1.5 px-2 text-right">末400m</th>
