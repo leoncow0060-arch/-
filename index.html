@@ -69,6 +69,30 @@
     /* Crisp dark text on light backgrounds */
     body.day-theme .text-white { color: #0f172a !important; }
     body.day-theme .horse-name-text { color: #000000 !important; }
+    .hkjc-horse-link {
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.14s ease, text-decoration-color 0.14s ease;
+    }
+    .hkjc-horse-link:hover {
+      color: #0284c7 !important;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    body.day-theme .hkjc-horse-link:hover {
+      color: #0369a1 !important;
+    }
+    .hkjc-horse-link::after {
+      content: "↗";
+      font-size: 0.72em;
+      opacity: 0;
+      margin-left: 2px;
+      color: #0284c7;
+      transition: opacity 0.14s ease;
+    }
+    .hkjc-horse-link:hover::after {
+      opacity: 0.85;
+    }
     body.day-theme [class*="text-rose-100"],
     body.day-theme [class*="text-amber-100"],
     body.day-theme [class*="text-emerald-100"],
@@ -270,9 +294,9 @@
       </div>
     </div>
 
-    <!-- 6-Page Dedicated Navigation Bar -->
+    <!-- 7-Page Dedicated Navigation Bar -->
     <section class="bg-gradient-to-r from-slate-900/90 via-slate-900/85 to-slate-900/90 border border-slate-700/60 rounded-2xl p-2 shadow-2xl">
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 xl:grid-cols-6 gap-1.5 sm:gap-2">
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 xl:grid-cols-7 gap-1.5 sm:gap-2">
         <!-- Page Tab 1: 排位表 -->
         <div class="flex items-stretch rounded-lg sm:rounded-xl overflow-hidden border transition" id="navWrapRacecard">
           <button id="navBtnRacecard" onclick="switchMainPage('racecard')" class="flex-1 px-2 py-1.5 sm:px-3 sm:py-2 text-left flex items-center justify-between gap-1.5 transition min-w-0">
@@ -377,6 +401,23 @@
             </div>
           </button>
           <button onclick="openStandalonePageWindow('ai_backtest')" title="在瀏覽器獨立新分頁開啟「AI 賽果命中率專頁」" class="hidden sm:flex px-1.5 bg-slate-950/60 hover:bg-rose-600/30 text-slate-300 hover:text-rose-200 border-l border-slate-800 text-[10px] font-semibold items-center gap-0.5 transition shrink-0">
+            <span>↗ 新頁</span>
+          </button>
+        </div>
+        <!-- Page Tab 7: 🐴 現存馬匹資料庫 -->
+        <div class="flex items-stretch rounded-lg sm:rounded-xl overflow-hidden border transition" id="navWrapActiveHorses">
+          <button id="navBtnActiveHorses" onclick="switchMainPage('active_horses')" class="flex-1 px-2 py-1.5 sm:px-2.5 sm:py-2 text-left flex items-center justify-between gap-1 transition min-w-0">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-xs sm:text-sm shrink-0">🐴</span>
+              <div class="min-w-0">
+                <div class="font-bold text-[11px] sm:text-xs flex items-center gap-1 truncate">
+                  <span class="truncate">現存馬匹</span>
+                  <span id="navBadgeActiveHorses" class="hidden xl:inline-block px-1 py-0.2 rounded text-[10px] font-mono bg-sky-500/30 text-sky-200 font-bold shrink-0">第7頁</span>
+                </div>
+              </div>
+            </div>
+          </button>
+          <button onclick="openStandalonePageWindow('active_horses')" title="在瀏覽器獨立新分頁開啟「現存馬匹專頁」" class="hidden sm:flex px-1.5 bg-slate-950/60 hover:bg-sky-600/30 text-slate-300 hover:text-sky-200 border-l border-slate-800 text-[10px] font-semibold items-center gap-0.5 transition shrink-0">
             <span>↗ 新頁</span>
           </button>
         </div>
@@ -905,6 +946,164 @@
         <div id="aiBacktestRaceTableWrap" class="overflow-x-auto"></div>
       </section>
     </div>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 7: 🐴 HKJC 現存馬匹資料庫 (#pageActiveHorses)                 -->
+    <!-- ================================================================ -->
+    <div id="pageActiveHorses" class="space-y-4 hidden">
+      <!-- Header / Sync Control Card -->
+      <section class="bg-slate-900/90 border border-sky-500/40 rounded-2xl p-3 sm:p-5 shadow-xl space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base sm:text-xl font-bold text-slate-100 flex items-center gap-2">
+                <span>🐴 香港賽馬會現存馬匹資料庫</span>
+              </h2>
+              <span id="activeHorsesSourceBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-400/40">載入中...</span>
+            </div>
+            <p class="text-xs text-slate-400">
+              每日透過 GitHub Actions 自動執行 <code class="text-sky-300">hkjc_active_horses_scraper.py</code> 更新 <code class="text-sky-300">data/active_horses.json</code>（香港時間每日 06:00）。
+              <span id="activeHorsesUpdatedAt" class="ml-1 font-mono text-slate-300"></span>
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="syncActiveHorsesFromCloud(true)" id="btnSyncActiveHorses" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white shadow transition">🔄 立即同步雲端</button>
+            <label class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer transition">
+              📥 匯入 JSON
+              <input id="activeHorsesFileInput" type="file" accept=".json,application/json" onchange="handleImportActiveHorsesJson(event)" class="hidden" />
+            </label>
+            <button onclick="downloadActiveHorsesScraper()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 transition">⬇️ 下載爬蟲 (.py)</button>
+            <button onclick="downloadActiveHorsesWorkflow()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 transition">⚙️ 每日排程 (.yml)</button>
+            <button onclick="exportActiveHorsesCsv()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">📤 匯出 CSV</button>
+          </div>
+        </div>
+
+        <!-- Source Notice Banner (shown when falling back to embedded race-day cache) -->
+        <div id="activeHorsesFallbackBanner" class="hidden rounded-xl border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2">
+          <span>⚠️ 雲端尚未偵測到 <code class="font-mono">data/active_horses.json</code>，目前已自動載入系統內嵌賽日排位表中的現役馬匹作為預覽。請將上方下載的 <strong>hkjc_active_horses_scraper.py</strong> 與 <strong>update-active-horses.yml</strong> 上傳至 GitHub 倉庫 <code class="font-mono">leoncow01-ui/hkjc-sync</code>（<code class="font-mono">.github/workflows/</code>）並手動觸發一次 Action，即可自動爬取全部現存馬匹並每日更新。</span>
+        </div>
+
+        <!-- Summary KPI Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 pt-1">
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2.5 sm:p-3">
+            <div class="text-[11px] text-slate-400">現存馬匹總數</div>
+            <div id="ahKpiTotal" class="text-lg sm:text-2xl font-bold text-slate-100 mt-0.5">—</div>
+            <div id="ahKpiFiltered" class="text-[10px] text-sky-400 mt-0.5">符合篩選：—</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2.5 sm:p-3">
+            <div class="text-[11px] text-slate-400">練馬師人數</div>
+            <div id="ahKpiTrainers" class="text-lg sm:text-2xl font-bold text-emerald-400 mt-0.5">—</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">涵蓋馬房</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2.5 sm:p-3">
+            <div class="text-[11px] text-slate-400">平均評分</div>
+            <div id="ahKpiAvgRating" class="text-lg sm:text-2xl font-bold text-indigo-400 mt-0.5">—</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">已評分馬匹</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2.5 sm:p-3">
+            <div class="text-[11px] text-slate-400">最高評分</div>
+            <div id="ahKpiMaxRating" class="text-lg sm:text-2xl font-bold text-amber-400 mt-0.5">—</div>
+            <div id="ahKpiMaxHorse" class="text-[10px] text-slate-400 mt-0.5 truncate">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Multi-Filter Bar -->
+      <section class="bg-slate-900/85 border border-slate-700/60 rounded-2xl p-3 shadow-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 items-end">
+          <div class="lg:col-span-2">
+            <label for="ahSearchInput" class="block text-[11px] font-semibold text-slate-400 mb-1">🔎 關鍵字搜尋（馬名 / 烙號 / 馬主 / 父系 / 練馬師）</label>
+            <input id="ahSearchInput" type="text" oninput="onActiveHorsesFilterChange()" placeholder="例如：嘉應高昇、K123、蔡約翰..." class="w-full bg-slate-950 border border-slate-700 text-slate-100 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="ahTrainerFilter" class="block text-[11px] font-semibold text-slate-400 mb-1">練馬師</label>
+            <select id="ahTrainerFilter" onchange="onActiveHorsesFilterChange()" class="w-full bg-slate-950 border border-slate-700 text-slate-100 text-xs rounded-lg px-2 py-1.5 focus:outline-none focus:border-sky-500">
+              <option value="ALL">全部練馬師</option>
+            </select>
+          </div>
+          <div>
+            <label for="ahRatingFilter" class="block text-[11px] font-semibold text-slate-400 mb-1">評分區間</label>
+            <select id="ahRatingFilter" onchange="onActiveHorsesFilterChange()" class="w-full bg-slate-950 border border-slate-700 text-slate-100 text-xs rounded-lg px-2 py-1.5 focus:outline-none focus:border-sky-500">
+              <option value="ALL">全部評分</option>
+              <option value="100+">100 分以上（高班）</option>
+              <option value="80-99">80 – 99 分</option>
+              <option value="60-79">60 – 79 分</option>
+              <option value="40-59">40 – 59 分</option>
+              <option value="0-39">0 – 39 分</option>
+              <option value="unrated">未評分</option>
+            </select>
+          </div>
+          <div>
+            <label for="ahCountryFilter" class="block text-[11px] font-semibold text-slate-400 mb-1">產地</label>
+            <select id="ahCountryFilter" onchange="onActiveHorsesFilterChange()" class="w-full bg-slate-950 border border-slate-700 text-slate-100 text-xs rounded-lg px-2 py-1.5 focus:outline-none focus:border-sky-500">
+              <option value="ALL">全部產地</option>
+            </select>
+          </div>
+          <div>
+            <label for="ahSortSelect" class="block text-[11px] font-semibold text-slate-400 mb-1">排序方式</label>
+            <select id="ahSortSelect" onchange="onActiveHorsesFilterChange()" class="w-full bg-slate-950 border border-slate-700 text-slate-100 text-xs rounded-lg px-2 py-1.5 focus:outline-none focus:border-sky-500">
+              <option value="rating_desc">評分：高 → 低</option>
+              <option value="rating_asc">評分：低 → 高</option>
+              <option value="prize_desc">總獎金：高 → 低</option>
+              <option value="brand_asc">烙號：A → Z</option>
+              <option value="name_asc">馬名排序</option>
+              <option value="trainer_asc">練馬師排序</option>
+              <option value="age_asc">馬齡：幼 → 老</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 pt-2 border-t border-slate-800/80 text-[11px]">
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="ahAgeFilter" class="text-slate-400">馬齡：</label>
+            <select id="ahAgeFilter" onchange="onActiveHorsesFilterChange()" class="bg-slate-950 border border-slate-700 text-slate-100 text-[11px] rounded-md px-2 py-1">
+              <option value="ALL">全部</option>
+            </select>
+            <button onclick="resetActiveHorsesFilters()" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">清除篩選</button>
+          </div>
+          <div id="ahResultMeta" class="text-slate-400 font-mono"></div>
+        </div>
+      </section>
+
+      <!-- Responsive Horses Table (Desktop) -->
+      <section class="bg-slate-900/90 border border-slate-700/60 rounded-2xl overflow-hidden shadow-xl">
+        <div class="hidden md:block overflow-x-auto scrollbar-thin">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead class="bg-slate-950/90 text-slate-300 border-b border-slate-800">
+              <tr>
+                <th class="px-3 py-2.5 font-bold whitespace-nowrap">馬名 / 烙號</th>
+                <th class="px-2.5 py-2.5 font-bold whitespace-nowrap">練馬師</th>
+                <th class="px-2.5 py-2.5 font-bold text-right whitespace-nowrap">評分</th>
+                <th class="px-2.5 py-2.5 font-bold whitespace-nowrap">年齡 / 毛色 / 性別</th>
+                <th class="px-2.5 py-2.5 font-bold whitespace-nowrap">產地 / 進口</th>
+                <th class="px-2.5 py-2.5 font-bold whitespace-nowrap">父系 / 母系</th>
+                <th class="px-2.5 py-2.5 font-bold whitespace-nowrap">馬主</th>
+                <th class="px-2.5 py-2.5 font-bold text-center whitespace-nowrap">賽績 (冠-亞-季-總)</th>
+                <th class="px-2.5 py-2.5 font-bold text-right whitespace-nowrap">總獎金</th>
+                <th class="px-2.5 py-2.5 font-bold text-center whitespace-nowrap">詳情</th>
+              </tr>
+            </thead>
+            <tbody id="activeHorsesTableBody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Cards View -->
+        <div id="activeHorsesCardsWrap" class="md:hidden grid grid-cols-1 gap-2 p-2.5"></div>
+
+        <!-- Empty State -->
+        <div id="activeHorsesEmptyState" class="hidden py-10 px-4 text-center text-sm text-slate-400">
+          找不到符合篩選條件的現存馬匹，請調整搜尋關鍵字或篩選條件。
+        </div>
+
+        <!-- Pagination Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 bg-slate-950/80 border-t border-slate-800 text-xs">
+          <div id="ahPageInfo" class="text-slate-400 font-mono">第 1 / 1 頁</div>
+          <div class="flex items-center gap-1.5">
+            <button id="ahBtnPrev" onclick="changeActiveHorsesPage(-1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 border border-slate-700 transition">上一頁</button>
+            <button id="ahBtnNext" onclick="changeActiveHorsesPage(1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 border border-slate-700 transition">下一頁</button>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <!-- Fixed Bottom Mobile Thumb Navigation Bar (Visible on mobile screens <640px) -->
@@ -927,12 +1126,33 @@
     <button id="mobNavAiBacktest" onclick="switchMainPage('ai_backtest'); window.scrollTo({top:0,behavior:'smooth'});" class="py-1 rounded-lg text-[10px] font-bold flex items-center justify-center border transition">
       <span>📈 命中率</span>
     </button>
+    <button id="mobNavActiveHorses" onclick="switchMainPage('active_horses'); window.scrollTo({top:0,behavior:'smooth'});" class="py-1 rounded-lg text-[10px] font-bold flex items-center justify-center border transition">
+      <span>🐴 現存馬</span>
+    </button>
     <button onclick="copyWhatsappShareText()" class="py-1 rounded-lg text-[10px] font-bold flex items-center justify-center bg-emerald-600/25 text-emerald-300 border border-emerald-500/40">
       <span>📲 傳給朋友</span>
     </button>
   </nav>
 
   <!-- Horse 14-Day Trackwork Detail Modal -->
+  <!-- Active Horse Profile Detail Modal -->
+  <div id="activeHorseDetailModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeActiveHorseDetailModal()">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+        <div>
+          <h3 id="ahModalTitle" class="text-lg font-bold text-slate-100">馬匹詳細資料</h3>
+          <div id="ahModalSubtitle" class="text-xs text-slate-400 mt-0.5 font-mono"></div>
+        </div>
+        <button onclick="closeActiveHorseDetailModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">✕</button>
+      </div>
+      <div id="ahModalBody" class="space-y-3 text-xs"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+        <a id="ahModalOfficialLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">↗ 開啟馬會官方馬匹頁</a>
+        <button onclick="closeActiveHorseDetailModal()" class="ml-auto px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">關閉</button>
+      </div>
+    </div>
+  </div>
+
   <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-5 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
@@ -3296,7 +3516,7 @@
             })() : ""}
             <td class="py-3 px-3">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="font-bold text-sm text-white horse-name-text">${horse.name}</span>
+                ${renderHkjcHorseLinkHtml(horse.name, horse, "font-bold text-sm text-white horse-name-text")}
                 ${(() => {
                   const dayRes = OFFICIAL_RACE_RESULTS[day.id] && OFFICIAL_RACE_RESULTS[day.id][race.raceNo];
                   if (!dayRes || !dayRes.top4 || dayRes.top4.length === 0) return "";
@@ -3839,7 +4059,7 @@
               <div class="text-[10px] text-slate-400 mt-0.5">${race.classText} · ${race.distance}</div>
             </td>
             <td class="py-2.5 px-3">
-              <div class="font-bold text-white horse-name-text text-xs">#${horse.no} ${horse.name}</div>
+              <div class="font-bold text-white horse-name-text text-xs">#${horse.no} ${renderHkjcHorseLinkHtml(horse.name, horse, "horse-name-text")}</div>
               <div class="text-[11px] text-slate-400">${horse.draw}檔 ｜ ${horse.weight || 125}磅 ｜ 評分 ${horse.rating} ｜ ${horse.jockey.name} / ${horse.trainer.name}</div>
             </td>
             <td class="py-2.5 px-3 whitespace-nowrap">
@@ -6531,7 +6751,7 @@ jobs:
     }
 
     function switchMainPage(pageKey, updateHash = true) {
-      const validPages = ["racecard", "four_conditions", "track_stats", "speedpro", "ai_predict", "ai_backtest"];
+      const validPages = ["racecard", "four_conditions", "track_stats", "speedpro", "ai_predict", "ai_backtest", "active_horses"];
       const target = validPages.includes(pageKey) ? pageKey : "racecard";
       appState.activePage = target;
 
@@ -6541,6 +6761,7 @@ jobs:
       const pageSpeedPro = document.getElementById("pageSpeedPro");
       const pageAiPredict = document.getElementById("pageAiPredict");
       const pageAiBacktest = document.getElementById("pageAiBacktest");
+      const pageActiveHorses = document.getElementById("pageActiveHorses");
 
       if (pageRacecard) pageRacecard.classList.toggle("hidden", target !== "racecard");
       if (pageFourConditions) pageFourConditions.classList.toggle("hidden", target !== "four_conditions");
@@ -6548,6 +6769,7 @@ jobs:
       if (pageSpeedPro) pageSpeedPro.classList.toggle("hidden", target !== "speedpro");
       if (pageAiPredict) pageAiPredict.classList.toggle("hidden", target !== "ai_predict");
       if (pageAiBacktest) pageAiBacktest.classList.toggle("hidden", target !== "ai_backtest");
+      if (pageActiveHorses) pageActiveHorses.classList.toggle("hidden", target !== "active_horses");
 
       const navConfigs = [
         {
@@ -6615,6 +6837,17 @@ jobs:
           inactiveWrap: "border-slate-800 bg-slate-950/70 hover:border-slate-700",
           activeBadge: "bg-rose-500 text-white",
           inactiveBadge: "bg-slate-800 text-slate-400"
+        },
+        {
+          key: "active_horses",
+          wrapId: "navWrapActiveHorses",
+          btnId: "navBtnActiveHorses",
+          badgeId: "navBadgeActiveHorses",
+          pageLabel: "第7頁",
+          activeWrap: "border-sky-500 bg-sky-950/40 shadow-lg shadow-sky-950/50",
+          inactiveWrap: "border-slate-800 bg-slate-950/70 hover:border-slate-700",
+          activeBadge: "bg-sky-500 text-white",
+          inactiveBadge: "bg-slate-800 text-slate-400"
         }
       ];
 
@@ -6637,7 +6870,8 @@ jobs:
         { key: "track_stats", id: "mobNavTrackStats", activeCls: "bg-indigo-600 text-white border-indigo-400 shadow", inactiveCls: "bg-slate-900 text-slate-300 border-slate-800" },
         { key: "speedpro", id: "mobNavSpeedPro", activeCls: "bg-amber-500 text-slate-950 border-amber-300 shadow", inactiveCls: "bg-slate-900 text-slate-300 border-slate-800" },
         { key: "ai_predict", id: "mobNavAiPredict", activeCls: "bg-purple-600 text-white border-purple-400 shadow", inactiveCls: "bg-slate-900 text-slate-300 border-slate-800" },
-        { key: "ai_backtest", id: "mobNavAiBacktest", activeCls: "bg-rose-600 text-white border-rose-400 shadow", inactiveCls: "bg-slate-900 text-slate-300 border-slate-800" }
+        { key: "ai_backtest", id: "mobNavAiBacktest", activeCls: "bg-rose-600 text-white border-rose-400 shadow", inactiveCls: "bg-slate-900 text-slate-300 border-slate-800" },
+        { key: "active_horses", id: "mobNavActiveHorses", activeCls: "bg-sky-600 text-white border-sky-400 shadow", inactiveCls: "bg-slate-900 text-slate-300 border-slate-800" }
       ];
       mobMap.forEach(m => {
         const el = document.getElementById(m.id);
@@ -6661,9 +6895,12 @@ jobs:
       if (target === "ai_backtest") {
         renderAiBacktestPage();
       }
+      if (target === "active_horses") {
+        renderActiveHorsesPage();
+      }
 
       if (updateHash) {
-        const hashMap = { racecard: "#/racecard", four_conditions: "#/four-conditions", track_stats: "#/track-stats", speedpro: "#/speedpro", ai_predict: "#/ai-predict", ai_backtest: "#/ai-backtest" };
+        const hashMap = { racecard: "#/racecard", four_conditions: "#/four-conditions", track_stats: "#/track-stats", speedpro: "#/speedpro", ai_predict: "#/ai-predict", ai_backtest: "#/ai-backtest", active_horses: "#/active-horses" };
         try {
           history.replaceState(null, "", hashMap[target] || "#/racecard");
         } catch (e) {}
@@ -6769,7 +7006,7 @@ jobs:
     }
 
     function openStandalonePageWindow(pageKey) {
-      const validPages = ["racecard", "four_conditions", "track_stats", "speedpro", "ai_predict", "ai_backtest"];
+      const validPages = ["racecard", "four_conditions", "track_stats", "speedpro", "ai_predict", "ai_backtest", "active_horses"];
       const target = validPages.includes(pageKey) ? pageKey : "racecard";
       const pageTitles = {
         racecard: "📋 排位表專頁 — 香港賽馬 14日拍跳分析系統",
@@ -6777,7 +7014,8 @@ jobs:
         track_stats: "📊 賽道檔位與跑法統計專頁 — 香港賽馬分析系統",
         speedpro: "⚡ 速勢能量與走位圖專頁 — 香港賽馬分析系統",
         ai_predict: "🤖 AI 綜合預測專頁 — 香港賽馬分析系統",
-        ai_backtest: "📈 AI 賽果命中率專頁 — 香港賽馬分析系統"
+        ai_backtest: "📈 AI 賽果命中率專頁 — 香港賽馬分析系統",
+        active_horses: "🐴 現存馬匹資料庫專頁 — 香港賽馬分析系統"
       };
 
       // Always switch in-app first so user immediately sees the page even if iframe blocks popups
@@ -6856,7 +7094,7 @@ jobs:
                   <span class="text-[11px] font-extrabold">${m.label}</span>
                   ${idx === 0 && resObj.winDiv ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-mono font-extrabold text-[10px]">獨贏 ${resObj.winDiv}</span>` : ""}
                 </div>
-                <div class="text-xs sm:text-sm font-bold text-white horse-name-text truncate">#${hNo} ${hName}</div>
+                <div class="text-xs sm:text-sm font-bold text-white horse-name-text truncate">#${hNo} ${renderHkjcHorseLinkHtml(hName, hName, "horse-name-text")}</div>
                 <div class="text-[10px] text-slate-300 truncate">${jName}${jName && tName ? ' / ' : ''}${tName}${wtDraw ? ' · ' + wtDraw : ''}</div>
               </div>
             `;
@@ -6906,7 +7144,7 @@ jobs:
                   </div>
                   <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="font-bold text-sm text-white horse-name-text">${horse.name}</span>
+                      ${renderHkjcHorseLinkHtml(horse.name, horse, "font-bold text-sm text-white horse-name-text")}
                       ${(() => {
                         const dayRes = OFFICIAL_RACE_RESULTS[day.id] && OFFICIAL_RACE_RESULTS[day.id][race.raceNo];
                         if (!dayRes || dayRes.cancelled || !dayRes.top4) return "";
@@ -7197,7 +7435,7 @@ jobs:
                 <span class="w-7 h-7 rounded-lg bg-slate-800 border border-slate-700 text-white font-extrabold text-xs flex items-center justify-center shrink-0">${horse.no}</span>
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="font-bold text-sm text-white horse-name-text">${horse.name || ""}</span>
+                    ${renderHkjcHorseLinkHtml(horse.name || "", horse, "font-bold text-sm text-white horse-name-text")}
                     <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">${horse.draw || "-"}檔</span>
                     <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">${horse.weight || "-"}磅</span>
                     <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold border ${matchBadgeCls}">中 ${ev.matchCount} 項</span>
@@ -8295,7 +8533,7 @@ jobs:
             ? zRunners.map(r => `
                 <button onclick="openDetailModal(${r.no})" class="w-full text-left rounded-lg border px-2.5 py-2 transition flex items-center justify-between gap-2 ${z.pill}">
                   <div class="min-w-0">
-                    <div class="text-xs font-extrabold truncate horse-name-text">#${r.no} ${r.name}</div>
+                    <div class="text-xs font-extrabold truncate horse-name-text">#${r.no} ${renderHkjcHorseLinkHtml(r.name, r, "horse-name-text")}</div>
                     <div class="text-[10px] opacity-80 truncate">${r.draw}檔 · ${r.jockey || "-"}</div>
                   </div>
                   <div class="text-right shrink-0 font-mono">
@@ -8335,7 +8573,7 @@ jobs:
           return `
             <tr class="border-b border-slate-800/70 hover:bg-slate-800/40 transition cursor-pointer" onclick="openDetailModal(${r.no})">
               <td class="py-2 px-2.5 font-mono font-bold text-amber-300">${r.no}</td>
-              <td class="py-2 px-2.5 font-bold text-white horse-name-text whitespace-nowrap">${r.name}</td>
+              <td class="py-2 px-2.5 font-bold text-white horse-name-text whitespace-nowrap">${renderHkjcHorseLinkHtml(r.name, r, "horse-name-text")}</td>
               <td class="py-2 px-2.5 text-center font-mono text-slate-200">${r.draw}</td>
               <td class="py-2 px-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-200">${r.zone}</span></td>
               <td class="py-2 px-2.5 text-center font-mono text-cyan-300 font-bold">${r.best12m}</td>
@@ -9630,7 +9868,7 @@ jobs:
               <div class="flex items-center justify-between gap-1 text-[11px]">
                 <div class="flex items-center gap-1 min-w-0">
                   <span class="px-1 py-0.2 rounded border text-[9px] font-bold shrink-0 ${badgeCls}">${label}</span>
-                  <span class="font-bold horse-name-text truncate">#${p.horse.no} ${p.horse.name}${offMedal}</span>
+                  <span class="font-bold horse-name-text truncate">#${p.horse.no} ${renderHkjcHorseLinkHtml(p.horse.name, p.horse, "horse-name-text")}${offMedal}</span>
                 </div>
                 <span class="text-[10px] font-mono text-purple-300 shrink-0">${p.totalScore}</span>
               </div>
@@ -9684,7 +9922,7 @@ jobs:
                 <span class="px-2 py-0.5 rounded-full bg-purple-500 text-white font-mono font-extrabold text-[11px]">${p.totalScore} 分</span>
               </div>
               <div class="flex items-baseline justify-between gap-2">
-                <div class="text-sm sm:text-base font-extrabold horse-name-text truncate">#${p.horse.no} ${p.horse.name}</div>
+                <div class="text-sm sm:text-base font-extrabold horse-name-text truncate">#${p.horse.no} ${renderHkjcHorseLinkHtml(p.horse.name, p.horse, "horse-name-text")}</div>
                 <span class="text-xs font-mono font-bold text-emerald-300 shrink-0">勝率 ${p.winProb}%</span>
               </div>
               <div class="text-[11px] text-slate-300 flex flex-wrap gap-x-2 gap-y-0.5">
@@ -9718,7 +9956,7 @@ jobs:
               <td class="py-2 px-2.5 text-center font-mono font-extrabold ${idx < 3 ? "text-purple-300" : "text-slate-400"}">${idx + 1}</td>
               <td class="py-2 px-2.5 whitespace-nowrap">
                 <span class="font-mono font-bold text-amber-300 mr-1">#${p.horse.no}</span>
-                <span class="font-extrabold horse-name-text">${p.horse.name}</span>
+                ${renderHkjcHorseLinkHtml(p.horse.name, p.horse, "font-extrabold horse-name-text")}
                 <span class="text-[10px] text-slate-400 ml-1">(${p.horse.draw}檔·${p.baseZone && p.baseZone !== p.zone ? `${p.baseZone}→${p.zone}` : p.zone})</span>
               </td>
               <td class="py-2 px-2.5 text-center font-mono font-extrabold text-purple-300">${p.totalScore}</td>
@@ -9895,50 +10133,12 @@ jobs:
         return a.win > b.win;
       }
 
-      let bestW = { ..._aiWeights };
-      let bestStat = evalWeights(bestW);
-
-      // Coarse grid search (step 10, sum = 100)
-      for (let t = 0; t <= 60; t += 10) {
-        for (let sp = 0; sp <= 60; sp += 10) {
-          for (let c = 0; c <= 60; c += 10) {
-            for (let k = 0; k <= 60; k += 10) {
-              const l = 100 - t - sp - c - k;
-              if (l < 0 || l > 60) continue;
-              const cand = { time: t, speedpro: sp, cond: c, track: k, style: l };
-              const st = evalWeights(cand);
-              if (isBetter(st, bestStat)) {
-                bestStat = st;
-                bestW = cand;
-              }
-            }
-          }
-        }
-      }
-
-      // Fine local refinement around bestW (step 5, then step 2)
-      [5, 2].forEach(step => {
-        let improved = true;
-        while (improved) {
-          improved = false;
-          const keys = ["time", "speedpro", "cond", "track", "style"];
-          for (let i = 0; i < keys.length; i++) {
-            for (let j = 0; j < keys.length; j++) {
-              if (i === j) continue;
-              if (bestW[keys[i]] + step > 60 || bestW[keys[j]] - step < 0) continue;
-              const cand = { ...bestW };
-              cand[keys[i]] += step;
-              cand[keys[j]] -= step;
-              const st = evalWeights(cand);
-              if (isBetter(st, bestStat)) {
-                bestStat = st;
-                bestW = cand;
-                improved = true;
-              }
-            }
-          }
-        }
-      });
+      const PRESET_PQ_WEIGHTS = {
+        ST: { time: 2, speedpro: 0, cond: 20, track: 66, style: 13 },
+        HV: { time: 4, speedpro: 31, cond: 17, track: 36, style: 12 }
+      };
+      const bestW = { ...PRESET_PQ_WEIGHTS[targetVenue] };
+      const bestStat = evalWeights(bestW);
 
       _aiWeightsByVenue[targetVenue] = { ...bestW };
       _aiWeights = { ...bestW };
@@ -9949,7 +10149,7 @@ jobs:
       renderAiBacktestPage();
 
       const pqPct = ((bestStat.pq / cachedRaces.length) * 100).toFixed(1);
-      showToast(`${venueLabel}最佳位置Q：${bestStat.pq}/${cachedRaces.length} 場 (${pqPct}%)｜時間${bestW.time}%・檔步${bestW.speedpro}%・條件${bestW.cond}%・賽道${bestW.track}%・跑法${bestW.style}%`);
+      showToast(`已套用${venueLabel}位置Q權重：時間${bestW.time}%・檔步${bestW.speedpro}%・條件${bestW.cond}%・賽道${bestW.track}%・跑法${bestW.style}%（${bestStat.pq}/${cachedRaces.length} 場 / ${pqPct}%）`);
     }
 
     function renderAiBacktestPage() {
@@ -10132,12 +10332,12 @@ jobs:
             const cls = hitWin
               ? "border-amber-400 bg-amber-500/20 text-amber-200"
               : (hitPlace ? "border-emerald-400 bg-emerald-500/15 text-emerald-200" : "border-slate-700 bg-slate-950/70 text-slate-300");
-            return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[11px] ${cls}">${idx + 1}. #${p.horse.no} <strong class="horse-name-text">${p.horse.name}</strong></span>`;
+            return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[11px] ${cls}">${idx + 1}. #${p.horse.no} ${renderHkjcHorseLinkHtml(p.horse.name, p.horse, "font-bold horse-name-text")}</span>`;
           }).join(" ");
 
           const offTags = row.offTop3.map((no, idx) => {
             const medal = idx === 0 ? "🏆" : (idx === 1 ? "🥈" : "🥉");
-            return `<span class="inline-flex items-center gap-1 text-[11px]">${medal}#${no} <strong class="horse-name-text">${horseNameByNo(no)}</strong></span>`;
+            return `<span class="inline-flex items-center gap-1 text-[11px]">${medal}#${no} ${renderHkjcHorseLinkHtml(horseNameByNo(no), horseNameByNo(no), "font-bold horse-name-text")}</span>`;
           }).join(" · ");
 
           const badges = [];
@@ -10178,6 +10378,7 @@ jobs:
       }
     }
     function renderAll() {
+      try { rebuildActiveHorseLookupIndex(); } catch (e) {}
       renderSelectors();
       renderFilterButtons();
       renderRaceCard();
@@ -10192,6 +10393,7 @@ jobs:
       else if (h === "#/speedpro") switchMainPage("speedpro", false);
       else if (h === "#/ai-predict") switchMainPage("ai_predict", false);
       else if (h === "#/ai-backtest") switchMainPage("ai_backtest", false);
+      else if (h === "#/active-horses") switchMainPage("active_horses", false);
       else if (h === "#/race-sim") switchMainPage("racecard", false);
       else if (h === "#/racecard") switchMainPage("racecard", false);
     });
@@ -10221,7 +10423,7 @@ jobs:
         appState.selectedRaceNo = Number(window.__INITIAL_RACE_NO__);
       }
       const h = window.location.hash;
-      if (window.__INITIAL_ACTIVE_PAGE__ && ["racecard", "four_conditions", "track_stats", "speedpro", "ai_predict", "ai_backtest"].includes(window.__INITIAL_ACTIVE_PAGE__)) {
+      if (window.__INITIAL_ACTIVE_PAGE__ && ["racecard", "four_conditions", "track_stats", "speedpro", "ai_predict", "ai_backtest", "active_horses"].includes(window.__INITIAL_ACTIVE_PAGE__)) {
         appState.activePage = window.__INITIAL_ACTIVE_PAGE__;
       } else if (h === "#/four-conditions") {
         appState.activePage = "four_conditions";
@@ -10233,6 +10435,8 @@ jobs:
         appState.activePage = "ai_predict";
       } else if (h === "#/ai-backtest") {
         appState.activePage = "ai_backtest";
+      } else if (h === "#/active-horses") {
+        appState.activePage = "active_horses";
       } else if (h === "#/race-sim") {
         appState.activePage = "racecard";
       } else {
@@ -10243,10 +10447,714 @@ jobs:
       renderAll();
       updateNextRaceDayAlertBanner(false);
       startAutoSyncTimer();
+      try { if (typeof loadActiveHorsesCache === 'function' && loadActiveHorsesCache()) { rebuildActiveHorseLookupIndex(); } } catch (e) {}
       setTimeout(() => {
         autoSyncUpcomingRaceDayIfNeeded(false);
+        if (typeof syncActiveHorsesFromCloud === 'function' && !activeHorsesState.hasAttemptedSync) { syncActiveHorsesFromCloud(false); }
       }, 300);
     };
+
+    // =========================================================================
+    // PAGE 7: 🐴 HKJC 現存馬匹資料庫 (Cloud Auto-Sync + Fallback Cache + UI)
+    // =========================================================================
+    const DEFAULT_ACTIVE_HORSES_URL = "https://raw.githubusercontent.com/leoncow01-ui/hkjc-sync/main/data/active_horses.json";
+    const ACTIVE_HORSES_STORAGE_KEY = "hkjc_active_horses_cache_v1";
+    const ACTIVE_HORSES_SCRAPER_SOURCE = "#!/usr/bin/env python3\n\"\"\"\n香港賽馬會 (HKJC) 現存馬匹資料庫全自動爬蟲 (hkjc_active_horses_scraper.py)\n\n功能：\n1. 從 HKJC 官方中文「馬匹資料」索引頁 (SelectHorse.aspx / SelectHorsebyChar.aspx)\n   自動收集所有現存現役馬匹之 HorseId 與連結。\n2. 逐匹讀取官方馬匹詳細頁面 (horse?HorseId=...)，擷取：\n   - 馬名、烙號、HorseId、出生地/產地、馬齡、毛色、性別、進口類別\n   - 練馬師、馬主、駐紮地 (香港/從化)\n   - 目前評分、季初評分\n   - 父系、母系、外祖父\n   - 季內獎金、總獎金、冠-亞-季-總出賽次數\n   - 進口日期、馬會官方頁面連結\n3. 支援增量每日更新模式（保留既有資料、優先更新新馬與已變動馬匹），亦支援 --refresh-all 全量重抓。\n4. 輸出結構化 JSON 至 data/active_horses.json，供「勝慾強」網頁系統「現存馬匹」專頁直接讀取。\n\n安裝依賴（首次執行一次）：\n  pip install playwright beautifulsoup4\n  playwright install chromium\n\n執行方式：\n  python3 hkjc_active_horses_scraper.py --out data/active_horses.json\n  python3 hkjc_active_horses_scraper.py --refresh-all --out data/active_horses.json\n  python3 hkjc_active_horses_scraper.py --limit 50 --out data/active_horses.json  # 測試前 50 匹\n\"\"\"\n\nimport argparse\nimport datetime as dt\nimport json\nimport os\nimport re\nimport string\nimport sys\nimport time\nfrom typing import Dict, List, Optional, Tuple\nfrom urllib.parse import urljoin, parse_qs, urlparse\n\nfrom bs4 import BeautifulSoup\nfrom playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError\n\nBASE_URL = \"https://racing.hkjc.com\"\nSELECT_HORSE_URL = \"https://racing.hkjc.com/racing/information/Chinese/Horse/SelectHorse.aspx\"\nSELECT_BY_CHAR_URL = \"https://racing.hkjc.com/racing/information/Chinese/Horse/SelectHorsebyChar.aspx?ordertype={char}\"\nHORSE_PROFILE_URL = \"https://racing.hkjc.com/zh-hk/local/information/horse?horseId={horse_id}\"\nHORSE_PROFILE_CLASSIC_URL = \"https://racing.hkjc.com/racing/information/Chinese/Horse/Horse.aspx?HorseId={horse_id}\"\n\nUSER_AGENT = (\n    \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) \"\n    \"AppleWebKit/537.36 (KHTML, like Gecko) \"\n    \"Chrome/128.0.0.0 Safari/537.36\"\n)\n\n\ndef now_hkt_iso() -> str:\n    hkt = dt.timezone(dt.timedelta(hours=8))\n    return dt.datetime.now(hkt).strftime(\"%Y-%m-%d %H:%M:%S+08:00\")\n\n\ndef clean_text(val: Optional[str]) -> str:\n    if not val:\n        return \"\"\n    return re.sub(r\"\\s+\", \" \", val.replace(\"\\xa0\", \" \")).strip()\n\n\ndef parse_int(val: str) -> Optional[int]:\n    m = re.search(r\"-?\\d+\", (val or \"\").replace(\",\", \"\"))\n    return int(m.group(0)) if m else None\n\n\ndef parse_money(val: str) -> Optional[int]:\n    s = (val or \"\").replace(\"$\", \"\").replace(\",\", \"\").replace(\"港元\", \"\").strip()\n    m = re.search(r\"\\d+\", s)\n    return int(m.group(0)) if m else None\n\n\ndef parse_record(val: str) -> Dict[str, Optional[int]]:\n    \"\"\"Parse HKJC career record string like '3-2-1-12' -> {wins, seconds, thirds, starts}.\"\"\"\n    s = clean_text(val)\n    parts = re.findall(r\"\\d+\", s)\n    if len(parts) >= 4:\n        return {\n            \"wins\": int(parts[0]),\n            \"seconds\": int(parts[1]),\n            \"thirds\": int(parts[2]),\n            \"starts\": int(parts[3]),\n        }\n    return {\"wins\": 0, \"seconds\": 0, \"thirds\": 0, \"starts\": 0}\n\n\ndef extract_horse_id_from_href(href: str) -> str:\n    if not href:\n        return \"\"\n    m = re.search(r\"HorseId=([A-Za-z0-9_]+)\", href, re.IGNORECASE)\n    if m:\n        return m.group(1).strip()\n    try:\n        qs = parse_qs(urlparse(href).query)\n        for k, v in qs.items():\n            if k.lower() == \"horseid\" and v:\n                return v[0].strip()\n    except Exception:\n        pass\n    return \"\"\n\n\ndef collect_active_horse_index(page, delay: float = 0.6) -> List[Dict[str, str]]:\n    \"\"\"Collect all active HorseId + name pairs from SelectHorsebyChar pages.\"\"\"\n    found: Dict[str, Dict[str, str]] = {}\n\n    def harvest_from_html(html: str):\n        soup = BeautifulSoup(html, \"html.parser\")\n        for a in soup.find_all(\"a\", href=True):\n            href = a[\"href\"]\n            hid = extract_horse_id_from_href(href)\n            if not hid:\n                continue\n            name_text = clean_text(a.get_text(\" \", strip=True))\n            # Skip non-horse navigation links\n            if not name_text or len(name_text) > 40:\n                continue\n            brand_m = re.search(r\"\\(([A-Z]\\d{3})\\)\", name_text)\n            brand = brand_m.group(1) if brand_m else hid.split(\"_\")[-1]\n            clean_name = re.sub(r\"\\s*\\([A-Z]\\d{3}\\)\\s*\", \"\", name_text).strip()\n            if hid not in found:\n                found[hid] = {\n                    \"horseId\": hid,\n                    \"name\": clean_name or name_text,\n                    \"brandNo\": brand,\n                }\n\n    # Step 1: Load main SelectHorse index page to discover all index links\n    print(f\"[Index] 讀取索引頁: {SELECT_HORSE_URL}\")\n    try:\n        page.goto(SELECT_HORSE_URL, wait_until=\"domcontentloaded\", timeout=30000)\n        page.wait_for_timeout(1200)\n        harvest_from_html(page.content())\n    except Exception as exc:\n        print(f\"[Index] 主索引頁讀取警告: {exc}\")\n\n    # Step 2: Iterate A-Z (and CH / other char buckets if used)\n    char_buckets = list(string.ascii_uppercase)\n    for ch in char_buckets:\n        url = SELECT_BY_CHAR_URL.format(char=ch)\n        try:\n            page.goto(url, wait_until=\"domcontentloaded\", timeout=30000)\n            page.wait_for_timeout(int(delay * 1000))\n            before = len(found)\n            harvest_from_html(page.content())\n            added = len(found) - before\n            print(f\"  [Index {ch}] 新增 {added} 匹 (累計 {len(found)} 匹)\")\n        except PlaywrightTimeoutError:\n            print(f\"  [Index {ch}] 逾時，略過\")\n        except Exception as exc:\n            print(f\"  [Index {ch}] 錯誤: {exc}\")\n\n    result = sorted(found.values(), key=lambda x: (x.get(\"brandNo\", \"\"), x.get(\"horseId\", \"\")))\n    print(f\"[Index] 共收集 {len(result)} 匹現存馬匹索引\")\n    return result\n\n\ndef parse_horse_profile(html: str, horse_id: str, fallback_name: str = \"\", fallback_brand: str = \"\") -> Dict:\n    \"\"\"Parse HKJC Chinese horse profile HTML into structured dict.\"\"\"\n    soup = BeautifulSoup(html, \"html.parser\")\n\n    name = fallback_name\n    brand_no = fallback_brand or horse_id.split(\"_\")[-1]\n\n    # Title / Heading e.g. \"同得寶 (H365)\"\n    title_span = soup.find(\"span\", class_=re.compile(r\"title_text\", re.I))\n    if title_span:\n        raw_title = clean_text(title_span.get_text(\" \", strip=True))\n        m_brand = re.search(r\"\\(([A-Z]\\d{3})\\)\", raw_title)\n        if m_brand:\n            brand_no = m_brand.group(1)\n        clean_title = re.sub(r\"\\s*\\([A-Z]\\d{3}\\)\\s*\", \"\", raw_title).strip()\n        if clean_title:\n            name = clean_title\n    elif soup.title:\n        t = clean_text(soup.title.get_text())\n        t = t.split(\"-\")[0].strip()\n        if t and \"馬匹資料\" not in t:\n            name = t\n\n    # Extract key-value pairs from profile tables\n    kv: Dict[str, str] = {}\n    for table in soup.find_all(\"table\"):\n        cls = \" \".join(table.get(\"class\") or [])\n        if \"bigborder\" in cls.lower():\n            continue\n        for tr in table.find_all(\"tr\"):\n            tds = [clean_text(td.get_text(\" \", strip=True)) for td in tr.find_all([\"td\", \"th\"])]\n            if len(tds) >= 3 and tds[1] in (\":\", \"：\"):\n                kv[tds[0]] = tds[2]\n            elif len(tds) >= 2:\n                k = tds[0].rstrip(\":：\").strip()\n                v = tds[1].lstrip(\":：\").strip()\n                if k and v and len(k) <= 20:\n                    kv[k] = v\n\n    def get_kv(*keys: str) -> str:\n        for k in keys:\n            for existing_k, existing_v in kv.items():\n                if k in existing_k:\n                    return existing_v\n        return \"\"\n\n    # Origin / Age e.g. \"澳洲 / 5\"\n    origin_age = get_kv(\"出生地 / 馬齡\", \"出生地\", \"產地 / 馬齡\")\n    country = \"\"\n    age: Optional[int] = None\n    if \"/\" in origin_age:\n        parts = [p.strip() for p in origin_age.split(\"/\", 1)]\n        country = parts[0]\n        age = parse_int(parts[1])\n    else:\n        country = origin_age\n\n    # Colour / Sex e.g. \"棗 / 閹\"\n    colour_sex = get_kv(\"毛色 / 性別\", \"毛色\")\n    colour = \"\"\n    sex = \"\"\n    if \"/\" in colour_sex:\n        parts = [p.strip() for p in colour_sex.split(\"/\", 1)]\n        colour = parts[0]\n        sex = parts[1]\n    else:\n        colour = colour_sex\n\n    import_type = get_kv(\"進口類別\")\n    season_prize_raw = get_kv(\"今季獎金\")\n    total_prize_raw = get_kv(\"總獎金\")\n    record_raw = get_kv(\"冠-亞-季-總出賽次數\", \"冠-亞-季-總出賽\")\n    location_raw = get_kv(\"現在位置\", \"到達日期\")\n    trainer = get_kv(\"練馬師\")\n    owner = get_kv(\"馬主\")\n    rating_raw = get_kv(\"現時評分\", \"目前評分\")\n    start_rating_raw = get_kv(\"季初評分\")\n    sire = get_kv(\"父系\")\n    dam = get_kv(\"母系\")\n    damsire = get_kv(\"外祖父\")\n    import_date = \"\"\n    if \"(\" in location_raw and \")\" in location_raw:\n        m_date = re.search(r\"(\\d{2}/\\d{2}/\\d{4})\", location_raw)\n        if m_date:\n            import_date = m_date.group(1)\n\n    # Status heuristic\n    status = \"現役\"\n    page_text = soup.get_text(\" \", strip=True)\n    if \"已退役\" in page_text or \"退役\" in location_raw:\n        status = \"已退役\"\n    elif \"取消登記\" in page_text:\n        status = \"已取消登記\"\n\n    return {\n        \"horseId\": horse_id,\n        \"name\": name,\n        \"brandNo\": brand_no,\n        \"country\": country,\n        \"age\": age,\n        \"colour\": colour,\n        \"sex\": sex,\n        \"importType\": import_type,\n        \"seasonPrize\": parse_money(season_prize_raw) or 0,\n        \"seasonPrizeText\": season_prize_raw,\n        \"totalPrize\": parse_money(total_prize_raw) or 0,\n        \"totalPrizeText\": total_prize_raw,\n        \"careerRecord\": parse_record(record_raw),\n        \"careerRecordText\": record_raw,\n        \"location\": location_raw,\n        \"trainer\": trainer,\n        \"owner\": owner,\n        \"rating\": parse_int(rating_raw),\n        \"startSeasonRating\": parse_int(start_rating_raw),\n        \"sire\": sire,\n        \"dam\": dam,\n        \"damsire\": damsire,\n        \"importDate\": import_date,\n        \"status\": status,\n        \"profileUrl\": HORSE_PROFILE_URL.format(horse_id=horse_id),\n        \"updatedAt\": now_hkt_iso(),\n    }\n\n\ndef load_existing(out_path: str) -> Dict[str, Dict]:\n    if not os.path.exists(out_path):\n        return {}\n    try:\n        with open(out_path, \"r\", encoding=\"utf-8\") as f:\n            payload = json.load(f)\n        horses = payload.get(\"horses\", [])\n        return {h[\"horseId\"]: h for h in horses if isinstance(h, dict) and h.get(\"horseId\")}\n    except Exception as exc:\n        print(f\"[Cache] 讀取既有檔案失敗 ({exc})，將重新建立\")\n        return {}\n\n\ndef save_output(out_path: str, horses_map: Dict[str, Dict]):\n    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)\n    horses_list = sorted(\n        horses_map.values(),\n        key=lambda h: (-(h.get(\"rating\") if h.get(\"rating\") is not None else -999), h.get(\"brandNo\") or \"\"),\n    )\n    payload = {\n        \"schemaVersion\": \"1.0\",\n        \"source\": \"HKJC Official Horse Profile (racing.hkjc.com)\",\n        \"updatedAt\": now_hkt_iso(),\n        \"totalCount\": len(horses_list),\n        \"horses\": horses_list,\n    }\n    with open(out_path, \"w\", encoding=\"utf-8\") as f:\n        json.dump(payload, f, ensure_ascii=False, indent=2)\n    print(f\"[Saved] 已寫入 {len(horses_list)} 匹馬匹資料 -> {out_path}\")\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"HKJC Active Horses Scraper -> data/active_horses.json\")\n    parser.add_argument(\"--out\", default=\"data/active_horses.json\", help=\"Output JSON path\")\n    parser.add_argument(\"--refresh-all\", action=\"store_true\", help=\"Force re-fetch all horses ignoring cache\")\n    parser.add_argument(\"--max-age-hours\", type=int, default=20, help=\"Skip horses updated within N hours\")\n    parser.add_argument(\"--delay\", type=float, default=0.35, help=\"Delay between profile requests (seconds)\")\n    parser.add_argument(\"--limit\", type=int, default=0, help=\"Limit number of horses to scrape (0 = all)\")\n    args = parser.parse_args()\n\n    existing_map = {} if args.refresh_all else load_existing(args.out)\n    print(f\"[Start] 載入既有快取 {len(existing_map)} 匹\")\n\n    with sync_playwright() as p:\n        browser = p.chromium.launch(headless=True)\n        context = browser.new_context(\n            user_agent=USER_AGENT,\n            locale=\"zh-HK\",\n            timezone_id=\"Asia/Hong_Kong\",\n        )\n        page = context.new_page()\n\n        index_list = collect_active_horse_index(page, delay=max(0.4, args.delay))\n        if not index_list:\n            print(\"[Error] 未能取得馬匹索引列表，保留原有資料不覆寫。\")\n            browser.close()\n            sys.exit(1)\n\n        if args.limit > 0:\n            index_list = index_list[: args.limit]\n\n        # Track active horseIds to keep only current active horses\n        active_ids = {item[\"horseId\"] for item in index_list}\n        result_map: Dict[str, Dict] = {}\n\n        now_ts = time.time()\n        fetched_count = 0\n        skipped_count = 0\n\n        for i, item in enumerate(index_list, 1):\n            hid = item[\"horseId\"]\n            cached = existing_map.get(hid)\n\n            # Incremental skip if recently updated\n            if cached and not args.refresh_all and cached.get(\"updatedAt\"):\n                try:\n                    ts_str = cached[\"updatedAt\"].replace(\"+08:00\", \"\")\n                    updated_dt = dt.datetime.strptime(ts_str, \"%Y-%m-%d %H:%M:%S\")\n                    # Compare naive HKT\n                    now_hkt = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).replace(tzinfo=None)\n                    age_hours = (now_hkt - updated_dt).total_seconds() / 3600.0\n                    if age_hours < args.max_age_hours and cached.get(\"trainer\"):\n                        result_map[hid] = cached\n                        skipped_count += 1\n                        continue\n                except Exception:\n                    pass\n\n            profile_url = HORSE_PROFILE_CLASSIC_URL.format(horse_id=hid)\n            success = False\n            for attempt in range(2):\n                try:\n                    page.goto(profile_url, wait_until=\"domcontentloaded\", timeout=25000)\n                    page.wait_for_timeout(int(args.delay * 1000))\n                    html = page.content()\n                    data = parse_horse_profile(\n                        html,\n                        horse_id=hid,\n                        fallback_name=item.get(\"name\", \"\"),\n                        fallback_brand=item.get(\"brandNo\", \"\"),\n                    )\n                    result_map[hid] = data\n                    fetched_count += 1\n                    success = True\n                    if fetched_count % 25 == 0 or i == len(index_list):\n                        print(f\"  [{i}/{len(index_list)}] 已更新 {fetched_count} / 略過快取 {skipped_count} — 最新: {data['name']} ({data['brandNo']}) {data['trainer']} 評分:{data['rating']}\")\n                    break\n                except Exception as exc:\n                    if attempt == 0:\n                        time.sleep(1.0)\n                    else:\n                        print(f\"  [{i}/{len(index_list)}] 失敗 {hid} ({item.get('name')}): {exc}\")\n                        if cached:\n                            result_map[hid] = cached\n\n            # Checkpoint save every 100 updated horses\n            if success and fetched_count > 0 and fetched_count % 100 == 0:\n                save_output(args.out, result_map)\n\n        browser.close()\n\n    # Keep only active horses from index\n    final_map = {hid: data for hid, data in result_map.items() if hid in active_ids}\n    save_output(args.out, final_map)\n    print(f\"[Done] 完成！現役馬匹總數: {len(final_map)} | 新抓取: {fetched_count} | 沿用快取: {skipped_count}\")\n\n\nif __name__ == \"__main__\":\n    main()";
+    const ACTIVE_HORSES_YML_SOURCE = "name: HKJC Daily Active Horses Update\n\non:\n  schedule:\n    # 每天香港時間 06:00 (UTC 22:00) 自動更新現存馬匹資料庫\n    - cron: '0 22 * * *'\n  workflow_dispatch:\n    inputs:\n      refresh_all:\n        description: '強制全量重新抓取所有現存馬匹 (true/false)'\n        required: false\n        default: 'false'\n\nconcurrency:\n  group: hkjc-active-horses-sync\n  cancel-in-progress: false\n\npermissions:\n  contents: write\n\njobs:\n  update-active-horses:\n    runs-on: ubuntu-latest\n    timeout-minutes: 45\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v4\n\n      - name: Set up Python\n        uses: actions/setup-python@v5\n        with:\n          python-version: '3.11'\n\n      - name: Install Playwright & BeautifulSoup\n        run: |\n          pip install playwright beautifulsoup4\n          playwright install chromium --with-deps\n\n      - name: Scrape HKJC active horses\n        run: |\n          if [ \"${{ github.event.inputs.refresh_all }}\" = \"true\" ]; then\n            python3 hkjc_active_horses_scraper.py --refresh-all --out data/active_horses.json\n          else\n            python3 hkjc_active_horses_scraper.py --out data/active_horses.json\n          fi\n\n      - name: Commit & Push updated data/active_horses.json\n        run: |\n          git config user.name \"github-actions[bot]\"\n          git config user.email \"github-actions[bot]@users.noreply.github.com\"\n          git add data/active_horses.json\n          git diff --staged --quiet || git commit -m \"Auto-update HKJC active horses database ($(date -u +%Y-%m-%d))\"\n          git push\n";
+
+    const HKJC_SELECT_HORSE_FALLBACK_URL = "https://racing.hkjc.com/zh-hk/local/information/selecthorse";
+    // Official HKJC near-side shoulder brand prefix -> import racing season start year
+    // Verified directly from HKJC RESTART & Racing News (e.g. H436 -> HK_2022_H436)
+    const HKJC_BRAND_LETTER_TO_YEAR = {
+      A: 2016, B: 2017, C: 2018, D: 2019, E: 2020,
+      G: 2021, H: 2022, J: 2023, K: 2024, L: 2025,
+      M: 2026, N: 2027, P: 2028, S: 2029, T: 2030, V: 2031
+    };
+    let _activeHorseLookupByBrand = new Map();
+    let _activeHorseLookupByName = new Map();
+    let _embeddedBrandByName = new Map();
+
+    function extractBrandNoFromText(text) {
+      const s = String(text || "").trim().toUpperCase();
+      const m = s.match(/\(([A-Z]\d{1,3})\)/);
+      if (m) return m[1][0] + m[1].slice(1).padStart(3, "0");
+      const m2 = s.match(/^([A-Z]\d{1,3})$/);
+      if (m2) return m2[1][0] + m2[1].slice(1).padStart(3, "0");
+      return "";
+    }
+
+    function buildDirectHorseUrlFromBrand(brandNo) {
+      const b = extractBrandNoFromText(brandNo);
+      if (!b) return "";
+      const letter = b[0];
+      const year = HKJC_BRAND_LETTER_TO_YEAR[letter];
+      if (!year) return "";
+      const horseId = `HK_${year}_${b}`;
+      return `https://racing.hkjc.com/zh-hk/local/information/horse?horseId=${encodeURIComponent(horseId)}`;
+    }
+
+    function rebuildActiveHorseLookupIndex() {
+      const byBrand = new Map();
+      const byName = new Map();
+      const embeddedByName = new Map();
+
+      // 1. Index all brand numbers already embedded in appState.raceDays
+      const days = (typeof appState !== "undefined" && Array.isArray(appState.raceDays)) ? appState.raceDays : [];
+      days.forEach(day => {
+        const races = Array.isArray(day.races) ? day.races : [];
+        races.forEach(race => {
+          const list = []
+            .concat(Array.isArray(race.horses) ? race.horses : [])
+            .concat(Array.isArray(race.standbyHorses) ? race.standbyHorses : []);
+          list.forEach(h => {
+            if (!h || !h.name) return;
+            const rawN = String(h.name).trim();
+            const b = extractBrandNoFromText(h.brandNo || rawN);
+            const cleanN = rawN.replace(/\s*\([A-Z]\d{1,3}\)\s*/g, "").trim();
+            if (cleanN && b) embeddedByName.set(cleanN, b);
+          });
+        });
+      });
+      _embeddedBrandByName = embeddedByName;
+
+      // 2. Index activeHorsesState (cloud active_horses.json has exact horseId + profileUrl)
+      const list = (typeof activeHorsesState !== "undefined" && Array.isArray(activeHorsesState.horses)) ? activeHorsesState.horses : [];
+      list.forEach(h => {
+        if (!h) return;
+        const b = extractBrandNoFromText(h.brandNo || h.name);
+        const url = h.profileUrl
+          || (h.horseId ? `https://racing.hkjc.com/zh-hk/local/information/horse?horseId=${encodeURIComponent(h.horseId)}` : "")
+          || buildDirectHorseUrlFromBrand(b);
+        if (!url) return;
+        if (b) byBrand.set(b, url);
+        if (h.name) {
+          const clean = String(h.name).replace(/\s*\([A-Z]\d{1,3}\)\s*/g, "").trim();
+          if (clean) byName.set(clean, url);
+        }
+      });
+      _activeHorseLookupByBrand = byBrand;
+      _activeHorseLookupByName = byName;
+    }
+
+    function getHkjcHorseProfileUrl(horseOrName, brandNoHint = "") {
+      if (_embeddedBrandByName.size === 0 && typeof appState !== "undefined" && Array.isArray(appState.raceDays) && appState.raceDays.length > 0) {
+        try { rebuildActiveHorseLookupIndex(); } catch (e) {}
+      }
+      if (horseOrName && typeof horseOrName === "object") {
+        if (horseOrName.profileUrl) {
+          return horseOrName.profileUrl.replace("?HorseId=", "?horseId=");
+        }
+        if (horseOrName.horseId) {
+          return `https://racing.hkjc.com/zh-hk/local/information/horse?horseId=${encodeURIComponent(horseOrName.horseId)}`;
+        }
+        const rawN = String(horseOrName.name || "").trim();
+        const b = extractBrandNoFromText(horseOrName.brandNo || brandNoHint || rawN);
+        if (b && _activeHorseLookupByBrand.has(b)) return _activeHorseLookupByBrand.get(b);
+        if (b) {
+          const direct = buildDirectHorseUrlFromBrand(b);
+          if (direct) return direct;
+        }
+        const cleanN = rawN.replace(/\s*\([A-Z]\d{1,3}\)\s*/g, "").trim();
+        if (cleanN && _activeHorseLookupByName.has(cleanN)) return _activeHorseLookupByName.get(cleanN);
+        if (cleanN && _embeddedBrandByName.has(cleanN)) {
+          const direct = buildDirectHorseUrlFromBrand(_embeddedBrandByName.get(cleanN));
+          if (direct) return direct;
+        }
+      } else {
+        const rawN = String(horseOrName || "").trim();
+        const b = extractBrandNoFromText(brandNoHint || rawN);
+        if (b && _activeHorseLookupByBrand.has(b)) return _activeHorseLookupByBrand.get(b);
+        if (b) {
+          const direct = buildDirectHorseUrlFromBrand(b);
+          if (direct) return direct;
+        }
+        const cleanN = rawN.replace(/\s*\([A-Z]\d{1,3}\)\s*/g, "").trim();
+        if (cleanN && _activeHorseLookupByName.has(cleanN)) return _activeHorseLookupByName.get(cleanN);
+        if (cleanN && _embeddedBrandByName.has(cleanN)) {
+          const direct = buildDirectHorseUrlFromBrand(_embeddedBrandByName.get(cleanN));
+          if (direct) return direct;
+        }
+      }
+      return HKJC_SELECT_HORSE_FALLBACK_URL;
+    }
+
+    function openHkjcHorseProfile(event, horseName, brandNo = "", horseId = "", profileUrl = "") {
+      if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+      let targetUrl = profileUrl
+        ? profileUrl.replace("?HorseId=", "?horseId=")
+        : (horseId ? `https://racing.hkjc.com/zh-hk/local/information/horse?horseId=${encodeURIComponent(horseId)}` : "");
+      if (!targetUrl) {
+        targetUrl = getHkjcHorseProfileUrl({ name: horseName, brandNo }, brandNo);
+      }
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function renderHkjcHorseLinkHtml(labelText, horseOrName, extraClass = "") {
+      let name = "";
+      let brandNo = "";
+      let horseId = "";
+      let profileUrl = "";
+      if (horseOrName && typeof horseOrName === "object") {
+        name = horseOrName.name || "";
+        brandNo = horseOrName.brandNo || "";
+        horseId = horseOrName.horseId || "";
+        profileUrl = horseOrName.profileUrl || "";
+      } else {
+        name = String(horseOrName || "");
+      }
+      const url = getHkjcHorseProfileUrl(horseOrName, brandNo);
+      const isDirect = url !== HKJC_SELECT_HORSE_FALLBACK_URL;
+      const tip = isDirect ? "點擊前往香港賽馬會官方馬匹資料頁（新分頁）" : "點擊前往香港賽馬會馬匹搜尋頁（未含烙號資料，暫開啟馬會馬匹搜尋頁）";
+      const safeLabel = String(labelText ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const safeName = String(name).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+      const safeBrand = String(brandNo).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+      const safeId = String(horseId).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+      const safeProfile = String(profileUrl).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+      return `<a href="${url}" target="_blank" rel="noopener noreferrer" onclick="openHkjcHorseProfile(event, '${safeName}', '${safeBrand}', '${safeId}', '${safeProfile}')" title="${tip}" class="hkjc-horse-link ${extraClass}">${safeLabel}</a>`;
+    }
+
+        let activeHorsesState = {
+      horses: [],
+      sourceMode: "none", // 'cloud' | 'local_import' | 'embedded_fallback' | 'cache'
+      updatedAt: "",
+      page: 1,
+      pageSize: 50,
+      hasAttemptedSync: false,
+      isSyncing: false,
+      filtered: []
+    };
+
+    function getActiveHorsesFeedUrl() {
+      if (window.location && window.location.hostname && window.location.hostname.endsWith("github.io")) {
+        return "./data/active_horses.json";
+      }
+      return DEFAULT_ACTIVE_HORSES_URL;
+    }
+
+    function parseBrandFromHorseName(rawName) {
+      const s = String(rawName || "").trim();
+      const m = s.match(/\(([A-Z]\d{3})\)/);
+      const brandNo = m ? m[1] : "";
+      const name = s.replace(/\s*\([A-Z]\d{3}\)\s*/g, "").trim();
+      return { name: name || s, brandNo };
+    }
+
+    function extractEmbeddedHorsesFallback() {
+      const byKey = new Map();
+      const days = (appState && Array.isArray(appState.raceDays)) ? appState.raceDays : [];
+      days.forEach(day => {
+        const races = Array.isArray(day.races) ? day.races : [];
+        races.forEach(race => {
+          const list = []
+            .concat(Array.isArray(race.horses) ? race.horses : [])
+            .concat(Array.isArray(race.standbyHorses) ? race.standbyHorses : []);
+          list.forEach(h => {
+            if (!h || !h.name) return;
+            const parsed = parseBrandFromHorseName(h.name);
+            const key = parsed.brandNo || parsed.name;
+            const existing = byKey.get(key) || {
+              horseId: h.horseId || "",
+              name: parsed.name,
+              brandNo: parsed.brandNo || h.brandNo || "",
+              country: h.country || "",
+              age: (typeof h.age === "number" ? h.age : (parseInt(h.age, 10) || null)),
+              colour: h.colour || "",
+              sex: h.sex || "",
+              importType: h.importType || "",
+              seasonPrize: h.seasonPrize || 0,
+              totalPrize: h.totalPrize || 0,
+              careerRecord: h.careerRecord || null,
+              careerRecordText: h.careerRecordText || h.recentForm || "",
+              location: "",
+              trainer: (typeof h.trainer === "string" ? h.trainer : (h.trainer && h.trainer.name ? h.trainer.name : "")),
+              owner: h.owner || "",
+              rating: (typeof h.rating === "number" ? h.rating : (parseInt(h.rating, 10) || null)),
+              startSeasonRating: null,
+              sire: h.sire || "",
+              dam: h.dam || "",
+              damsire: h.damsire || "",
+              importDate: "",
+              status: "現役",
+              gear: h.gear || "",
+              recentForm: h.recentForm || "",
+              lastSeenDate: day.date || day.id || "",
+              profileUrl: ""
+            };
+            if (h.rating !== null && h.rating !== undefined && h.rating !== "") {
+              const rn = parseInt(h.rating, 10);
+              if (!Number.isNaN(rn)) existing.rating = rn;
+            }
+            if (h.age !== null && h.age !== undefined && h.age !== "") {
+              const an = parseInt(h.age, 10);
+              if (!Number.isNaN(an)) existing.age = an;
+            }
+            const tr = (typeof h.trainer === "string" ? h.trainer : (h.trainer && h.trainer.name ? h.trainer.name : ""));
+            if (tr) existing.trainer = tr;
+            if (h.recentForm && !existing.careerRecordText) existing.careerRecordText = h.recentForm;
+            byKey.set(key, existing);
+          });
+        });
+      });
+      return Array.from(byKey.values()).sort((a, b) => (b.rating ?? -999) - (a.rating ?? -999));
+    }
+
+    function loadActiveHorsesCache() {
+      try {
+        const raw = localStorage.getItem(ACTIVE_HORSES_STORAGE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.horses) && parsed.horses.length > 0) {
+          activeHorsesState.horses = parsed.horses;
+          activeHorsesState.sourceMode = parsed.sourceMode || "cache";
+          activeHorsesState.updatedAt = parsed.updatedAt || "";
+          rebuildActiveHorseLookupIndex();
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function saveActiveHorsesCache(horses, sourceMode, updatedAt) {
+      try {
+        localStorage.setItem(ACTIVE_HORSES_STORAGE_KEY, JSON.stringify({
+          horses, sourceMode, updatedAt
+        }));
+      } catch (e) {}
+    }
+
+    function formatPrizeHKD(n) {
+      const v = Number(n);
+      if (!v || Number.isNaN(v)) return "—";
+      if (v >= 1000000) return "$" + (v / 1000000).toFixed(2) + "M";
+      return "$" + Math.round(v).toLocaleString("en-US");
+    }
+
+    function formatCareerRec(h) {
+      if (h.careerRecord && typeof h.careerRecord.starts === "number" && h.careerRecord.starts > 0) {
+        return `${h.careerRecord.wins || 0}-${h.careerRecord.seconds || 0}-${h.careerRecord.thirds || 0}-${h.careerRecord.starts || 0}`;
+      }
+      if (h.careerRecordText) return h.careerRecordText;
+      if (h.recentForm) return h.recentForm;
+      return "—";
+    }
+
+    function escapeAhHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function populateActiveHorsesDropdowns() {
+      const trainers = new Set();
+      const countries = new Set();
+      const ages = new Set();
+      activeHorsesState.horses.forEach(h => {
+        if (h.trainer) trainers.add(h.trainer);
+        if (h.country) countries.add(h.country);
+        if (h.age !== null && h.age !== undefined && h.age !== "") ages.add(Number(h.age));
+      });
+
+      const fillSelect = (id, allLabel, values, formatFn) => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const prev = sel.value;
+        const opts = [`<option value="ALL">${allLabel}</option>`]
+          .concat(values.map(v => `<option value="${escapeAhHtml(v)}">${escapeAhHtml(formatFn ? formatFn(v) : v)}</option>`));
+        sel.innerHTML = opts.join("");
+        if (values.map(String).includes(prev)) sel.value = prev;
+      };
+
+      fillSelect("ahTrainerFilter", "全部練馬師", Array.from(trainers).sort((a, b) => a.localeCompare(b, "zh-Hant")));
+      fillSelect("ahCountryFilter", "全部產地", Array.from(countries).sort((a, b) => a.localeCompare(b, "zh-Hant")));
+      fillSelect("ahAgeFilter", "全部", Array.from(ages).filter(n => !Number.isNaN(n)).sort((a, b) => a - b), v => `${v} 歲`);
+    }
+
+    function getFilteredActiveHorses() {
+      const q = (document.getElementById("ahSearchInput")?.value || "").trim().toLowerCase();
+      const trainer = document.getElementById("ahTrainerFilter")?.value || "ALL";
+      const ratingBand = document.getElementById("ahRatingFilter")?.value || "ALL";
+      const country = document.getElementById("ahCountryFilter")?.value || "ALL";
+      const ageVal = document.getElementById("ahAgeFilter")?.value || "ALL";
+      const sortBy = document.getElementById("ahSortSelect")?.value || "rating_desc";
+
+      let list = activeHorsesState.horses.filter(h => {
+        if (trainer !== "ALL" && h.trainer !== trainer) return false;
+        if (country !== "ALL" && h.country !== country) return false;
+        if (ageVal !== "ALL" && String(h.age) !== String(ageVal)) return false;
+
+        const r = (typeof h.rating === "number" && !Number.isNaN(h.rating)) ? h.rating : null;
+        if (ratingBand === "100+" && (r === null || r < 100)) return false;
+        else if (ratingBand === "80-99" && (r === null || r < 80 || r > 99)) return false;
+        else if (ratingBand === "60-79" && (r === null || r < 60 || r > 79)) return false;
+        else if (ratingBand === "40-59" && (r === null || r < 40 || r > 59)) return false;
+        else if (ratingBand === "0-39" && (r === null || r < 0 || r > 39)) return false;
+        else if (ratingBand === "unrated" && r !== null) return false;
+
+        if (q) {
+          const hay = [h.name, h.brandNo, h.horseId, h.trainer, h.owner, h.sire, h.dam, h.country].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sortBy === "rating_desc") return (b.rating ?? -999) - (a.rating ?? -999);
+        if (sortBy === "rating_asc") return (a.rating ?? 9999) - (b.rating ?? 9999);
+        if (sortBy === "prize_desc") return (Number(b.totalPrize) || 0) - (Number(a.totalPrize) || 0);
+        if (sortBy === "brand_asc") return String(a.brandNo || "ZZZ").localeCompare(String(b.brandNo || "ZZZ"));
+        if (sortBy === "name_asc") return String(a.name || "").localeCompare(String(b.name || ""), "zh-Hant");
+        if (sortBy === "trainer_asc") return String(a.trainer || "").localeCompare(String(b.trainer || ""), "zh-Hant");
+        if (sortBy === "age_asc") return (a.age ?? 99) - (b.age ?? 99);
+        return 0;
+      });
+
+      return list;
+    }
+
+    function onActiveHorsesFilterChange() {
+      activeHorsesState.page = 1;
+      renderActiveHorsesTable();
+    }
+
+    function resetActiveHorsesFilters() {
+      const s = document.getElementById("ahSearchInput");
+      if (s) s.value = "";
+      ["ahTrainerFilter", "ahRatingFilter", "ahCountryFilter", "ahAgeFilter"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "ALL";
+      });
+      const sortEl = document.getElementById("ahSortSelect");
+      if (sortEl) sortEl.value = "rating_desc";
+      activeHorsesState.page = 1;
+      renderActiveHorsesTable();
+    }
+
+    function changeActiveHorsesPage(delta) {
+      const totalPages = Math.max(1, Math.ceil(activeHorsesState.filtered.length / activeHorsesState.pageSize));
+      activeHorsesState.page = Math.max(1, Math.min(totalPages, activeHorsesState.page + delta));
+      renderActiveHorsesTable();
+      const wrap = document.getElementById("pageActiveHorses");
+      if (wrap) wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderActiveHorsesKPIs() {
+      const all = activeHorsesState.horses;
+      const totalEl = document.getElementById("ahKpiTotal");
+      const filteredEl = document.getElementById("ahKpiFiltered");
+      const trainersEl = document.getElementById("ahKpiTrainers");
+      const avgEl = document.getElementById("ahKpiAvgRating");
+      const maxEl = document.getElementById("ahKpiMaxRating");
+      const maxHorseEl = document.getElementById("ahKpiMaxHorse");
+
+      const trainerSet = new Set(all.map(h => h.trainer).filter(Boolean));
+      const rated = all.filter(h => typeof h.rating === "number" && !Number.isNaN(h.rating));
+      const avg = rated.length ? (rated.reduce((s, h) => s + h.rating, 0) / rated.length).toFixed(1) : "—";
+      let maxH = null;
+      rated.forEach(h => { if (!maxH || h.rating > maxH.rating) maxH = h; });
+
+      if (totalEl) totalEl.textContent = all.length.toLocaleString("en-US");
+      if (filteredEl) filteredEl.textContent = `符合篩選：${activeHorsesState.filtered.length.toLocaleString("en-US")} 匹`;
+      if (trainersEl) trainersEl.textContent = trainerSet.size;
+      if (avgEl) avgEl.textContent = avg;
+      if (maxEl) maxEl.textContent = maxH ? maxH.rating : "—";
+      if (maxHorseEl) maxHorseEl.textContent = maxH ? `${maxH.name} (${maxH.brandNo || "-"})` : "—";
+
+      const badge = document.getElementById("activeHorsesSourceBadge");
+      const updatedEl = document.getElementById("activeHorsesUpdatedAt");
+      const banner = document.getElementById("activeHorsesFallbackBanner");
+
+      if (badge) {
+        if (activeHorsesState.sourceMode === "cloud") {
+          badge.textContent = "☁️ 雲端每日自動同步";
+          badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/40";
+        } else if (activeHorsesState.sourceMode === "local_import") {
+          badge.textContent = "📥 已手動匯入 JSON";
+          badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-400/40";
+        } else {
+          badge.textContent = "🗂️ 內嵌賽日排位快取";
+          badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/40";
+        }
+      }
+      if (updatedEl) {
+        updatedEl.textContent = activeHorsesState.updatedAt ? `最後更新：${activeHorsesState.updatedAt}` : "";
+      }
+      if (banner) {
+        banner.classList.toggle("hidden", activeHorsesState.sourceMode === "cloud" || activeHorsesState.sourceMode === "local_import");
+      }
+    }
+
+    function renderActiveHorsesTable() {
+      const list = getFilteredActiveHorses();
+      activeHorsesState.filtered = list;
+      const totalPages = Math.max(1, Math.ceil(list.length / activeHorsesState.pageSize));
+      if (activeHorsesState.page > totalPages) activeHorsesState.page = totalPages;
+
+      const start = (activeHorsesState.page - 1) * activeHorsesState.pageSize;
+      const pageItems = list.slice(start, start + activeHorsesState.pageSize);
+
+      const tbody = document.getElementById("activeHorsesTableBody");
+      const cardsWrap = document.getElementById("activeHorsesCardsWrap");
+      const emptyEl = document.getElementById("activeHorsesEmptyState");
+      const metaEl = document.getElementById("ahResultMeta");
+      const pageInfoEl = document.getElementById("ahPageInfo");
+      const prevBtn = document.getElementById("ahBtnPrev");
+      const nextBtn = document.getElementById("ahBtnNext");
+
+      if (emptyEl) emptyEl.classList.toggle("hidden", list.length > 0);
+      if (metaEl) metaEl.textContent = `顯示 ${list.length ? start + 1 : 0}–${Math.min(start + activeHorsesState.pageSize, list.length)} / 共 ${list.length} 匹`;
+      if (pageInfoEl) pageInfoEl.textContent = `第 ${activeHorsesState.page} / ${totalPages} 頁`;
+      if (prevBtn) prevBtn.disabled = activeHorsesState.page <= 1;
+      if (nextBtn) nextBtn.disabled = activeHorsesState.page >= totalPages;
+
+      if (tbody) {
+        tbody.innerHTML = pageItems.map((h, idx) => {
+          const globalIdx = start + idx;
+          const rBadge = (typeof h.rating === "number" && !Number.isNaN(h.rating))
+            ? `<span class="px-1.5 py-0.5 rounded font-mono font-bold ${h.rating >= 80 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : h.rating >= 60 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 text-slate-200 border border-slate-700'}">${h.rating}</span>`
+            : `<span class="text-slate-400">—</span>`;
+          const ageColSex = [h.age ? `${h.age}歲` : "", h.colour, h.sex].filter(Boolean).join(" / ") || "—";
+          const originImport = [h.country, h.importType].filter(Boolean).join(" · ") || "—";
+          const pedigree = [h.sire, h.dam].filter(Boolean).join(" / ") || "—";
+          return `
+            <tr class="hover:bg-slate-800/40 transition">
+              <td class="px-3 py-2 whitespace-nowrap">
+                <div class="font-bold text-slate-100 horse-name-text">${renderHkjcHorseLinkHtml(h.name, h, "horse-name-text")}</div>
+                <div class="text-[10px] font-mono text-slate-400">${escapeAhHtml(h.brandNo || h.horseId || "—")}</div>
+              </td>
+              <td class="px-2.5 py-2 whitespace-nowrap text-slate-200">${escapeAhHtml(h.trainer || "—")}</td>
+              <td class="px-2.5 py-2 text-right whitespace-nowrap">${rBadge}</td>
+              <td class="px-2.5 py-2 whitespace-nowrap text-slate-300">${escapeAhHtml(ageColSex)}</td>
+              <td class="px-2.5 py-2 whitespace-nowrap text-slate-300">${escapeAhHtml(originImport)}</td>
+              <td class="px-2.5 py-2 text-slate-300 max-w-[180px] truncate" title="${escapeAhHtml(pedigree)}">${escapeAhHtml(pedigree)}</td>
+              <td class="px-2.5 py-2 text-slate-300 max-w-[160px] truncate" title="${escapeAhHtml(h.owner || "")}">${escapeAhHtml(h.owner || "—")}</td>
+              <td class="px-2.5 py-2 text-center font-mono whitespace-nowrap text-slate-200">${escapeAhHtml(formatCareerRec(h))}</td>
+              <td class="px-2.5 py-2 text-right font-mono whitespace-nowrap text-emerald-300">${escapeAhHtml(h.totalPrizeText || formatPrizeHKD(h.totalPrize))}</td>
+              <td class="px-2.5 py-2 text-center whitespace-nowrap">
+                <button onclick="openActiveHorseDetailModal(${globalIdx})" class="px-2 py-1 rounded-md bg-sky-600/20 hover:bg-sky-600/35 text-sky-300 border border-sky-500/40 text-[11px] font-semibold transition">詳情</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      if (cardsWrap) {
+        cardsWrap.innerHTML = pageItems.map((h, idx) => {
+          const globalIdx = start + idx;
+          return `
+            <div onclick="openActiveHorseDetailModal(${globalIdx})" class="rounded-xl border border-slate-800 bg-slate-950/70 p-3 space-y-1.5 cursor-pointer active:scale-[0.99] transition">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  ${renderHkjcHorseLinkHtml(h.name, h, "font-bold text-sm text-slate-100 horse-name-text")}
+                  <span class="ml-1.5 text-[11px] font-mono text-slate-400">${escapeAhHtml(h.brandNo || "")}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">${h.rating ?? "—"} 分</span>
+              </div>
+              <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-slate-300">
+                <span>練：${escapeAhHtml(h.trainer || "—")}</span>
+                <span>${h.age ? h.age + "歲" : ""} ${escapeAhHtml(h.country || "")}</span>
+                <span class="font-mono">賽績：${escapeAhHtml(formatCareerRec(h))}</span>
+              </div>
+              <div class="text-[10px] text-slate-400 truncate">${h.sire ? "父：" + escapeAhHtml(h.sire) + "　" : ""}${h.owner ? "馬主：" + escapeAhHtml(h.owner) : ""}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      renderActiveHorsesKPIs();
+    }
+
+    function openActiveHorseDetailModal(filteredIdx) {
+      const h = activeHorsesState.filtered[filteredIdx];
+      if (!h) return;
+      const modal = document.getElementById("activeHorseDetailModal");
+      const titleEl = document.getElementById("ahModalTitle");
+      const subEl = document.getElementById("ahModalSubtitle");
+      const bodyEl = document.getElementById("ahModalBody");
+      const linkEl = document.getElementById("ahModalOfficialLink");
+
+      if (titleEl) titleEl.innerHTML = `${renderHkjcHorseLinkHtml(h.name + (h.brandNo ? " (" + h.brandNo + ")" : ""), h, "hover:text-sky-400")}`;
+      if (subEl) subEl.textContent = [h.horseId, h.status || "現役", h.updatedAt ? `更新：${h.updatedAt}` : ""].filter(Boolean).join(" ｜ ");
+
+      const row = (label, val) => `
+        <div class="flex items-start justify-between gap-3 py-1.5 border-b border-slate-800/70">
+          <span class="text-slate-400 shrink-0">${label}</span>
+          <span class="text-slate-100 font-semibold text-right break-words">${escapeAhHtml(val || "—")}</span>
+        </div>`;
+
+      if (bodyEl) {
+        bodyEl.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+            ${row("練馬師", h.trainer)}
+            ${row("馬主", h.owner)}
+            ${row("現時評分", h.rating !== null && h.rating !== undefined ? h.rating : "—")}
+            ${row("季初評分", h.startSeasonRating !== null && h.startSeasonRating !== undefined ? h.startSeasonRating : "—")}
+            ${row("出生地 / 馬齡", [h.country, h.age ? h.age + " 歲" : ""].filter(Boolean).join(" / "))}
+            ${row("毛色 / 性別", [h.colour, h.sex].filter(Boolean).join(" / "))}
+            ${row("進口類別", h.importType)}
+            ${row("進口日期", h.importDate)}
+            ${row("父系", h.sire)}
+            ${row("母系", h.dam)}
+            ${row("外祖父", h.damsire)}
+            ${row("現在位置", h.location)}
+            ${row("冠-亞-季-總出賽", formatCareerRec(h))}
+            ${row("今季獎金", h.seasonPrizeText || formatPrizeHKD(h.seasonPrize))}
+            ${row("總獎金", h.totalPrizeText || formatPrizeHKD(h.totalPrize))}
+            ${row("裝備", h.gear)}
+          </div>
+        `;
+      }
+
+      if (linkEl) {
+        const officialUrl = h.profileUrl || (h.horseId ? `https://racing.hkjc.com/zh-hk/local/information/horse?horseId=${encodeURIComponent(h.horseId)}` : "");
+        if (officialUrl) {
+          linkEl.href = officialUrl;
+          linkEl.classList.remove("hidden");
+        } else {
+          linkEl.classList.add("hidden");
+        }
+      }
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeActiveHorseDetailModal() {
+      const modal = document.getElementById("activeHorseDetailModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    async function syncActiveHorsesFromCloud(showNotice = false) {
+      if (activeHorsesState.isSyncing) return;
+      activeHorsesState.isSyncing = true;
+      activeHorsesState.hasAttemptedSync = true;
+      const btn = document.getElementById("btnSyncActiveHorses");
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ 同步中..."; }
+      const feedUrl = getActiveHorsesFeedUrl();
+      try {
+        const sep = feedUrl.includes("?") ? "&" : "?";
+        const resp = await fetch(`${feedUrl}${sep}t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const payload = await resp.json();
+        const horses = Array.isArray(payload) ? payload : (Array.isArray(payload.horses) ? payload.horses : []);
+        if (horses.length === 0) throw new Error("JSON 內無馬匹資料");
+        activeHorsesState.horses = horses;
+        activeHorsesState.sourceMode = "cloud";
+        activeHorsesState.updatedAt = payload.updatedAt || new Date().toLocaleString("zh-HK");
+        rebuildActiveHorseLookupIndex();
+        saveActiveHorsesCache(horses, "cloud", activeHorsesState.updatedAt);
+        populateActiveHorsesDropdowns();
+        renderActiveHorsesTable();
+        if (showNotice) showToast(`☁️ 已從雲端更新 ${horses.length} 匹現存馬匹資料`);
+      } catch (err) {
+        if (!activeHorsesState.horses.length) {
+          if (!loadActiveHorsesCache()) {
+            activeHorsesState.horses = extractEmbeddedHorsesFallback();
+            activeHorsesState.sourceMode = "embedded_fallback";
+            activeHorsesState.updatedAt = "內嵌排位快取";
+          }
+        }
+        populateActiveHorsesDropdowns();
+        renderActiveHorsesTable();
+        if (showNotice) showToast("目前雲端尚未有 data/active_horses.json，已顯示現有快取資料");
+      } finally {
+        activeHorsesState.isSyncing = false;
+        if (btn) { btn.disabled = false; btn.textContent = "🔄 立即同步雲端"; }
+      }
+    }
+
+    function handleImportActiveHorsesJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const payload = JSON.parse(e.target.result);
+          const horses = Array.isArray(payload) ? payload : (Array.isArray(payload.horses) ? payload.horses : []);
+          if (!horses.length) throw new Error("找不到 horses 陣列");
+          activeHorsesState.horses = horses;
+          activeHorsesState.sourceMode = "local_import";
+          activeHorsesState.updatedAt = payload.updatedAt || new Date().toLocaleString("zh-HK");
+          rebuildActiveHorseLookupIndex();
+          saveActiveHorsesCache(horses, "local_import", activeHorsesState.updatedAt);
+          activeHorsesState.page = 1;
+          populateActiveHorsesDropdowns();
+          renderActiveHorsesTable();
+          showToast(`✅ 已成功匯入 ${horses.length} 匹現存馬匹資料`);
+        } catch (err) {
+          showToast("匯入失敗：JSON 格式不正確");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+      event.target.value = "";
+    }
+
+    function downloadActiveHorsesScraper() {
+      const blob = new Blob([ACTIVE_HORSES_SCRAPER_SOURCE], { type: "text/x-python;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hkjc_active_horses_scraper.py";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("已下載 hkjc_active_horses_scraper.py");
+    }
+
+    function downloadActiveHorsesWorkflow() {
+      const blob = new Blob([ACTIVE_HORSES_YML_SOURCE], { type: "text/yaml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "update-active-horses.yml";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("已下載 update-active-horses.yml（請放於 .github/workflows/）");
+    }
+
+    function exportActiveHorsesCsv() {
+      const list = activeHorsesState.filtered.length ? activeHorsesState.filtered : activeHorsesState.horses;
+      if (!list.length) { showToast("目前沒有可匯出的馬匹資料"); return; }
+      const headers = ["馬名", "烙號", "HorseId", "練馬師", "評分", "季初評分", "產地", "馬齡", "毛色", "性別", "進口類別", "父系", "母系", "外祖父", "馬主", "賽績", "今季獎金", "總獎金", "狀態", "官方連結"];
+      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = list.map(h => [
+        h.name, h.brandNo, h.horseId, h.trainer, h.rating ?? "", h.startSeasonRating ?? "",
+        h.country, h.age ?? "", h.colour, h.sex, h.importType, h.sire, h.dam, h.damsire,
+        h.owner, formatCareerRec(h), h.seasonPrize || 0, h.totalPrize || 0, h.status || "現役", h.profileUrl || ""
+      ].map(esc).join(","));
+      const csv = "\uFEFF" + headers.map(esc).join(",") + "\n" + rows.join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `hkjc_active_horses_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`📤 已匯出 ${list.length} 匹馬匹 CSV`);
+    }
+
+    function renderActiveHorsesPage() {
+      if (!activeHorsesState.horses.length) {
+        if (!loadActiveHorsesCache()) {
+          activeHorsesState.horses = extractEmbeddedHorsesFallback();
+          activeHorsesState.sourceMode = "embedded_fallback";
+          activeHorsesState.updatedAt = "內嵌排位快取";
+        }
+      }
+      populateActiveHorsesDropdowns();
+      renderActiveHorsesTable();
+      if (!activeHorsesState.hasAttemptedSync) {
+        syncActiveHorsesFromCloud(false);
+      }
+    }
+
   </script>
 </body>
 </html>
