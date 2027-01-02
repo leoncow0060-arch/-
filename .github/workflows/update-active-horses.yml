@@ -1,0 +1,53 @@
+name: HKJC Daily Active Horses Update
+
+on:
+  schedule:
+    # 每天香港時間 06:00 (UTC 22:00) 自動更新現存馬匹資料庫
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+    inputs:
+      refresh_all:
+        description: '強制全量重新抓取所有現存馬匹 (true/false)'
+        required: false
+        default: 'false'
+
+concurrency:
+  group: hkjc-active-horses-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-active-horses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Playwright & BeautifulSoup
+        run: |
+          pip install playwright beautifulsoup4
+          playwright install chromium --with-deps
+
+      - name: Scrape HKJC active horses
+        run: |
+          if [ "${{ github.event.inputs.refresh_all }}" = "true" ]; then
+            python3 hkjc_active_horses_scraper.py --refresh-all --out data/active_horses.json
+          else
+            python3 hkjc_active_horses_scraper.py --out data/active_horses.json
+          fi
+
+      - name: Commit & Push updated data/active_horses.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/active_horses.json
+          git diff --staged --quiet || git commit -m "Auto-update HKJC active horses database ($(date -u +%Y-%m-%d))"
+          git push
